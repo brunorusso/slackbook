@@ -90,6 +90,8 @@ To validate the keyboard, you can test in the space showed in the below image. T
 
 - **Logging In:** Next, you will reach the command prompt. Log in as **`root`** (no password is required) to begin:
 
+![image](img/06-installation-login.png)
+
 
 > **Note: Understanding the Slackware Installer Environment**
 > Unlike distributions that boot directly into a dedicated wizard installer, Slackware boots into a minimal, RAM-based Linux live environment. This shell provides all the utilities needed to partition disks, format filesystems, and launch the `setup` program manually—or serve as an emergency rescue environment to recover a non-booting system.  
@@ -113,7 +115,12 @@ Before creating partitions, you must identify how your storage drives are design
 To list all detected storage drives and their existing partition structures, run `fdisk -l` or `lsblk`:
 
 ```bash
-darkstar:~# lsblk
+root@darkstar:/# lsblk
+NAME      MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+sr0        11:0    1   5.3G  1 rom
+zram0     251:0    0   3.8G  0 disk [SWAP]
+nvme0n1     8:0    0   250G  0 disk
+root@darkstar:/# 
 ```
 
 
@@ -153,202 +160,141 @@ Depending on whether your motherboard uses UEFI or Legacy BIOS, structure your p
 
 **Installation Scenario Example**
 
-To make the step-by-step example easy to follow, we will assume a modern workstation setup with a 250 GB NVMe SSD (/dev/nvme0n1) running in UEFI mode:
+Installation Scenario Example
 
-- Target Drive: /dev/nvme0n1 (250 GB NVMe M.2 SSD)
-- Partition Table Type: GPT (GUID Partition Table)
-- Planned Partition Structure:
-  - /dev/nvme0n1p1 — 512 MB (EFI System Partition)
-  - /dev/nvme0n1p2 — 4 GB (Swap Space)
-  - /dev/nvme0n1p3 — ~245.5 GB (Root Partition /)
+To make the step-by-step guide easy to follow, we will assume a modern workstation setup with a **250 GB NVMe SSD** (`/dev/nvme0n1`) running in **UEFI mode**:
+
+* **Target Drive:** `/dev/nvme0n1` (250 GB NVMe M.2 SSD)
+* **Partition Table Type:** GPT (GUID Partition Table)
+* **Planned Partition Structure:**
+  * `/dev/nvme0n1p1` — **512 MB** (EFI System Partition - ESP)
+  * `/dev/nvme0n1p2` — **4 GB** (Linux Swap Space)
+  * `/dev/nvme0n1p3` — **~245.5 GB** (Root Partition `/`)
 
 
-  
-  
-  
-  
+**Step-by-Step Partitioning with `cgdisk`**
 
-Stop here  
----------
+To partition your target NVMe drive, launch `cgdisk` specifying the device path:
 
-## 2.3 Partitioning
-
-Unlike many other Linux distributions, Slackware does not make use of a dedicated graphical disk partitioning tool in its installer. Rather, Slackware makes use of the traditional Linux partitioning tools, the very same tools that you will have available once you've installed Slackware. Traditionally, partitioning is performed with either `fdisk` (8) or `cfdisk` (8), both of which are console tools. `cfdisk` is preferred by many people because it is curses menu-based, but either works well. Additionally, Slackware includes `sfdisk` (8) and `gdisk` (8). These are more powerful command-line partitioning tools. `gdisk` is required to alter GUID partition tables found on some of today's larger hard drives. In this book, we're going to focus on using `fdisk` , but the other tools are similar. You can find additional instructions for using these other tools online or in their man pages.
-
-In order to partition your hard drive, you'll first need to know how to identify it. In Linux, all hardware is identified by a special file called a device file. These are (typically) located in the `/dev` directory. Nearly all hard drives today, are identified as SCSI hard drives by the kernel, and as such, they'll be assigned a device node such as `/dev/sda` . (Once upon a time each hard drive type had its own unique identifier such as /dev/hda for the first IDE drive. Over the years the kernel's SCSI subsystem morphed into a generic drive access system and came to be used for all hard disks and optical drives no matter how they are connected to your computer. If you think this is confusing, imagine what it would be like if you had a system with a SCSI hard drive, a SATA CD-ROM, and a USB memory stick, all with unique subsystem indentifiers. The current system is not only cleaner, but performs better as well.)
-
-If you don't know which device node is assigned to your hard drive, `fdisk` can help you find out.
-
-```text
-
-root@slackware:/# fdisk -l 
-
-Disk /dev/sda: 72.7 GB, 72725037056 bytes 
-255 heads, 63 sectors/track, 8841 cylinders 
-Units = cylinders of 16065 * 512 = 8225280 bytes
-
+```bash
+root@darkstar:/# cgdisk /dev/nvme0n1
 ```
 
-Here, you can see that my system has a hard drive located at `/dev/sda` that is 72.7 GB in size. You can also see some additional information about this hard drive. The `-l` argument to `fdisk` tells it to display the hard drives and all the partitions it finds on those drives, but it won't make any changes to the disks. In order to actually partition our drives, we'll have to tell `fdisk` the drive on which to operate.
+> Note on Initial Warning Screen:
+> If the disk is brand new or contains a legacy MBR partition table, cgdisk will display an informational screen explaining that it will create or convert to a GUID Partition Table (GPT). Simply press Enter (or any key) to dismiss the message and enter the main interactive menu.
 
-```text
+![image](img/07-cgdisk_warning.png)
 
-root@slackware:/# fdisk /dev/sda 
 
-The number of cylinders for this disk is set to 8841. 
-There is nothing wrong with that, but this is larger than 1024, 
-and could in certain setups cause problems with: 
-1) software that runs at boot time (e.g., old versions of LILO) 
-2) booting and partitioning software from other OSs (e.g., DOS FDISK, OS/2 FDISK) 
+1. Creating the EFI System Partition (ESP)
 
-Command (m for help):
+- Use the Up/Down arrow keys to highlight the Free Space.
+- Select [ New ] at the bottom menu and press Enter.
+- First sector: Press Enter to accept the default starting sector.
+- Size: Type 512M and press Enter.
+- Hex code: Type EF00 (EFI System) and press Enter.
+- Partition name: Type EFI System and press Enter.
 
-```
+2. Creating the Swap Partition
+- Highlight the remaining Free Space, select [ New ], and press Enter.
+- First sector: Press Enter to accept the default.
+- Size: Type 4G and press Enter.
+- Hex code: Type 8200 (Linux swap) and press Enter.
+- Partition name: Type Swap and press Enter.
 
-Now we've told fdisk what disk we wish to partition, and it has dropped us into command mode after printing an annoying warning message. The 1024 cylinder limit has not been a problem for quite some time, and Slackware's boot loader will have no trouble booting disks larger than this. Typing `m` and pressing ENTER will print out a helpful message telling you what to do with `fdisk` .
+3. Creating the Root Partition (/)
+- Highlight the remaining Free Space, select [ New ], and press Enter.
+- First sector: Press Enter to accept the default.
+- Size: Press Enter to allocate all remaining disk space (~245.5 GB).
+- Hex code: Type 8300 (Linux filesystem) and press Enter.
+- Partition name: Type Root and press Enter.
 
-```text
+4. Writing Changes to Disk
+- Select [ Write ] from the bottom menu and press Enter.
+- Type yes when prompted to confirm writing the new partition table to disk.
+- Select [ Quit ] to exit cgdisk and return to the root shell prompt.
 
-Command (m for help): m 
 
-Command action 
+![image](img/08-cgdisk_partitions.png)
 
-  a toggle a bootable flag 
-  b edit bsd disklabel 
-  c toggle the dos compatibility flag 
-  d delete a partition 
-  l list known partition types 
-  m print this menu 
-  n add a new partition 
-  o create a new empty DOS partition table 
-  p print the partition table 
-  q quit without saving changes 
-  s create a new empty Sun disklabel 
-  t change a partition's system id 
-  u change display/entry units 
-  v verify the partition table 
-  w write table to disk and exit 
-  x extra functionality (experts only)
-
-```
-
-Now that we know what commands will do what, it's time to begin partitioning our drive. At a minimum, you will need a single `/` partition, and you should also create a swap partition. You might also want to make a separate `/home` partition for storing user files (this will make it easier to upgrade later or to install a different Linux operating system by keeping all of your users' files on a separate partition). Therefore, let's go ahead and make three partitions. The command to create a new partition is `n` (which you noticed when you read the help).
-
-```text
-
-Command: (m for help): n 
-
-Command action 
-  e extended 
-  p primary partition (1-4) 
-p 
-
-Partition number (1-4): 1 
-First cylinder (1-8841, default 1): 1 
-Last cylinder or +size or +sizeM or +sizeK (1-8841, default 8841): +8G 
-
-Command (m for help): n 
-Command action 
-  e extended 
-  p primary partition (1-4) 
-p 
-Partition number (1-4): 2 
-First cylinder (975-8841, default 975): 975 
-Last cylinder or +size or +sizeM or +sizeK (975-8841, default 8841): +1G
-
-```
-
-Here we have created two partitions. The first is 8GB in size, and the second is only 1GB. We can view our existing partitions with the `p` command.
-
-```text
-
-Command (m for help): p 
-
-Disk /dev/sda: 72.7 GB, 72725037056 bytes 
-255 heads, 63 sectors/track, 8841 cylinders 
-Units = cylinders of 16065 * 512 = 8225280 bytes 
-
-  Device Boot       Start       End         Blocks      Id      System 
-  /dev/sda1             1       974         7823623+    83      Linux 
-  /dev/sda2           975       1097        987997+     83      Linux
-
-```
-
-Both of these partitions are of type "83" which is the standard Linux filesystem. We will need to change `/dev/sda2` to type "82" in order to make this a swap partition. We will do this with the `t` argument to `fdisk` .
-
-```text
-
-Command (m for help): t 
-Partition number (1-4): 2 
-Hex code (type L to list codes): 82 
-
-Command (me for help): p 
-
-Disk /dev/sda: 72.7 GB, 72725037056 bytes 
-255 heads, 63 sectors/track, 8841 cylinders 
-Units = cylinders of 16065 * 512 = 8225280 bytes 
-
-  Device Boot       Start       End         Blocks      Id      System 
-  /dev/sda1             1       974         7823623+    83      Linux 
-  /dev/sda2           975      1097         987997+     82      Linux swap
-
-```
-
-The swap partition is a special partition that is used for virtual memory by the Linux kernel. If for some reason you run out of RAM, the kernel will move the contents of some of the RAM to swap in order to prevent a crash. The size of your swap partition is up to you. A great many people have participated in a great many flamewars on the size of swap partitions, but a good rule of thumb is to make your swap partition about twice the size of your system's RAM. Since my machine has only 512MB of RAM, I decided to make my swap partition 1GB. You may wish to experiment with your swap partition's size and see what works best for you, but generally there is no harm in having "too much" swap. If you plan to use hibernation (suspend to disk), you will need to have at least as much swap space as you have physical memory (RAM), so keep that in mind.
-
-At this point we can stop, write these changes to the disk, and continue on, but I'm going to go ahead and make a third partition which will be mounted at `/home` .
-
-```text
-
-Command: (me for help): n 
-Command action 
-  e extended 
-  p primary partition (1-4) 
-p 
-Partition number (1-4): 3 
-First cylinder (1098-8841, default 1098): 1098 
-Last cylinder or +size or +sizeM or +sizeK (1098-8841, default 8841): 8841
-
-```
-
-Now it's time to finish up and write these changes to disk.
-
-```text
-
-Command: (me for help): w 
-The partition table has been altered! 
-
-Calling ioctl() to re-read partition table. 
-Syncing disks. 
-root@slackware:/#
-
+```bash
+root@darkstar:/# lsblk
+NAME        MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+sr0          11:0    1   5.3G  1 rom
+zram0       251:0    0   3.8G  0 disk [SWAP]
+nvme0n1     259:0    0   250G  0 disk
+|-nvme0n1p1 259:1    0   512M  0 part
+|-nvme0n1p2 259:2    0     4G  0 part
+|-nvme0n1p3 259:3    0 245.5G  0 part
+root@darkstar:/#
 ```
 
 At this point, we are done partitioning our disks and are ready to begin the `setup` program. However, if you have created any extended partitions, you may wish to reboot once to ensure that they are properly read by the kernel.
 
-## 2.3 The setup Program
 
-Now that you've created your partitions it's time to run the `setup` program to install Slackware. `setup` will handle formatting partitions, installing packages, and running basic configuration scripts step-by-step. In order to do so, just type `setup` at your shell prompt.
+## 2.4 The setup Program
 
-![image](ps-imgs/setup-program.png)
+Once your storage partitions are created, launching the Slackware installer is as simple as running a single command:
 
-### 2.3.1 Help
 
-If you've never installed Slackware before, you can get a very basic over-view of the Slackware installer by reading the Help menu. Most of the information here is on navigating through the installer which should be fairly intuitive, but if you've never used a curses-based program before you may find this useful.
+```bash
+root@darkstar:/# setup
+```
 
-![image](ps-imgs/setup-help.png)
 
-### 2.3.2 Keymap
+![image](img/09-setup-main-screen.png)
 
-Before we go any further, Slackware gives you the opportunity to select a different mapping for your keyboard. If you're using a standard US keyboard you can safely skip this step, but if you're using an international keyboard you will want to select the correct mapping now. This ensures that the keys you press on your keyboard will do exactly what you expect them to do.
 
-![image](ps-imgs/setup-keymap.png)
 
-### 2.3.3 Addswap
+### 2.4.1 Help
 
-If you created a swap partition, this step will allow you to enable it before running any memory-intensive activities like installing packages. swap space is essentially virtual memory. It's a hard drive partition (or a file, though Slackware's installer does not support swap files) where regions of active system memory get copied when your computer is out of useable RAM. This lets the computer "swap" programs in and out of active RAM, allowing you to use more memory than your computer actually has. This step will also add your swap partition to `/etc/fstab` so it will be available to your OS.
+If you have never installed Slackware before, reading the **HELP** option provides a quick overview of how to navigate the interactive installer. 
 
-![image](ps-imgs/setup-swap.png)
+While navigating the menu is fairly intuitive, if you have never used a curses-based program before, keep these standard control keys in mind:
+
+* **Up / Down Arrows:** Navigate through menu entries.
+* **Tab / Left & Right Arrows:** Switch focus between action buttons at the bottom (e.g., `<OK>`, `<Cancel>`).
+* **Spacebar:** Toggle items on or off in selection lists.
+* **Enter:** Confirm your selection and execute the highlighted option.
+
+
+![image](img/10-setup-help-menu.png)
+
+
+### 2.4.2 Keymap
+
+Before proceeding with partition configuration and package installation, Slackware gives you the opportunity to select an alternative keyboard layout. If you are using a standard US QWERTY keyboard, you can safely skip this step (or select **`qwerty/us.map`**). However, if you are using an international keyboard layout (such as **`br-abnt2.map`** for Brazilian Portuguese, or European layouts like **`fr.map`**, **`de.map`**, or **`uk.map`**), you should select the correct map now. 
+
+Selecting the appropriate keymap ensures that special characters, accent marks, and symbols match your physical keyboard layout during the rest of the installation and inside the installed system.
+
+![image](img/04-installation-select-keyboard-layout.png)
+
+> **Tip: Testing Your Keymap**  
+> After choosing a layout from the list, the installer allows you to type test characters into an interactive prompt. Take a moment to test symbols like `/`, `-`, `~`, and accent keys before accepting the selection.
+
+
+
+### 2.4.3 Addswap
+
+If you created a swap partition during disk partitioning, the **ADDSWAP** step allows you to enable it before starting memory-intensive installation processes. 
+
+Swap space acts as virtual memory—a dedicated hard drive or SSD partition where inactive regions of system memory are copied when physical RAM becomes full. This allows the system to swap inactive data between RAM and storage, preventing out-of-memory errors.
+
+When you select **ADDSWAP**, the installer will automatically detect all swap partitions available on your storage devices (e.g., `/dev/nvme0n1p2` or `/dev/sda2`). It will ask if you want to format the swap space and scan for bad blocks, activate the partition immediately for the installation session, and write an entry to `/etc/fstab` so your installed Slackware system automatically mounts swap on boot.
+
+![image](img/11-installation-swap-detected.png)
+
+
+> **Tip: Bad Block Checking**  
+> Unless you are installing on very old physical media, performing a quick format without a full surface scan is usually sufficient and significantly faster—especially on modern SSDs and virtual disks.
+
+![image](img/12-installation-swap-bad-blocks.png)
+
+
+After Swap configured the message will be displeyed
+
+![image](img/13-installation-swap-ok.png)
+
 
 ### 2.3.4 Target
 
