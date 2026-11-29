@@ -97,6 +97,79 @@ To validate the keyboard, you can test in the space showed in the below image. T
 > If your hardware requires advanced storage layouts—such as Software RAID, Logical Volume Manager (LVM), or full-disk encryption (LUKS)—you can configure them directly from this shell before launching `setup`. Comprehensive step-by-step guides for these advanced configurations are available in `README_RAID.TXT`, `README_LVM.TXT`, and `README_CRYPT.TXT` located on the installation media.
 
 
+## 2.3 Partitioning the Disk
+
+Unlike many Linux distributions that rely on graphical partitioning wizards, Slackware uses traditional console-based partitioning tools. While this may seem low-level at first, it gives you complete precision and control over your storage layout.
+
+
+**Understanding Linux Drive Naming Conventions**
+
+Before creating partitions, you must identify how your storage drives are designated by the Linux kernel in `/dev/`:
+
+* **SATA / SSD / USB Drives:** Identified as `/dev/sda`, `/dev/sdb`, etc. Partitions are appended directly with numbers (e.g., `/dev/sda1`, `/dev/sda2`).
+* **NVMe M.2 SSDs:** Identified as `/dev/nvme0n1`, `/dev/nvme1n1`, etc. Partitions use a `p` suffix (e.g., `/dev/nvme0n1p1`, `/dev/nvme0n1p2`).
+* **SD Cards / MMC Devices:** Identified as `/dev/mmcblk0`. Partitions use a `p` suffix (e.g., `/dev/mmcblk0p1`).
+
+To list all detected storage drives and their existing partition structures, run `fdisk -l` or `lsblk`:
+
+```bash
+darkstar:~# lsblk
+```
+
+
+**Choosing a Partitioning Tool**
+
+Slackware includes several console disk partitioning utilities:
+
+| Tool | Interface | Description & Best Use Case |
+| ---- | --------- | --------------------------- |
+| cfdisk | Curses (Menu-driven) | Recommended. An intuitive TUI that supports both modern GPT and traditional MBR partition tables. |
+| fdisk | Command-line | Traditional interactive utility. Excellent for precise partition table creation and manipulation. |
+| cgdisk / gdisk | Curses / CLI | Specifically designed for GUID Partition Tables (GPT) on modern UEFI systems. |
+
+
+
+**Recommended Partitioning Schemes**
+
+Depending on whether your motherboard uses UEFI or Legacy BIOS, structure your partitions accordingly:
+
+**Layout 1**: Modern UEFI System (GPT Partition Table)
+
+1. **EFI System Partition (ESP)**: ~512 MB (Type: EFI System). Required by UEFI bootloaders to store boot files (will be formatted as FAT32).
+2. **Swap Partition**: 2 GB to 8 GB (Type: Linux swap).
+3. **Root Partition (/)**: Remaining disk space (Type: Linux filesystem), typically formatted as ext4.
+
+
+**Layout 2**: Legacy BIOS System (MBR Partition Table)
+
+1. **Swap Partition**: 2 GB to 8 GB (Type: Linux swap).
+2. **Root Partition (/)**: Remaining disk space (Type: Linux filesystem).
+
+
+> **Note: Partitioning Schemes are Guidelines, Not Rigid Rules**
+> The layouts described above represent recommended baselines for standard installations, but you are not required to follow them strictly. You can adjust partition sizes or create additional partitions based on your needs. For example, creating a separate `/home` partition is a common practice to preserve personal files across system upgrades or re-installations. Similarly, servers often benefit from dedicated partitions for `/var` or `/tmp`.
+
+
+
+**Installation Scenario Example**
+
+To make the step-by-step example easy to follow, we will assume a modern workstation setup with a 250 GB NVMe SSD (/dev/nvme0n1) running in UEFI mode:
+
+- Target Drive: /dev/nvme0n1 (250 GB NVMe M.2 SSD)
+- Partition Table Type: GPT (GUID Partition Table)
+- Planned Partition Structure:
+  - /dev/nvme0n1p1 — 512 MB (EFI System Partition)
+  - /dev/nvme0n1p2 — 4 GB (Swap Space)
+  - /dev/nvme0n1p3 — ~245.5 GB (Root Partition /)
+
+
+  
+  
+  
+  
+
+Stop here  
+---------
 
 ## 2.3 Partitioning
 
