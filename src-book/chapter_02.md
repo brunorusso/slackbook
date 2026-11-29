@@ -296,37 +296,149 @@ After Swap configured the message will be displeyed
 ![image](img/13-installation-swap-ok.png)
 
 
-### 2.3.4 Target
+### 2.4.4 Target
 
-Our next step is selecting our root partition and any other partitions we'd like Slackware to utilize. You'll be given a choice of filesystems to use and whether or not to format the partition. If you're installing to a new partition you must format it. If you have a partition with data on it you'd like to save, don't. For example, many users have a seperate `/home` partition used for user data and elect not to format it on install. This lets them install newer versions of Slackware without having to backup and restore this data.
+Our next step is selecting our root partition (`/`) and defining any additional partitions Slackware should utilize. 
 
-![image](ps-imgs/setup-target.png)
+![image](img/13-installation-select-boot-disk.png)
 
-### 2.3.5 Source
+When you select **TARGET**, the installer lists all available Linux partitions detected on your storage devices. You will first choose which partition will act as the root filesystem (for example, `/dev/nvme0n1p3` or `/dev/sda3`).
 
-Here you'll tell the installer where to find the Slackware packages. The most common method is to use the Slackware install DVD or CDs, but various other options are available. If you have your packages installed to a partition that you setup in the previous step, you can install from that partition or a pre-mounted directory. (You may need to mount that partition with `mount` (8) first. See chapter 11 for more details.) Additionally, Slackware offers a variety of networked options such as NFS shares, FTP, HTTP, and Samba. If you select a network installation, Slackware will prompt you for TCP/IP information first. We're only going to discuss installation from the DVD, but other methods are similar and straightforward.
 
-![image](ps-imgs/setup-source.png)
+![image](img/14-installation-format-boot-disk.png)
 
-### 2.3.6 Select
 
-One unique feature of Slackware is its manner of dividing packages into disksets. At the beginning of time, network access to FTP servers was available only through incredibly slow 300 baud modems, so Slackware was split into disk sets that would fit onto floppy disks so users could download and install only those packages they were interested in. Today that practice continues and the installer allows you to chose which sets to install. This allows you to easily skip packages you may not want, such as X and KDE on headless servers or Emacs on everything. Please note that the "A" series is always required.
+Once selected, you will be prompted to choose whether to format the partition and which filesystem to use:
 
-![image](ps-imgs/setup-select.png)
+* **Format Options:** If installing to a new partition, you must format it (a quick format is recommended). If you are reinstalling or upgrading and have a partition containing data you wish to preserve—such as a dedicated `/home` partition—select the option to keep the existing filesystem.
+* **Filesystem Type:** Slackware supports several filesystems, including **`ext4`**, `xfs`, `btrfs`, and `ext3`. **`ext4`** is the recommended default for most workstation and server setups due to its stability, performance, and journal recovery capabilities.
 
-### 2.3.7 Install
 
-Finally we get to the meat of the installer. At this stage, Slackware will ask you what method to use to chose packages. If this is your first time installing Slackware, the "full" method is highly recommended. Even if this isn't your first time, you'll probably want to use it anyway.
+![image](img/15-installation-format-finish.png)
 
-The "menu" and "expert" options allow you to choose individual packages to install and are of use to skilled users familiar with the OS. These methods allow such users to quickly prune packages from the installer to build a very minimal system. If you don't know what you're doing (sometimes even if you do) you're likely to leave out crucial pieces of software and end up with a broken system.
 
-The "newbie" method can be very helpful to a new user, but takes a very long time to install. This method will install all the required packages, then prompt you individually for every other package. The big advantage here is that is pauses and gives you a brief overview of the package contents. For a new user, this introduction into what is included with Slackware can be informative. For most other users it is a long and tedious process.
+> **Note on UEFI / EFI System Partitions:**  
+> If you are installing in UEFI mode, after setting up your root partition, the installer will detect your EFI System Partition (e.g., `/dev/nvme0n1p1` formatted as FAT32) and prompt you to mount it at `/boot/efi`.
 
-The "custom" and "tagpath" options should only be used by people with the greatest skill and expertise with Slackware. These methods allow the user to install packages from custom tagfiles. Tagfiles are only rarely used. We won't discuss them in this book.
+![image](img/16-installation-filesystem-boot-disk.png)
 
-![image](ps-imgs/setup-install.png)
 
-### 2.3.8 Configure
+![image](img/17-installation-filesystem-boot-finish.png)
+
+
+
+### 2.4.5 2.4.5 Source
+
+In the **SOURCE** selection step, you specify where the installer can find the official Slackware package repository. 
+
+Slackware provides remarkable flexibility for package retrieval, supporting local physical media, auxiliary storage partitions, and a full suite of network installation protocols.
+
+![image](img/18-installation-select-source-slackware.png)
+
+When you select **SOURCE**, the installer presents the following options:
+
+1. **Install from a Slackware CD or DVD**
+   The traditional installation method. The installer automatically scans all optical drives connected to the system to locate the Slackware installation disc and its package series subdirectories.
+
+2. **Install from a Slackware USB stick**
+   Ideal for modern workstations, laptops, and virtual machines without optical drives. The installer scans connected USB flash drives for the prepared Slackware package tree.
+
+3. **Install from a hard drive partition**
+   Allows you to install Slackware from packages pre-downloaded onto an existing local disk partition (e.g., FAT32, NTFS, or ext4). The installer will prompt you to select the target partition and type the directory path where the package tree resides.
+
+4. **Install from NFS (Network File System)**
+   Enables package installation across a local area network from an NFS server. If selected, Slackware will prompt you to configure your TCP/IP network settings (DHCP or static IP), followed by the NFS server's IP address and the exported directory path.
+
+5. **Install from FTP/HTTP server**
+   Downloads and installs packages directly over the network from a local or remote FTP or HTTP/HTTPS mirror. The installer requires network configuration and the URL or IP address of the package repository.
+
+6. **Install from Samba share**
+   Allows retrieving packages over a local network from a Windows or Samba shared folder. The installer will configure network access and ask for the Samba server IP, share name, and optional domain/user credentials.
+
+7. **Install from a pre-mounted directory**
+   If you manually mounted a filesystem containing the Slackware packages from the shell prompt before launching `setup` (for example, mounting a secondary drive at `/mnt` with `mount`), this option lets you specify the exact directory path where the package tree is accessible.
+
+> **Note on Network Performance:** Installing directly from an internet mirror over FTP/HTTP can be significantly slower than using local media or a local network share, as hundreds of individual package files must be retrieved across your internet connection.
+
+
+> **Network Installation Note:**
+> If you select any of the network options (NFS, FTP/HTTP, or Samba), the `setup` utility will temporarily suspend media selection to walk you through configuring your network card and IP parameters first.
+
+
+In my case the better option is number ***1  Install from a Slackware CD or DVD***. Use the better option to you.
+
+
+### 2.4.6 Select
+
+One unique feature of Slackware is its organization of software packages into logical **package series** (historically referred to as "disksets"). In the early days of Linux, packages were grouped into sets designed to fit onto physical 1.44 MB floppy disks, allowing users over slow dial-up modems to download and install only the specific components they required.
+
+While floppy disks are long obsolete, Slackware maintains this modular package series architecture. In the **SELECT** menu, the installer allows you to choose which series categories to install. This makes it easy to customize your system footprint—such as omitting graphical desktop environments (X11, KDE, XFCE) when building a lightweight headless server, or skipping software development tools if they are not needed.
+
+
+![image](img/19-installation-select-series.png)
+
+
+> **Important:** The **`A`** (Base Linux System) series is **always required** for every installation, as it contains the essential system binaries, shell, and initialization tools needed to boot Slackware.
+
+
+**Summary of Common Package Series:**
+
+* **`A` (Base System):** Core utilities, basic filesystem layout, and essential tools required for a booting system (**Mandatory**).
+* **`AP` (Applications):** Non-graphical text-mode applications, system utilities, and console tools.
+* **`D` (Development):** Compilers (GCC), development libraries, build scripts, headers, and programming environments.
+* **`E` (GNU Emacs):** The GNU Emacs text editor and support packages.
+* **`F` (FAQ / Documentation):** System documentation, HOWTO documents, and FAQs.
+* **`K` (Kernel Sources):** Source code for the Linux kernel.
+* **`KDE` (KDE Plasma Desktop):** The full-featured KDE Plasma desktop environment and application suite.
+* **`L` (Libraries):** Shared system libraries required by console and graphical applications.
+* **`N` (Networking):** Networking utilities, daemons, and servers (DHCP, SSH, BIND, Apache, Mail, etc.).
+* **`T` (TeX / TeX Live):** The TeX/LaTeX typesetting system.
+* **`TCL` (Tcl/Tk):** Tcl/Tk scripting language tools and GUI toolkits.
+* **`X` (X Window System):** The X11 display server, drivers, fonts, and base windowing infrastructure.
+* **`XAP` (X Applications):** Graphical applications for X11 (web browsers, media players, image viewers).
+* **`XFCE` (XFCE Desktop):** The lightweight XFCE desktop environment.
+* **`Y` (Games):** Classic BSD console games and utilities.
+
+> Note: In my case I will install all series
+
+
+
+### 2.4.7 Install
+
+The **INSTALL** step is where the package installation process actually takes place. At this stage, Slackware prompts you to select a **prompt mode**, which determines how interactively the installer selects and unpacks software packages.
+
+![image](img/20-installation-select-full.png)
+
+
+Slackware provides several prompt modes to accommodate different deployment needs:
+
+* **`full` (Full Installation — Recommended):**
+  Automatically installs every package included in your selected package series without prompting for individual confirmation. This is the **strongly recommended** choice for almost all users. It guarantees that all shared system libraries and dependencies are satisfied, resulting in a stable and complete system.
+
+* **`terse`:**
+  Functions identically to `full`, but displays a compact, single-line status per package during installation rather than scrolling full package descriptions.
+
+* **`menu`:** 
+  Presents an interactive menu for each package series, allowing you to select or deselect individual packages prior to installation. Useful for experienced users looking to prune non-essential software.
+
+* **`expert`:** 
+  Provides granular, manual control over every package in every series. This mode is intended for advanced users building lightweight, specialized server appliances.
+
+* **`newbie`:**
+  Automatically installs mandatory base packages, then pauses and prompts you individually for every optional package while displaying its full description. While informative for newcomers wanting to explore Slackware's software suite, this method makes the installation long and tedious.
+
+* **`custom` / `tagpath`:**
+  Installs packages using custom, pre-configured **tagfiles**. Tagfiles allow system administrators to automate identical custom package selections across multiple deployments without manual menu interaction.
+
+
+> **Caution on Custom/Minimal Installations:**
+> Slackware does not feature automatic runtime dependency resolution. If you use `menu` or `expert` to unselect packages without a complete understanding of system dependencies, you risk omitting critical shared libraries and ending up with an unusable system.
+
+
+
+
+
+### 2.4.8 Configure
 
 Once all the packages are installed you're nearly finished. At this stage, Slackware will prompt you with a variety of configuration tasks for your new operating system. Many of these are optional, but most users will need to set something up here. Depending on the packages you've installed, you may be offered different configuration options than the ones shown here, but we've included all the really important ones.
 
