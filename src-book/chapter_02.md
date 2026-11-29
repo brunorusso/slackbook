@@ -435,16 +435,39 @@ Slackware provides several prompt modes to accommodate different deployment need
 > Slackware does not feature automatic runtime dependency resolution. If you use `menu` or `expert` to unselect packages without a complete understanding of system dependencies, you risk omitting critical shared libraries and ending up with an unusable system.
 
 
-
+![image](img/21-Installation-install-packages.png)
 
 
 ### 2.4.8 Configure
 
-Once all the packages are installed you're nearly finished. At this stage, Slackware will prompt you with a variety of configuration tasks for your new operating system. Many of these are optional, but most users will need to set something up here. Depending on the packages you've installed, you may be offered different configuration options than the ones shown here, but we've included all the really important ones.
+Once all selected packages are installed, you enter the final phase of the installation process: **CONFIGURE**. At this stage, Slackware prompts you through several post-installation setup tasks to prepare your newly installed system for its first boot.
 
-The first thing you'll likely be prompted to do is setup a boot disk. In the past this was typically a 1.44MB floppy disk, but today's Linux kernel is far too large to fit on a single floppy, so Slackware offers to create a bootable USB flash memory stick. Of course, your computer must support booting from USB in order to use a USB boot stick (most modern computers do). If you do not intend to use LILO or another traditional boot loader, you should consider making a USB boot stick. Please note that doing so will erase the contents of whatever memory stick you're using, so be careful.
+Depending on the package series you installed, the installer may present various configuration options, but the core setup sequence handles all critical system services, network parameters, and bootloader settings.
 
-![image](ps-imgs/usb-boot-stick.png)
+**USB Boot Stick Creation**
+
+The first prompt in the configuration phase typically offers to create a bootable rescue disk. 
+
+In earlier releases, Slackware created a 1.44 MB floppy disk for emergency recovery. Because modern Linux kernels and initial RAM disks are far too large to fit on floppy media, Slackware now offers to write a bootable Linux kernel image to a USB flash memory drive instead.
+
+![image](img/22-installation-make-usb-boot-disk.png)
+
+If you do not intend to install a bootloader to your main drive, or if you want a reliable fallback mechanism in case of system recovery, creating a USB boot stick is highly recommended. 
+
+> **Warning: Data Loss on USB Drive**
+> Writing a boot stick will completely format and erase the contents of the target USB memory stick. Make sure to backup any important files on the drive before confirming this step.
+
+
+
+
+
+
+
+
+
+>>>>>>>STOP HERE
+
+
 
 Nearly everyone will need to setup the LInux LOader, LILO. LILO is in charge of booting the Linux kernel and connecting to an initrd or the root filesystem. Without it (or some other boot loader), your new Slackware operating system will not boot. Slackware offers a few options here. The "simple" method attempts to automatically configure LILO for your computer, and works well with very simple systems. If Slackware is the only operating system on your computer, it should configure and install LILO for you without any hassels. If you don't trust the simpler method to work, or if you want to take an in-depth look at how to configure LILO, the "expert" method is really not all that complicated. This method will take you through each step and offer to setup dual-boot for Windows and other Linux operating systems. It also allows you to append kernel command parameters (most users will not need to specify any though).
 
