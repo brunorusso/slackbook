@@ -444,7 +444,7 @@ Once all selected packages are installed, you enter the final phase of the insta
 
 Depending on the package series you installed, the installer may present various configuration options, but the core setup sequence handles all critical system services, network parameters, and bootloader settings.
 
-**USB Boot Stick Creation**
+### 2.4.8.1 USB Boot Stick Creation
 
 The first prompt in the configuration phase typically offers to create a bootable rescue disk. 
 
@@ -461,7 +461,7 @@ If you do not intend to install a bootloader to your main drive, or if you want 
 In our example scenario, we will select **`<Skip>`** to proceed directly with bootloader installation. However, keeping a bootable USB drive or installation media available is strongly recommended for system recovery and emergency troubleshooting.
 
 
-**Bootloader Configuration (ELILO for UEFI / NVMe)**
+### 2.4.8.2 Bootloader Configuration (ELILO for UEFI / NVMe)
 
 When installing Slackware on modern hardware in UEFI mode (such as our 250 GB NVMe SSD setup), the installer automatically detects the UEFI firmware and presents a dedicated prompt regarding bootloader selection.
 
@@ -493,7 +493,7 @@ This step finished with the message.
 
 
 
-**Console Mouse Configuration (GPM)**
+### 2.4.8.3 Console Mouse Configuration (GPM)
 
 Next, Slackware prompts you to configure the console mouse server, **GPM** (*General Purpose Mouse*). 
 
@@ -511,7 +511,7 @@ After selecting the protocol, the installer will ask if you want to automaticall
 
 
 
-**Network Configuration (`netconfig`)**
+### 2.4.8.4 Network Configuration (`netconfig`)
 
 The next stage in the configuration phase is setting up your network parameters using Slackware's **`netconfig`** utility. 
 
@@ -616,7 +616,7 @@ So, you complete network configuration!
 
 
 
-4. **Startup Services Configuration**
+### 2.4.8.5 Startup Services Configuration
 
 Once your network configuration is complete, Slackware prompts you to select which system services (daemons) should be automatically launched at boot time.
 
@@ -642,7 +642,7 @@ If you are unsure which services to enable, you can safely leave the default sel
 
 
 
-5. **Console / Screen Font Configuration (FONTCONFIG)**
+### 2.4.8.6 Console / Screen Font Configuration (FONTCONFIG)
 
 Slackware gives you the opportunity to customize the text-mode size screen font used across your virtual consoles (`tty1` through `tty6`).
 
@@ -660,7 +660,7 @@ This step invokes the **`FONTCONFIG`** utility, allowing you to select alternati
 
 
 
-6. **Hardware Clock & Timezone Configuration**
+### 2.4.8.7 Hardware Clock & Timezone Configuration
 
 Every operating system needs to maintain accurate system time. In this step, Slackware guides you through configuring your Hardware Clock (RTC) and selecting your geographic Timezone.
 
@@ -692,7 +692,7 @@ Next, Slackware displays an extensive list of global regions and timezones deriv
 Scroll through the list using the arrow keys to locate and select your specific region (for example, `America/Sao_Paulo`, `America/New_York`, or `Europe/London`), then press **`Enter`** to confirm your selection.
 
 
-7. **Default Editor Configuration (ex / vi)**
+### 2.4.8.8 Default Editor Configuration (ex / vi)
 
 Slackware allows you to select which `vi` clone will serve as the system's default text editor.
 
@@ -718,7 +718,7 @@ Slackware provides three options:
 
 
 
-8. **Default Desktop Environment Configuration (`xwmconfig`)**
+### 2.4.8.9 Default Desktop Environment Configuration (`xwmconfig`)
 
 
 If you installed the **X** (X Window System) package series, the installer prompts you to select the default desktop environment or window manager for your system.
@@ -737,7 +737,7 @@ Slackware includes a variety of desktop environments and lightweight window mana
 > * **Per-User Customization:** The selection made during installation applies as the system-wide default. However, individual users can override this setting at any time after logging in by running **`xwmconfig`** directly from their own user shell prompt.
 
 
-9. **Root Password Configuration**
+### 2.4.8.10 Root Password Configuration
 
 The final configuration step is setting a password for the **root** user. 
 
@@ -756,7 +756,7 @@ The `root` user is the administrative superuser on Slackware and all UNIX-like o
 
 
 
-10. **Reboot & Post-Installation First Steps**
+### 2.4.8.11 Reboot & Post-Installation First Steps
 
 Once configuration is complete, the installer displays the **SETUP COMPLETE** prompt instructing you to reboot your system.
 
