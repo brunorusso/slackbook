@@ -16,7 +16,7 @@ Slackware is renowned for being lightweight, efficient, and capable of running o
   * **Server / Command Line:** 512 MB to 1 GB RAM minimum.
   * **Desktop / Graphical Environments (KDE, XFCE, Web Browsers):** 2 GB RAM or more is strongly recommended for a smooth desktop experience.
 * **Disk Space:**
-  * **Full Installation:** A complete installation of all package series requires approximately 16–18 GB of raw disk space.
+  * **Full Installation:** A complete installation of all package series requires approximately 25–27 GB of raw disk space.
   * **Recommended Allocation:** A minimum partition size of **25 GB to 50 GB** is recommended to allow adequate room for temporary build files, system logs, and user data.
   * **Minimal Installation:** If disk space is severely constrained, you can perform a custom installation containing only the core base system (Series `A`), requiring significantly less space.
 
@@ -186,7 +186,7 @@ root@darkstar:/# cgdisk /dev/nvme0n1
 ![image](img/07-cgdisk_warning.png)
 
 
-1. Creating the EFI System Partition (ESP)
+1. **Creating the EFI System Partition (ESP)**
 
 - Use the Up/Down arrow keys to highlight the Free Space.
 - Select [ New ] at the bottom menu and press Enter.
@@ -195,21 +195,21 @@ root@darkstar:/# cgdisk /dev/nvme0n1
 - Hex code: Type EF00 (EFI System) and press Enter.
 - Partition name: Type EFI System and press Enter.
 
-2. Creating the Swap Partition
+2. **Creating the Swap Partition**
 - Highlight the remaining Free Space, select [ New ], and press Enter.
 - First sector: Press Enter to accept the default.
 - Size: Type 4G and press Enter.
 - Hex code: Type 8200 (Linux swap) and press Enter.
 - Partition name: Type Swap and press Enter.
 
-3. Creating the Root Partition (/)
+3. **Creating the Root Partition (/)**
 - Highlight the remaining Free Space, select [ New ], and press Enter.
 - First sector: Press Enter to accept the default.
 - Size: Press Enter to allocate all remaining disk space (~245.5 GB).
 - Hex code: Type 8300 (Linux filesystem) and press Enter.
 - Partition name: Type Root and press Enter.
 
-4. Writing Changes to Disk
+4. **Writing Changes to Disk**
 - Select [ Write ] from the bottom menu and press Enter.
 - Type yes when prompted to confirm writing the new partition table to disk.
 - Select [ Quit ] to exit cgdisk and return to the root shell prompt.
@@ -458,53 +458,332 @@ If you do not intend to install a bootloader to your main drive, or if you want 
 > Writing a boot stick will completely format and erase the contents of the target USB memory stick. Make sure to backup any important files on the drive before confirming this step.
 
 
+In our example scenario, we will select **`<Skip>`** to proceed directly with bootloader installation. However, keeping a bootable USB drive or installation media available is strongly recommended for system recovery and emergency troubleshooting.
+
+
+**Bootloader Configuration (ELILO for UEFI / NVMe)**
+
+When installing Slackware on modern hardware in UEFI mode (such as our 250 GB NVMe SSD setup), the installer automatically detects the UEFI firmware and presents a dedicated prompt regarding bootloader selection.
+
+![image](img/23-installation-lilo.png)
+
+The installer displays the following warning:
+
+> **UEFI FIRMWARE DETECTED**
+> Since LILO (the traditional LInux LOader) does not work with machines running UEFI firmware (except in Legacy BIOS mode), you probably do not need to install it. Instead, you'll need ELILO, which is a version of LILO designed to work with EFI/UEFI systems.
+
+Slackware offers two choices at this prompt:
+
+* **`skip` (Recommended & Selected):** Skips traditional LILO installation and proceeds directly to the **`eliloconfig`** setup tool designed for UEFI systems.
+* **`install`:** Installs traditional LILO anyway (only intended for legacy BIOS/CSM mode).
+
+
+Selecting **`<skip>`** automatically launches **`eliloconfig`**, Slackware's automated installer for the EFI Linux Loader. Then select **install**.
+
+![image](img/24-installation-elilo.png)
+
+
+After installation elilo and configure, the **setup** show the message **Install Boot Menu Entry**. Select **install**
+
+![image](img/25-installation-boot-menu.png)
+
+This step finished with the message.
+
+![image](img/26-installation-elilo-installed.png)
+
+
+
+**Console Mouse Configuration (GPM)**
+
+Next, Slackware prompts you to configure the console mouse server, **GPM** (*General Purpose Mouse*). 
+
+This step configures mouse support for text-mode virtual consoles outside of graphical desktop environments. Enabling GPM allows you to easily select, copy, and paste text directly within the terminal prompt using your mouse buttons.
+
+In most cases, the installer will automatically detect your connected mouse (whether USB, PS/2, or virtualized) and pre-select the appropriate driver protocol (such as **`imps2`** for standard wheel mice). If the highlighted selection is correct, simply press **`Enter`** to accept it; otherwise, you can manually choose the protocol matching your specific hardware.
+
+![image](img/27-installation-configure-mouse.png)
+
+After selecting the protocol, the installer will ask if you want to automatically start the GPM program at boot time. Selecting **`<Yes>`** is recommended for convenient command-line operation.
+
+
+![image](img/28-installation-configure-mouse-confirm.png)
 
 
 
 
+**Network Configuration (`netconfig`)**
+
+The next stage in the configuration phase is setting up your network parameters using Slackware's **`netconfig`** utility. 
+
+If you do not wish to configure your network at this stage (for example, on an offline machine), you can safely select **`<No>`** to skip it and run `netconfig` from the shell prompt later. Otherwise, selecting **`<Yes>`** launches the step-by-step setup wizard.
+
+![image](img/29-installation-enabler-network.png)
 
 
 
->>>>>>>STOP HERE
+1. **Hostname**
+
+The first prompt asks you to enter a **Hostname** for your computer. A hostname is a single-word identifier that names your system on the local network (for example, `darkstar`, `workstation`, or `slackware`).
+
+![image](img/30-installation-enabler-network-hostname.png)
+
+Type your chosen hostname and select **`<OK>`** (or press **`Enter`** to proceed).
+
+
+2. **Domainname**
+
+Next, the installer prompts you for your network's **Domain Name** (such as `example.org`, `example.net`, or `localdomain`).
+
+The combination of the hostname and domain name forms your system's Fully Qualified Domain Name (FQDN), such as `darkstar.example.net`. This identity is used across local networks, internal DNS resolution, and system logs (`/etc/hosts`).
+
+![image](img/31-installation-enabler-network-domain.png)
+
+
+> **Fun Fact: Why "darkstar"?**
+> If you choose to skip network configuration, Slackware automatically assigns your machine the default hostname **`darkstar`**—a classic homage by Patrick Volkerding to the 1968 Grateful Dead song *Dark Star*.
+
+3. **Network Address & IP Configuration**
+
+After setting your hostname and domain name, `netconfig` moves on to network adapter and IP address assignment.
+
+1. VLAN Tagging Configuration
+
+The first prompt asks whether your network interface requires **VLAN (Virtual Local Area Network)** tagging.
+
+
+![image](img/32-installation-vlan-yes-no.png)
+
+* **`<No>` (Default):** Select this for standard home, office, or virtual machine networks where network traffic is untagged. 
+* **`<Yes>`:** Select this if your network switch requires an explicit **VLAN ID** (802.1Q tagging) on the network interface. If selected, the next screen will prompt you to enter your assigned 12-bit VLAN ID number.
+
+> Note: In my installation VLAN it's not necessary
+
+
+2. Selecting the IP Address Method
+
+Next, you must choose how your system acquires its IP address on the network. Slackware provides three options:
+
+1. **`static IP` Use a static IPv4 or IPv6 address to configure ethernet:**
+   Manually assigns a fixed, permanent IP address to your network interface. This is essential when installing Slackware as a dedicated network server (such as a web server, database host, or SSH gateway) that must maintain a predictable address. Selecting this will prompt you to enter:
+   * **IP Address** (e.g., `192.168.1.50` or IPv6 address)
+   * **Subnet Netmask** (e.g., `255.255.255.0`)
+   * **Default Gateway IP** (e.g., `192.168.1.1`)
+   * **Primary Nameserver / DNS IP** (e.g., `1.1.1.1` or `8.8.8.8`)
+
+2. **`DHCP` Use a DHCP (IPv4 or IPv6) server to configure ethernet:**
+   Uses Slackware's traditional initialization scripts (`/etc/rc.d/rc.inet1`) to request a dynamic IP address from a local router or DHCP server upon system boot. Recommended for fixed Ethernet connections on home or office networks where `NetworkManager` overhead is not needed.
+
+   > **Note on DHCP Hostname:**
+   > Some network providers or enterprise DHCP servers require clients to submit a specific **DHCP Hostname** before issuing an IP lease. If prompted on the subsequent screen, enter your hostname (or leave it blank if not required).
+
+3. **`NetworkManager` Autoconfigure network using NetworkManager (selecionado):**
+   Delegates network management to the `NetworkManager` daemon. This is the simplest and most flexible option for modern workstations, laptops, and virtual machines—especially those using Wi-Fi or switching between multiple wired and wireless networks. It integrates seamlessly with desktop tray applets in KDE Plasma and XFCE for easy network configuration.
+
+4. **`SLAAC` Use SLAAC to configure ethernet (IPv6 only):**
+   Automatically configures IPv6 network addresses using Router Advertisement (RA) messages broadcast by IPv6 routers on the local network. Use this option in modern IPv6 environments that do not rely on a stateful DHCPv6 server.
+
+5. **`loopback` Set up a loopback connection (modem or no net):**
+   Configures only the local internal loopback adapter (`127.0.0.1` / `::1`). Select this option if your computer lacks a network card, uses a dial-up modem to be configured later, or is intended to operate completely offline.
+
+![image](img/33-installation-enabler-network-option.png)
+
+
+My choice is **DHCP**.
+
+
+If you select **`DHCP`**, the installer prompts you to specify which IP protocol version to configure:
+
+![image](img/34-installation-dhcp-v4-v6.png)
+
+* **`DHCPv4`:** Configures standard IPv4 networking only. This is the safest choice for legacy networks or routers without IPv6 support.
+* **`DHCPv6`:** Configures IPv6 networking only, intended for pure IPv6 network environments.
+* **`Both` (Selected in our scenario):** Attempts to request address leases for **both IPv4 and IPv6** simultaneously. This is the recommended setting for modern dual-stack networks where your Internet Service Provider (ISP) or local router provides dual-stack connectivity.
+
+
+In specific situations is necessary inform the hostname. In my case I will skip this section
+
+![image](img/35-installation-dhcp-v4-v6-hostname.png)
+
+
+The last message in network configuration is abou loopback. The information is **default** and I recommend do not change this information, just select `<Yes>` option.
+
+![image](img/36-installation-setup-loopback.png)
+
+
+So, you complete network configuration!
+
+![image](img/37-installation-network-finish.png)
 
 
 
-Nearly everyone will need to setup the LInux LOader, LILO. LILO is in charge of booting the Linux kernel and connecting to an initrd or the root filesystem. Without it (or some other boot loader), your new Slackware operating system will not boot. Slackware offers a few options here. The "simple" method attempts to automatically configure LILO for your computer, and works well with very simple systems. If Slackware is the only operating system on your computer, it should configure and install LILO for you without any hassels. If you don't trust the simpler method to work, or if you want to take an in-depth look at how to configure LILO, the "expert" method is really not all that complicated. This method will take you through each step and offer to setup dual-boot for Windows and other Linux operating systems. It also allows you to append kernel command parameters (most users will not need to specify any though).
+4. **Startup Services Configuration**
 
-LILO is a very important part of your Slackware system, so an entire section of the next chapter is devoted to it. If you're having difficulty configuring LILO at this stage, you may want to skip ahead and read Chapter 3 first, then return here.
+Once your network configuration is complete, Slackware prompts you to select which system services (daemons) should be automatically launched at boot time.
 
-![image](ps-imgs/setup-lilo.png)
+Helpful descriptions for each service are displayed alongside the service names and at the bottom of the dialog screen. 
 
-This simple step allows you to configure and activate a console mouse for use outside of the graphical desktops. By activating a console mouse, you'll be able to easily copy and paste from within the Slackware terminal. Most users will need to choose one of the first three options, but many are offered, and yes those ancient two-button serial mice do work.
+![image](img/38-installation-enabler-load.png)
 
-![image](ps-imgs/setup-mouse.png)
 
-The next stage in configuring your install is the network configuration. If you don't wish to configure your network at this stage, you may decline, but otherwise you'll be prompted to provide a hostname for your computer. If you're unsure what to do here, you might want to read through first.
+Common services presented during this step include:
 
-The following screens will prompt you first for a hostname, then for a domainname, such as example.org. The combination of the hostname and the domainname can be used to navigate between computers in your network if you use an internal DNS service or maintain your `/etc/hosts` file. If you skip setting up your network, Slackware will name your computer "darkstar" after a song by the Grateful Dead.
+* **`rc.bind` (DNS Server):** Runs a local BIND domain name server.
+* **`rc.cups` (Common UNIX Printing System):** Manages local and network printers.
+* **`rc.httpd` (Apache Web Server):** Runs the Apache HTTP server.
+* **`rc.ntpd` (Network Time Protocol Daemon):** Keeps system time synchronized with network time servers.
+* **`rc.samba` (Samba File/Print Sharing):** Shares files and printers with Windows network clients.
+* **`rc.sshd` (OpenSSH Server):** Enables secure remote command-line access to your system (**Recommended** if you plan to access the computer over the network).
 
-You have three options when setting your IP address; you may assign it a static IP, use DHCP, or configure a loopback connection. The simplest option, and probably the most common for laptops or computers on a basic network, is to let a DHCP server assign IP addresses dynamically. Unless you are installing Slackware for use as a network server, you probably do not need to setup a static IP address. If you're not sure which of these options to choose, pick DHCP.
 
-Rarely DHCP servers requires you specify a DHCP hostname before you're permitted to connect. You can enter this on the Set DHCP Hostname screen. This is almost always be the same hostname you entered earlier.
+If you are unsure which services to enable, you can safely leave the default selections intact.
 
-If you choose to set a static IP address, Slackware will ask you to enter it along with the netmask, gateway IP address, and what nameserver to use.
+> **How Slackware Manages Services:**
+> Slackware uses a BSD-style init system located in `/etc/rc.d/`. Enabling a service in this menu sets the executable bit on its corresponding init script (e.g., `chmod +x /etc/rc.d/rc.sshd`). If disabled, the execute bit is removed (`chmod -x`). You can easily reconfigure startup services at any time after installation by running **`pkgtool`** as root or by manually modifying file permissions in `/etc/rc.d/`.
 
-The final screen during static IP address configuration is a confirmation screen, where you're permitted to accept your choices, edit them, or even restart the IP address configuration in case you decide to use DHCP instead.
 
-Once your network configuration is completed Slackware will prompt you to configure the startup services that you wish to run automatically upon boot. Helpful descriptions of each service appear both to the right of the service name as well as at the bottom of the screen. If you're not sure what to turn on, you can safely leave the defaults in place. What services are started at boot time can be easily modified later with `pkgtool` .
 
-Every computer needs to keep track of the current time, and with so many timezones around the world you have to tell Slackware which one to use. If your computer's hardware clock is set to UTC (Coordinated Universal Time), you'll need to select that; most hardware clocks are not set to UTC from the factory (though you could set it that way on your own; Slackware doesn't care). Then simply select your timezone from the list provided and off you go.
+5. **Console / Screen Font Configuration (FONTCONFIG)**
 
-![image](ps-imgs/setup-timezone.png)
+Slackware gives you the opportunity to customize the text-mode size screen font used across your virtual consoles (`tty1` through `tty6`).
 
-If you installed the X disk set, you'll be prompted to select a default window manager or desktop environment. What you select here will apply to every user on your computer, unless that user decides to run `xwmconfig` (1) and choose a different one. Don't be alarmed if the options you see below do not match the ones Slackware offers you. `xwmconfig` only offers choices that you installed. So for example, if you elected to skip the "KDE" disk set, KDE will not be offered.
+This step invokes the **`FONTCONFIG`** utility, allowing you to select alternative screen fonts (stored in `/usr/share/kbd/consolefonts/`) for displaying international character sets or improving text readability on modern high-resolution displays.
 
-![image](ps-imgs/setup-xwmconfig.png)
+![image](img/39-installation-enabler-console-font.png)
 
-The last configuration step is setting a root password. The root user is the "super user" on Slackware and all other UNIX-like operating systems. Think of root as the Administrator user. root knows all, sees all, and can do all, so setting a strong root password is just common sense.
 
-With this last step complete, you can now exit the Slackware installer and reboot with a good old <kbd>CTRL</kbd> + <kbd>ALT</kbd> + <kbd>DELETE</kbd> . Remove the Slackware installation disk, and if you performed all the steps correctly, your computer will boot into your new Slackware linux system. If something went wrong, you probably skipped the LILO configuration step or made an error there somehow. Thankfully, the next chapter should help you sort that out.
+* **`<No>` (Default / Skip):** Retains the standard hardware VGA console font. This is the simplest choice for standard US/Latin text displays.
+* **`<Yes>` (Select Font):** Displays a menu of available console fonts (such as `lat1-16.psfu`, `ter-116n`, or specific ISO/Unicode character sets). Choosing a font immediately applies it to your current setup session so you can test its appearance.
 
-When you have rebooted into your new Slackware installation, the very first step you should take is to create a user. By default, the only user that exists after the install is the root user, and it's dangerous to use your computer as root, given that there are no restrictions as to what that user can do.
+> **How Slackware Saves Console Fonts:**
+> When a custom font is selected, the installer creates or updates the **`/etc/rc.d/rc.font`** startup script and sets it as executable (`chmod +x`). During boot, `/etc/rc.d/rc.M` automatically executes `rc.font` to apply your chosen font to all virtual text terminals.
 
-The quickest and easiest way to create a normal user for yourself is to log in as root with the root password that you created at the end of the intallation process, and then issue the `adduser` command. This will interactively assist you in creating a user; see  the section called “Managing Users and Groups” for more information.
+
+
+
+6. **Hardware Clock & Timezone Configuration**
+
+Every operating system needs to maintain accurate system time. In this step, Slackware guides you through configuring your Hardware Clock (RTC) and selecting your geographic Timezone.
+
+
+1. **Hardware Clock (UTC vs. Local Time)**
+
+First, the installer asks whether your computer's hardware clock is set to **UTC** (Coordinated Universal Time) or **Local Time**:
+
+
+* **`<No>` (Hardware Clock set to Local Time):**
+  Select this option if your motherboard's RTC is set to **Local Time**. This is typical for systems that dual-boot with Microsoft Windows, as Windows traditionally sets the hardware clock to local wall-clock time.
+
+* **`<Yes>` (Hardware Clock set to UTC):**
+  Select this option if your motherboard's real-time clock (RTC) is configured in **UTC**. Linux applies your timezone offset dynamically, which is the standard and recommended setup for pure Linux installations, servers, and virtual machines to handle Daylight Saving Time transitions seamlessly.
+
+
+![image](img/40-installation-hardware-clock.png)
+
+  
+2. Timezone Selection
+
+Next, Slackware displays an extensive list of global regions and timezones derived from the standard `zoneinfo` database (located in `/usr/share/zoneinfo/`).
+
+
+![image](img/41-installation-timezone.png)
+
+
+
+Scroll through the list using the arrow keys to locate and select your specific region (for example, `America/Sao_Paulo`, `America/New_York`, or `Europe/London`), then press **`Enter`** to confirm your selection.
+
+
+7. **Default Editor Configuration (ex / vi)**
+
+Slackware allows you to select which `vi` clone will serve as the system's default text editor.
+
+This step creates symbolic links in `/usr/bin/` for `/usr/bin/vi` and `/usr/bin/ex`, pointing to your chosen editor executable.
+
+
+![image](img/42-installation-default-editor.png)
+
+Slackware provides three options:
+
+* **`elvis` - Slackware's traditional ex/vi, no UTF8 support:**
+  Slackware's traditional default `vi` clone from earlier releases. While fast and lightweight, **`elvis` does not support UTF-8** character encoding.
+
+* **`nvi` - Classic BSD ex/vi, supports UTF8:**
+  The classic BSD `vi` implementation, providing a lightweight editing environment with UTF-8 support.
+
+* **`vim` - Vi IMproved - top rated ex/vi clone, supports UTF8:**
+  The de facto standard `vi` clone. It includes full UTF-8 character support, syntax highlighting, multi-level undo, and advanced text manipulation features.
+
+
+> **System Impact:**
+> Selecting **`vim`** ensures that standard command-line utilities and user shell commands calling `vi` or `ex` automatically invoke `vim` with modern UTF-8 support.
+
+
+
+8. **Default Desktop Environment Configuration (`xwmconfig`)**
+
+
+If you installed the **X** (X Window System) package series, the installer prompts you to select the default desktop environment or window manager for your system.
+
+This step runs the **`xwmconfig`** tool, which configures the system-wide default X startup file (`/etc/X11/xinit/xinitrc`).
+
+
+![image](img/43-installation-x11.png)
+
+
+Slackware includes a variety of desktop environments and lightweight window managers (such as **KDE Plasma**, **XFCE**, **Fluxbox**, **Blackbox**, **WindowMaker (wmaker)**, **FVWM2**, **TWM** and **MWM**). 
+
+
+> **Important Notes on Desktop Selection:**
+> * **Installed Series Dependency:** `xwmconfig` only displays options for environments that were actually installed during package selection. For example, if you chose to skip the `KDE` or `XFCE` package series, those options will not appear in the menu.
+> * **Per-User Customization:** The selection made during installation applies as the system-wide default. However, individual users can override this setting at any time after logging in by running **`xwmconfig`** directly from their own user shell prompt.
+
+
+9. **Root Password Configuration**
+
+The final configuration step is setting a password for the **root** user. 
+
+The `root` user is the administrative superuser on Slackware and all UNIX-like operating systems. Because `root` possesses unrestricted system privileges—with the ability to modify any file, manage processes, and reconfigure system settings—establishing a strong, secure root password is vital for system security.
+
+
+![image](img/44-installation-root-passord.png)
+
+1. Select **`<Yes>`** when prompted to set the root password.
+2. The installer will temporarily exit the graphical dialog and drop to a standard text console prompt.
+
+![image](img/45-installation-root-passord-definition.png)
+
+3. Type your desired password and press **`Enter`**. For security reasons, the characters will **not** be displayed on the screen as you type.
+4. Re-type the password when prompted to verify it.
+
+
+
+10. **Reboot & Post-Installation First Steps**
+
+Once configuration is complete, the installer displays the **SETUP COMPLETE** prompt instructing you to reboot your system.
+
+![image](img/46-installation-reboot.png)
+
+
+1. Select **`<OK>`** and exit the setup main menu.
+2. The main screen of setup is displayed
+3. Select the last option **EXIT**. You see a message to remove the installation disk, press `enter`.
+
+
+![image](img/47-installation-reboot-shell.png)
+
+Select the option `Reboot`. Ths system will be reboot.
+
+
+
+## 2.5. First Login and Creating a Normal User Account
+
+When your computer finishes booting and presents the local console login prompt, the very first task you should perform is creating a regular, unprivileged user account.
+
+By default, the only user account present on a fresh Slackware installation is **`root`**. Operating your computer daily as `root` is dangerous, as the superuser account has unrestricted access to alter or delete system files without confirmation.
+
+To set up a standard user account:
+
+1. Log in at the terminal prompt as **`root`** using the password created at the end of the installation process.
+2. Run the interactive **`adduser`** command:
+
+> Security Tip:
+> For detailed instructions on managing user permissions, password policies, and group memberships, see Chapter 9 ("Users and Groups").
