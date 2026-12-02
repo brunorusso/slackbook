@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>4. Basic Shell Commands</title>
+  <style>
+    :root { --page-bg: #faf8f4; --panel-bg: #ffffff; --border: #d8d3c6; --text: #1f2933; --accent: #005a9c; --code-bg: #f3f4f6; }
+    body { margin: 0; background: var(--page-bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.7; }
+    main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .book-section, .book-menu { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem 1.5rem 2rem; }
+    .book-section img { max-width: 100%; height: auto; display: block; margin: 1rem auto; }
+    .book-section pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid var(--border); padding: 0.55rem; }
+    .chapter-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+    .chapter-nav a { color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 0.9rem; }
+    .chapter-nav a:hover { background: #eef6fb; }
+</style>
+</head>
+<body>
+  <main><section id="chapter_04" class="book-section"><h1 id="4-basic-shell-commands">4. Basic Shell Commands</h1>
+<p>So you've installed Slackware and you're staring at a terminal prompt, what now? Now would be a good time to learn about the basic command line tools. And since you're staring at a blinking cursor, you probably need a little assistance in knowing how to get around, and that is what this chapter is all about.</p>
+<h2 id="41-system-documentation">4.1 System Documentation</h2>
+<p>While it is common nowadays to consult an Artificial Intelligence or search the web when you get stuck, there are many situations—such as setting up a new server or troubleshooting network connectivity—where you won't have internet access. Furthermore, local documentation guarantees you are reading the exact manual for the version installed on your system. For a fast, reliable, and completely offline way to get help, Slackware comes with lots of built-in documentation for nearly every installed application.</p>
+<p>Perhaps the most common method of reading system documentation is <code>man</code> (1). <code>man</code> (short for <em>manual</em>) will bring up the included man-page for any application, system call, configuration file, or library you tell it to. For example, <code>man man</code> will bring up the man-page for <code>man</code> itself.</p>
+<p>Unfortunately, you may not always know what application you need to use for the task at hand. Thankfully, <code>man</code> has built-in search abilities. Using the <code>-k</code> switch will cause <code>man</code> to search for every man-page that matches your search terms.</p>
+<p>The man-pages are organized into groups or sections by their content type. For example, section 1 is for user applications. <code>man</code> will search each section in order and display the first match it finds. Sometimes you will find that a man-page exists in more than one section for a given entry. In that case, you will need to specify the exact section to look in. In this book, all applications and a number of other things will have a number on their right-hand side in parenthesis. This number is the man page section where you will find information on that tool.</p>
+<pre><code class="language-text">darkstar:~$ man -k nfsd
+nfsd (7)             - special filesystem for controlling Linux NFS server
+nfsd (8)             - NFS server process
+nfsdcld (8)          - NFSv4 Client Tracking Daemon
+nfsdclddb (8)        - Tool for manipulating the nfsdcld sqlite database
+nfsdclnts (8)        - print various nfs client information for knfsd server.
+nfsdcltrack (8)      - NFSv4 Client Tracking Callout Program
+nfsdctl (8)          - control program for the Linux kernel NFS server
+rpc.nfsd (8)         - NFS server process
+
+darkstar:~$ man 7 nfsd
+</code></pre>
+<p>The table below shows the section numbers of the manual followed by the types of pages they contain.</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>User Commands</td>
+</tr>
+<tr>
+<td>2</td>
+<td>System Calls, provided by the kernel</td>
+</tr>
+<tr>
+<td>3</td>
+<td>C Library Calls</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Devices</td>
+</tr>
+<tr>
+<td>5</td>
+<td>File Formats / Protocols</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Games</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Conventions / Macro Packages</td>
+</tr>
+<tr>
+<td>8</td>
+<td>System Administration</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Kernel API Descriptions</td>
+</tr>
+</tbody>
+</table>
+<h2 id="42-dealing-with-files-and-directories">4.2 Dealing with Files and Directories</h2>
+<h3 id="421-listing-files-and-directory-contents">4.2.1 Listing Files and Directory Contents</h3>
+<p><code>ls</code> is used to list files and directories, their permissions, size, type, inode number, owner and group, and plenty of additional information. For example, let's list what's in the <code>/</code> directory for your new Slackware Linux system.</p>
+<pre><code class="language-text">
+darkstar:~$ ls / 
+bin/  boot/  dev/  etc/  home/  lib/  lib64/  lost+found/  media/  
+mnt/  opt/  proc/  root/  run/  sbin/  srv/  sys/  tmp/  usr/  var/
+
+</code></pre>
+<p>Notice that each of the listings is a directory. These are easily distinguished from regular files due to the trailing /; standard files do not have a suffix. Additionally, executable files will have an asterisk suffix. But <code>ls</code> can do so much more. To get a view of the permissions of a file or directory, you'll need to do a "long list".</p>
+<pre><code class="language-text">
+darkstar:~$ ls -l /home/brusso/
+total 26804
+drwxr-xr-x    2 brusso users     4096 Oct 21 07:36 Desktop
+drwxr-xr-x    5 brusso users     4096 Oct 10 18:44 Documents
+drwxr-xr-x   20 brusso users    61440 Oct 21 09:40 Downloads
+drwx------    2 brusso users     4096 Oct  2  2025 Mail
+drwxr-xr-x    2 brusso users     4096 Feb 14  2025 Music
+drwxr-xr-x    4 brusso users     4096 Feb 26  2026 Pictures
+-rw-r--r--    1 brusso users      220 Oct 17 12:19 imagem.yaml
+-rw-------    1 brusso users    48099 Oct  2  2025 invoice2340711909.pdf
+-rw-r--r--    1 brusso users  2567342 Jan 27  2026 print.pdf
+
+</code></pre>
+<p>A long listing lets you view the permissions, user and group ownership, file size, last modified date, and of course, the file name itself. Notice that the first six entries are directories, and the last three entries are files. This is denoted by the very first character on the line. Regular files get a "-"; directories get a "d". There are several other file types with their own indicators. Symbolic links for example will have an "l".</p>
+<p>Lastly, we'll show you how to list dot-files, or hidden files. Unlike other operating systems such as Microsoft Windows, there is no special property that differentiates "hidden" files from "unhidden" files. A hidden file simply begins with a dot. To display these files along with all the others, you just need to pass the <code>-a</code> argument to <code>ls</code>.</p>
+<pre><code class="language-text">
+darkstar:~$ ls -a /home/brusso
+./          .docker/        .viminfo    
+../         .gnupg/         .vscode/    
+.bashrc     .links/         .xscreensaver  
+.cache/     .local/         .xsnowrc      
+.config/    .openoffice/    Documents/
+.cups/      .screenrc
+
+</code></pre>
+<p>You also likely noticed that your files and directories appear in different colors. Many of the enhanced features of <code>ls</code> such as these colors or the trailing characters indicating file-type are special features of the <code>ls</code> program that are turned on by passing various arguments. As a convenience, Slackware sets up <code>ls</code> to use many of these optional arguments by default. These are controlled by the LS_OPTIONS and LS_COLORS environment variables. We will talk more about environment variables in Chapter 5.</p>
+<h3 id="422-moving-around-the-filesystem">4.2.2 Moving Around the Filesystem</h3>
+<p><code>cd</code> is the command used to change directories. Unlike most other commands, <code>cd</code> is actually not its own program, but is a shell built-in. Basically, that means <code>cd</code> does not have its own man page. You'll have to check your shell's documentation for more details on the <code>cd</code> you may be using. For the most part though, they all behave the same.</p>
+<pre><code class="language-text">
+darkstar:~$ cd / 
+darkstar:/$ ls 
+bin/  boot/  dev/  etc/  home/  lib/  lib64/  lost+found/  media/  
+mnt/  opt/  proc/  root/  run/  sbin/  srv/  sys/  tmp/  usr/  var/
+darkstar:/$cd /usr/local 
+darkstar:/usr/local$
+
+</code></pre>
+<p>Notice how the prompt changed when we changed directories? The default Slackware shell does this as a quick, easy way to see your current directory, but this is not actually a function of <code>cd</code>. If your shell doesn't operate in this way, you can easily get your current working directory with the <code>pwd</code> command. (Most UNIX shells have configurable prompts that can be coaxed into providing this same functionality. In fact, this is another convenience setup in the default shell for you by Slackware.)</p>
+<pre><code class="language-text">
+darkstar:~$ pwd 
+/usr/local
+
+</code></pre>
+<h3 id="423-file-and-directory-creation-and-deletionremoving">4.2.3 File and Directory Creation and Deletion/Removing</h3>
+<p>While most applications can and will create their own files and directories, you'll often want to do this on your own. Thankfully, it's very easy using <code>touch</code> and <code>mkdir</code>.</p>
+<p><code>touch</code> actually modifies the timestamp on a file, but if that file doesn't exist, it will be created.</p>
+<pre><code class="language-text">
+darkstar:~/foo$ ls -l
+-rw-r--r-- 1 brusso users 0 Oct 21 21:13 file1.txt
+darkstar:~/foo$ touch file2.txt
+-rw-r--r-- 1 brusso users 0 Oct 21 21:13 file1.txt
+-rw-r--r-- 1 brusso users 0 Oct 21 21:14 file2.txt
+darkstar:~/foo$ touch file2.txt
+-rw-r--r-- 1 brusso users 0 Oct 21 21:13 file1.txt
+-rw-r--r-- 1 brusso users 0 Oct 21 21:15 file2.txt
+
+</code></pre>
+<p>Note how <code>file2.txt</code> was created in our second command, and the third command simply updated the timestamp on <code>file2.txt</code></p>
+<p><code>mkdir</code> is used for (obviously enough) making directories. <code>mkdir foo</code> will create the directory "foo" within the current working directory. Additionally, you can use the <code>-p</code> argument to create any missing parent directories.</p>
+<pre><code class="language-text">
+darkstar:~$ mkdir foo 
+darkstar:~$ mkdir /slack/foo/bar/ 
+mkdir: cannot create directory `/slack/foo/bar/': No such file or directory 
+darkstar:~$ mkdir -p /slack/foo/bar/
+
+</code></pre>
+<p>In the latter case, <code>mkdir</code> will first create "/slack", then "/slack/foo", and finally "/slack/foo/bar". If you failed to use the <code>-p</code> argument, <code>mkdir</code> would fail to create "/slack/foo/bar" unless the first two already existed, as you saw in the example.</p>
+<p>Removing a file is as easy as creating one. The <code>rm</code> command will remove a file (assuming of course that you have permission to do this). There are a few very common arguments to <code>rm</code> . The first is <code>-f</code> and is used to force the removal of a file that you may lack explicit permission to delete. The <code>-r</code> argument will remove directories and their contents recursively.</p>
+<p>There is another tool to remove directories, the humble <code>rmdir</code>. <code>rmdir</code> will only remove directories that are empty, and complain noisily about those that contain files or sub-directories.</p>
+<pre><code class="language-text">
+darkstar:~$ ls
+file1.txt  file2.txt  foo/
+darkstar:~$ ls foo/
+file3.txt
+darkstar:~$ rmdir foo
+rmdir: foo/: Directory not empty
+darkstar:~$ rm foo/file3.txt
+darkstar:~$ rmdir foo
+darkstar:~$ ls 
+file1.txt  file2.txt  
+darkstar:~$ rm -fr
+darkstar:~$ ls
+
+</code></pre>
+<h2 id="43-archive-and-compression">4.3 Archive and Compression</h2>
+<p>Everyone needs to package a lot of small files together for easy storage from time to time, or perhaps you need to compress very large files into a more manageable size. Maybe you want to do both of those together? Thankfully there are several tools to do just that.</p>
+<h3 id="431-zip-and-unzip">4.3.1 zip and unzip</h3>
+<p>You're probably familiar with .zip files. These are compressed files that contain other files and directories. While we don't normally use these files in the Linux world, they are still commonly used by other operating systems, so we occasionally have to deal with them.</p>
+<p>In order to create a zip file, you'll (naturally) use the <code>zip</code> command. You can compress either files or directories (or both) with <code>zip</code>, but you'll have to use the <code>-r</code> argument for recursive action in order to deal with directories.</p>
+<pre><code class="language-text">darkstar:~$ zip -r /tmp/home.zip /home 
+darkstar:~$ zip /tmp/large_file.zip /tmp/large_file
+</code></pre>
+<p>The order of the arguments is very important. The first filename must be the zip file to create (if the .zip extension is omitted, <code>.zip</code> will add it for you) and the rest are files or directories to be added to the zip file.</p>
+<p>Naturally, <code>unzip</code> will decompress a zip archive file.</p>
+<pre><code class="language-text">darkstar:~$ unzip /tmp/home.zip
+</code></pre>
+<h3 id="432-gzip">4.3.2 gzip</h3>
+<p>One of the oldest compression tools included in Slackware is <code>gzip</code>, a compression tool that is only capable or operating on a single file at a time. Whereas <code>zip</code> is both a compression and an archival tool, <code>gzip</code> is only capable or compression. At first glance this seems like a drawback, but it is really a strength. The UNIX philosophy of making small tools that do their small jobs well allows them to be combined in myriad ways. In order to compress a file (or multiple files), simply pass them as arguments to <code>gzip</code>. Whenever <code>gzip</code> compresses a file, it adds a <code>.gz</code> extension and removes the original file.</p>
+<pre><code class="language-text">darkstar:~$ gzip /tmp/large_file
+</code></pre>
+<p>Decompressing is just as straightforward, with <code>gunzip</code> which will create a new uncompressed file and delete the old one.</p>
+<pre><code class="language-text">darkstar:~$ gunzip /tmp/large_file.gz 
+darkstar:~$ ls /tmp/large_file* 
+/tmp/large_file
+
+</code></pre>
+<p>But suppose we don't want to delete the old compressed file, we just want to read its contents or send them as input to another program? The <code>zcat</code> program will read the <code>gzip</code> file, decompress it in memory, and send the contents to standard output (the terminal screen unless it is redirected; see Chapter 5 for more details on output redirection)</p>
+<pre><code class="language-text">
+darkstar:~$ zcat /tmp/UPGRADE.tar.gz 
+
+Slackware 15.0 to 16.0 Upgrade HOWTO  &lt;volkerdi@slackware.com&gt;
+
+This document explains how to upgrade from Slackware 15.0 to Slackware 16.0.
+
+----------------------------------------------------------------------------
+
+For details of important changes from Slackware 15.0 to 16.0, see the file
+'CHANGES_AND_HINTS.TXT'. Thanks to Robby Workman for help with this.
+...
+</code></pre>
+<h3 id="433-bzip2">4.3.3 bzip2</h3>
+<p>One alternative to <code>gzip</code> is the <code>bzip2</code> compression utility, which works in almost the exact same way. The advantage of <code>bzip2</code> is that it boasts greater compression strength. Unfortunately, achieving that greater compression is a slow and CPU-intensive process, so <code>bzip2</code> typically takes much longer to run than other alternatives.</p>
+<h3 id="434-xz-lzma">4.3.4 XZ / LZMA</h3>
+<p>The latest compression utility added to Slackware is <code>xz</code>, which implements the LZMA compression algorithm. This is faster than <code>bzip2</code> and often compresses better as well. In fact, its blend of speed and compression strength caused it to replace <code>gzip</code> as the compression scheme of choice for Slackware. Compressing files is accomplished with the <code>-z</code> argument, and decompression with <code>-d</code> .</p>
+<pre><code class="language-text">
+darkstar:~$ xz -z /tmp/large_file
+
+</code></pre>
+<p>To see how powerful <code>xz</code> compression is, take a look at the example below comparing an uncompressed file with its <code>.gz</code> and <code>.xz</code> versions:</p>
+<pre><code class="language-text">darkstar:~$ ls -l
+total 2848
+-rw-r--r-- 1 brusso users 2216045 Oct 21 22:01 ChangeLog.txt
+-rw-r--r-- 1 brusso users  434353 Oct 21 22:00 ChangeLog.txt.gz
+-rw-r--r-- 1 brusso users  257580 Oct 21 21:58 ChangeLog.txt.xz
+
+</code></pre>
+<p>The original ChangeLog.txt file is around 2.2 MB, ChangeLog.txt.gz drops down to 428 KB, and ChangeLog.txt.xz shrinks all the way to 252 KB.</p>
+<h3 id="435-tar">4.3.5 tar</h3>
+<p>So great, we know how to compress files using all sorts of programs, but none of them can archive files in the way that <code>zip</code> does. That is until now. The Tape Archiver, or <code>tar</code> is the most frequently used archival program in Slackware. Like other archival programs, <code>tar</code> generates a new file that contains other files and directories. It does not compress the generated file (often called a "tarball") by default; however, the version of <code>tar</code> included in Slackware supports a variety of compression schemes, including the ones mentioned above.</p>
+<p>Invoking <code>tar</code> can be as easy or as complicated as you like. Typically, creating a tarball is done with the <code>-cvzf</code> arguments. Let's look at these in depth:</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>c</td>
+<td>Create a tarball</td>
+</tr>
+<tr>
+<td>x</td>
+<td>Extract the contents of a tarball</td>
+</tr>
+<tr>
+<td>t</td>
+<td>Display the contents of a tarball</td>
+</tr>
+<tr>
+<td>v</td>
+<td>Be more verbose</td>
+</tr>
+<tr>
+<td>f</td>
+<td>Specify the archive filename</td>
+</tr>
+<tr>
+<td>z</td>
+<td>Use gzip compression</td>
+</tr>
+<tr>
+<td>j</td>
+<td>Use bzip2 compression</td>
+</tr>
+<tr>
+<td>J</td>
+<td>Use LZMA compression</td>
+</tr>
+<tr>
+<td>p</td>
+<td>Preserve permissions</td>
+</tr>
+</tbody>
+</table>
+<p><code>tar</code> requires a bit more precision than other applications in the order of its arguments. The <code>-f</code> argument must be present when reading or writing to a file, for example, and the very next thing to follow must be the filename. Consider the following examples.</p>
+<pre><code class="language-text">darkstar:~$ tar -xvzf /tmp/tarball.tar.gz 
+darkstar:~$ tar -xvfz /tmp/tarball.tar.gz
+
+</code></pre>
+<p>Above, the first example works as you would expect, but the second fails because <code>tar</code> has been instructed to open the <code>z</code> file rather than the expected <code>/tmp/tarball.tar.gz</code>.</p>
+<p>Now that we've got our arguments straightened out, let's look at a few examples of how to create and extract tarballs. As we've noted, the <code>-c</code> argument is used to create tarballs and <code>-x</code> extracts their contents. If we want to create or extract a compressed tarball though, we also have to specify the proper compression to use. Naturally, if we don't want to compress the tarball at all, we can leave these options out. The following command creates a new tarball using the <code>gzip</code> compression algorithm. While it's not a strict requirement, it's also good practice to add the .tar extension to all tarballs as well as whatever extension is used by the compression algorithm.</p>
+<pre><code class="language-text">darkstar:~$ tar -czf /tmp/tarball.tar.gz /tmp/tarball/
+</code></pre>
+<h2 id="44-reading-documents">4.4 Reading Documents</h2>
+<p>Traditionally, UNIX and UNIX-like operating systems are filled with text files that at some point in time the system's users are going to want to read. Naturally, there are plenty of ways of reading these files, and we'll show you the most common ones.</p>
+<p>In the early days, if you just wanted to see the contents of a file (any file, whether it was a text file or some binary program), you would use <code>cat</code> to view them. <code>cat</code> is a very simple program, which takes one or more files, concatenates them (hence the name) and sends them to the standard output, which is usually your terminal screen. This was fine when the file was small and wouldn't scroll off the screen, but inadequate for larger files as it had no built-in way of moving within a document and reading it a paragraph at a time. Today, <code>cat</code> is still used quite extensively, but predominantly in scripts or for joining two or more files into one.</p>
+<pre><code class="language-text">
+darkstar:~$ cat /etc/slackware-version 
+Slackware 15.0+
+
+</code></pre>
+<h3 id="441-more">4.4.1 more</h3>
+<p>Given the limitations of <code>cat</code> some very intelligent people sat down and began to work on an application to let them read documents one page at a time. Naturally, such applications began to be known as "pagers". One of the earliest of these was <code>more</code>, named because it would let you see "more" of the file whenever you wanted.</p>
+<p><code>more</code> will display the first few lines of a text file until your screen is full, then pause. Once you've read through that screen, you can proceed down one line by pressing <kbd>ENTER</kbd>, an entire screen by pressing <kbd>SPACE</kbd>, or a specified number of lines by typing a number and then pressing <kbd>SPACE</kbd>. <code>more</code> is also capable of searching through a text file for keywords; once you've displayed a file in <code>more</code>, press the <code>/</code> key and enter a keyword. Upon pressing <kbd>ENTER</kbd>, the text will scroll until it finds the next match.</p>
+<p>This is clearly a big improvement over <code>cat</code>, but still suffers from some annoying flaws: <code>more</code> is not able to scroll back up through a piped file to allow you to read something you might have missed, the search function does not highlight its results, there is no horizontal scrolling, and so on. Clearly, a better solution was possible.</p>
+<blockquote>
+<p><strong>Note</strong><br>
+In fact, modern versions of <code>more</code>, such as the one shipped with Slackware, do feature a <em>back</em> function via the <kbd>b</kbd> key. However, this function is only available when opening files directly in <code>more</code>, not when a file is piped to it.</p>
+</blockquote>
+<h3 id="442-less">4.4.2 less</h3>
+<p>In order to address the shortcomings of <code>more</code>, a new pager was developed and ironically dubbed <code>less</code>. <code>less</code> is a very powerful pager that supports all of the functions of <code>more</code> while adding lots of additional features. To begin with, <code>less</code> allows you to use your arrow keys to control movement within the document.</p>
+<p>Due to its popularity, many Linux distributions have begun to exclude <code>more</code> in favor of <code>less</code>. Slackware includes both. Moreover, Slackware also includes a handy little pre-processor for <code>less</code> called <code>lesspipe.sh</code>. This allows a user to execute <code>less</code> on a number of non-text files. <code>lesspipe.sh</code> will generate text output from running a command on these files, and display it in <code>less</code>.</p>
+<p><code>less</code> provides nearly as much functionality as one might expect from a text editor without actually being a text editor. Movement line-by-line can be done <code>vi</code> -style with <kbd>j</kbd> and <kbd>k</kbd>, or with the arrow keys, or <kbd>ENTER</kbd>. In the event that a file is too wide to fit on one screen, you can even scroll horizontally with the left and right arrow keys. The <kbd>g</kbd> key takes you to the top of the file, while <kbd>G</kbd> takes you to the end.</p>
+<p>Searching is done as with <code>more</code>, by typing the / key and then your search string, but notice how the search results are highlighted for you, and typing <kbd>n</kbd> will take you to the next occurrence of the result while <kbd>N</kbd> takes you to the previous occurrence.</p>
+<p>Also as with <code>more</code>, files may be opened directly in <code>less</code> or piped to it:</p>
+<pre><code class="language-text">
+darkstar:~$ less /usr/doc/less-*/README 
+darkstar:~$ cat /usr/doc/less*/README /usr/doc/util-linux*/README | less
+
+</code></pre>
+<p>There is much more to <code>less</code>; from within the application, type <kbd>h</kbd> for a full list of commands.</p>
+<h2 id="45-linking">4.5 Linking</h2>
+<p>Links are a method of referring to a single file by more than one name. Using the <code>ln</code> command, you can create additional references to an existing file. These linked files are not carbon copies of one another, but rather the exact same file on disk under different names. To delete the file entirely, all of its linked names must be removed. (This is a consequence of how <code>rm</code> and similar utilities work: rather than immediately erasing the file contents, they simply remove the reference to the file, freeing that space only when the link count reaches zero. <code>ln</code> creates a second reference or "hard link" to that file.)</p>
+<pre><code class="language-text">darkstar:~$ ln /etc/slackware-version foo 
+darkstar:~$ cat foo 
+Slackware 15.0+ 
+darkstar:~$ ls -l /etc/slackware-version foo 
+-rw-r--r-- 2 root root 16 Oct 11 20:00 /etc/slackware-version
+-rw-r--r-- 2 root root 16 Oct 11 20:00 foo
+</code></pre>
+<p>Another type of link exists, the symlink. Symlinks, rather than being another reference to the same file, are actually a special kind of file in their own right. These symlinks point to another file or directory. The primary advantage of symlinks is that they can refer to directories as well as files, and they can span multiple filesystems. These are created with the <code>-s</code> argument.</p>
+<pre><code class="language-text">darkstar:~$ ln -s /etc/slackware-version file 
+darkstar:~$ cat file
+Slackware 15.0+ 
+darkstar:~$ ls -l /etc/slackware-version file
+-rw-r--r-- 2 root   root  16 Oct 11 20:00 /etc/slackware-version
+lrwxrwxrwx 1 brusso users 22 Oct 21 22:27 file -&gt; /etc/slackware-version
+</code></pre>
+<p>When using symlinks, remember that if the original file is deleted, your symlink becomes useless (often referred to as a "broken link"); it simply points to a file that no longer exists.</p></section><nav class="chapter-nav" aria-label="Chapter navigation"><a href="chapter_03.html">&larr; Previous</a><a href="index.html">Main Menu</a><a href="chapter_05.html">Next &rarr;</a></nav></main>
+</body>
+</html>

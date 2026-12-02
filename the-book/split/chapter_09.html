@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>9. Users and Groups</title>
+  <style>
+    :root { --page-bg: #faf8f4; --panel-bg: #ffffff; --border: #d8d3c6; --text: #1f2933; --accent: #005a9c; --code-bg: #f3f4f6; }
+    body { margin: 0; background: var(--page-bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.7; }
+    main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .book-section, .book-menu { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem 1.5rem 2rem; }
+    .book-section img { max-width: 100%; height: auto; display: block; margin: 1rem auto; }
+    .book-section pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid var(--border); padding: 0.55rem; }
+    .chapter-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+    .chapter-nav a { color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 0.9rem; }
+    .chapter-nav a:hover { background: #eef6fb; }
+</style>
+</head>
+<body>
+  <main><section id="chapter_09" class="book-section"><h1 id="9-users-and-groups">9. Users and Groups</h1>
+<h2 id="91-what-are-users-and-groups">9.1 What Are Users and Groups?</h2>
+<p>Slackware Linux inherits a robust multi-user architecture from its UNIX design principles. In a multi-user environment, multiple users can operate the system simultaneously, each isolated by distinct security permissions. This boundary prevents unauthorized access to or modification of other users' files and enables system administrators to define precise access controls across the entire system.</p>
+<p>Furthermore, user accounts in Slackware are not limited to human operators. The operating system includes numerous pre-defined system users and groups (such as <code>daemon</code>, <code>nobody</code>, <code>bin</code>, and <code>ssdm</code>). Rather than facilitating interactive logins, these specialized accounts serve to segment system daemons, restrict service privileges, and enforce the principle of least privilege—a topic explored in detail in the next chapter on filesystem permissions.</p>
+<blockquote>
+<p><strong>Note on Local vs. Centralized Authentication:</strong>
+While Slackware Linux can be configured to integrate with centralized authentication directories (such as LDAP, NIS, or Kerberos), the commands and examples in this chapter focus exclusively on local user administration, where account information is stored directly in <code>/etc/passwd</code>, <code>/etc/shadow</code>, and <code>/etc/group</code>.</p>
+</blockquote>
+<h2 id="92-managing-users-and-groups">9.2 Managing Users and Groups</h2>
+<p>Slackware provides both interactive helper scripts for quick administration and powerful low-level command-line utilities for automation and batch operations.</p>
+<h3 id="921-interactive-account-creation-adduser">9.2.1 Interactive Account Creation (<code>adduser</code>)</h3>
+<p>The simplest and most user-friendly way to create a new user account in Slackware is using the interactive <code>adduser</code> shell script. <code>adduser</code> guides you through each configuration step—setting up the username, UID, initial group, supplementary groups, home directory, login shell, and initial password.</p>
+<pre><code class="language-text">darkstar:~# adduser 
+
+Login name for new user []: alan
+
+User ID ('UID') [ defaults to next available ]: 
+
+Initial group [ users ]: 
+Additional UNIX groups:
+
+Users can belong to additional UNIX groups on the system.
+root@maria:/home/brusso# adduser 
+
+Login name for new user []: alan
+
+User ID ('UID') [ defaults to next available ]: 
+
+Initial group [ users ]: users
+Additional UNIX groups:
+
+Users can belong to additional UNIX groups on the system.
+root@maria:/home/brusso# adduser 
+
+Login name for new user []: alan
+
+User ID ('UID') [ defaults to next available ]: 
+
+Initial group [ users ]: users
+Additional UNIX groups:
+
+Users can belong to additional UNIX groups on the system.
+For local users using graphical desktop login managers such
+as XDM/KDM, users may need to be members of additional groups
+to access the full functionality of removable media devices.
+
+* Security implications *
+Please be aware that by adding users to additional groups may
+potentially give access to the removable media of other users.
+
+If you are creating a new user for remote shell access only,
+users do not need to belong to any additional groups as standard,
+so you may press ENTER at the next prompt.
+
+Press ENTER to continue without adding any additional groups
+Or press the UP arrow key to add/select/edit additional groups
+:  cdrom floppy plugdev
+
+Home directory [ /home/alan ] 
+
+Press the UP and DOWN arrow keys to cycle through the available shells
+Shell [ /bin/bash ] 
+
+Expiry date (YYYY-MM-DD) []: 
+
+New account will be created as follows:
+
+---------------------------------------
+Login name.......:  alan
+UID..............:  [ Next available ]
+Initial group....:  users
+Additional groups:  cdrom,floppy,plugdev
+Home directory...:  /home/alan
+Shell............:  /bin/bash
+Expiry date......:  [ Never ]
+
+This is it... if you want to bail out, hit Control-C.  Otherwise, press
+ENTER to go ahead and make the account.
+
+
+Creating new account...
+
+
+Changing finger information for alan.
+Name []: Alan Hicks
+Office []: SlackwareBook
+Work phone []:
+Home phone []:
+
+
+Finger information has been changed.
+New password:
+Retype new password:
+passwd: password updated successfully
+
+Account setup complete.
+
+</code></pre>
+<h3 id="922-supplementary-groups-for-desktop-functionality">9.2.2 Supplementary Groups for Desktop Functionality</h3>
+<p>Group membership in Slackware controls access to hardware devices and system services. Every user has a primary group (by default, <code>users</code>), but accounts can belong to multiple secondary groups to inherit additional system permissions:</p>
+<ul>
+<li>audio: Grants access to sound cards and audio hardware.</li>
+<li>video: Grants access to GPU acceleration and display devices.</li>
+<li>cdrom / floppy / plugdev: Enables mounting and managing removable storage devices (USB drives, optical discs) without requiring root privileges.</li>
+</ul>
+<p>During the <code>adduser</code> prompt, pressing the Up Arrow key automatically inserts Slackware's recommended default groups for interactive desktop users.</p>
+<h3 id="923-non-interactive-user-creation-useradd">9.2.3 Non-Interactive User Creation (useradd)</h3>
+<p>While <code>adduser</code> is ideal for interactive use, <code>useradd</code> is the low-level utility used for non-interactive account creation, shell scripting, and batch operations. In fact, <code>adduser</code> itself is a wrapper script built on top of useradd.</p>
+<p>Unlike <code>adduser</code>, <code>useradd</code> requires explicit command-line flags to set non-default attributes:</p>
+<pre><code class="language-text">darkstar:~# useradd -d /home/alan -s /bin/bash -g users -G cdrom,floppy,plugdev alan
+
+</code></pre>
+<p>In this example:
+* -d /home/alan: Sets a custom path for the home directory.
+* -s /bin/bash: Assigns /bin/bash as the default login shell.
+* -g users: Sets the primary group to users.
+* -G audio,cdrom,...: Specifies a comma-separated list of secondary groups.</p>
+<blockquote>
+<p>Note: useradd creates the user account but does not set a password. You must run passwd username immediately afterward to enable password authentication for the new account.</p>
+</blockquote>
+<h3 id="924-managing-groups-groupadd">9.2.4 Managing Groups (groupadd)</h3>
+<p>Creating new security groups is handled by <code>groupadd</code>. Like <code>useradd</code>, it operates non-interactively:</p>
+<pre><code class="language-text">darkstar:~# groupadd slackers
+</code></pre>
+<p>This creates a new system group named <code>slackers</code> and automatically assigns it the next available GID (Group ID) in <code>/etc/group</code>.</p>
+<h3 id="925-deleting-accounts-and-groups-userdel-and-groupdel">9.2.5 Deleting Accounts and Groups (userdel and groupdel)</h3>
+<p>Removing accounts and groups is straightforward using <code>userdel</code> and <code>groupdel</code>:</p>
+<pre><code class="language-text">darkstar:~# userdel -r alan
+darkstar:~# groupdel slackers
+</code></pre>
+<ul>
+<li><code>userdel alan</code>: Removes the user account entry from /etc/passwd and /etc/shadow, but leaves the user's home directory (/home/alan) intact on disk.</li>
+<li><code>userdel -r alan</code>: Removes both the user account and recursively deletes their home directory and mail spool.</li>
+<li><code>groupdel slackers</code>: Removes the specified group entry from /etc/group.</li>
+</ul>
+<h2 id="93-other-user-and-group-tools">9.3 Other User and Group Tools</h2>
+<p>In addition to account creation and deletion tools, Slackware includes several command-line utilities for modifying existing user attributes, managing passwords, and updating user environment settings.</p>
+<h3 id="931-managing-passwords-and-account-locks-passwd">9.3.1 Managing Passwords and Account Locks (<code>passwd</code>)</h3>
+<p>The most fundamental credential utility is <code>passwd</code>. Regular users can execute <code>passwd</code> without arguments to update their own login password. The system administrator (<code>root</code>) can change the password for any user by specifying the target username:</p>
+<pre><code class="language-bash">darkstar:~# passwd alan
+</code></pre>
+<p><strong>Locking and Unlocking Accounts</strong></p>
+<p>The root user can temporarily disable logins for a specific account using the -l (lock) flag:</p>
+<pre><code class="language-text">darkstar:~# passwd -l alan
+</code></pre>
+<p>This operation locks the account by prepending an exclamation mark (!) to the encrypted password string in <code>/etc/shadow</code>, preventing password-based authentication without deleting user files or home directories. To restore access, execute <code>passwd</code> with the <code>-u</code> (unlock) flag:</p>
+<pre><code class="language-text">darkstar:~# passwd -u alan
+</code></pre>
+<h3 id="932-modifying-existing-user-accounts-usermod">9.3.2 Modifying Existing User Accounts (usermod)</h3>
+<p>The <code>usermod</code> utility modifies existing user account settings in <code>/etc/passwd</code> and <code>/etc/shadow</code>. It is the primary command for altering group memberships, home directory locations, and default login shells.</p>
+<p><strong>Appending vs. Overwriting Secondary Groups (-a -G)</strong></p>
+<p>When managing secondary group memberships with <code>usermod</code>, understanding the distinction between appending and overwriting groups is critical:</p>
+<blockquote>
+<p>Correct: Appends "lp" to existing secondary groups</p>
+</blockquote>
+<pre><code class="language-text">darkstar:~# usermod -a -G lp alan 
+</code></pre>
+<blockquote>
+<p>CAUTION: Overwrites ALL secondary groups with ONLY "lp"</p>
+</blockquote>
+<pre><code class="language-text">darkstar:~# usermod -G lp alan
+</code></pre>
+<ul>
+<li><code>usermod -a -G lp alan</code>: The <code>-a</code> (append) option ensures that <code>alan</code> is added to the <code>lp</code> group while preserving all current secondary group memberships (such as <code>audio</code>, <code>video</code>, <code>plugdev</code>).</li>
+<li><code>usermod -G lp alan</code>: Omitting the <code>-a</code> flag replaces all of <code>alan's</code> secondary group memberships with only <code>lp</code>, revoking access to all previously assigned groups.</li>
+</ul>
+<p><strong>Common usermod Operations:</strong>
+* <code>-d /new/home -m</code>: Updates the home directory path and moves existing files to the new location.
+* <code>-s /bin/zsh</code>: Changes the user's default login shell.
+* <code>-l newname</code>: Renames the user account login name.
+* <code>-e YYYY-MM-DD</code>: Sets an explicit expiration date for the account.</p>
+<h3 id="933-changing-default-shells-chsh">9.3.3 Changing Default Shells (chsh)</h3>
+<p>The <code>chsh</code> (change shell) utility allows users to modify their default login shell without needing administrative intervention:</p>
+<pre><code class="language-text">darkstar:~\$ chsh -s /bin/zsh
+</code></pre>
+<p>Regular users can only select valid system shells listed in <code>/etc/shells</code>. The <code>root</code> user can change any user's shell by passing the target username to <code>chsh</code>.</p>
+<h3 id="934-updating-user-information-chfn">9.3.4 Updating User Information (chfn)</h3>
+<p>The <code>chfn</code> (change finger) utility updates user identity information stored in the GECOS field of <code>/etc/passwd</code> (such as full name, office room, and phone numbers):</p>
+<pre><code class="language-text">darkstar:~\$ chfn
+</code></pre>
+<p>This metadata can be queried locally or retrieved over networks using utilities like finger.</p>
+<h2 id="94-managing-users-and-groups-manually">9.4 Managing Users and Groups Manually</h2>
+<p>Like most configuration aspects in Slackware Linux, user and group definitions are stored as plain-text files on the local filesystem. While higher-level tools like <code>adduser</code> and <code>usermod</code> automate account management, you can create, modify, or inspect user accounts directly by editing these configuration files and manually setting up home directories.</p>
+<h3 id="941-structure-of-etcpasswd">9.4.1 Structure of <code>/etc/passwd</code></h3>
+<p>The primary account registry is <code>/etc/passwd</code>. This file contains one line per user account, with seven distinct fields separated by colons (<code>:</code>):</p>
+<pre><code class="language-text">darkstar:~\$ cat /etc/passwd | grep alan
+alan:x:1002:100:Alan Hicks,Slackware Book:/home/alan:/bin/zsh
+</code></pre>
+<p>From left to right, the fields represent:
+1. <strong>Username (alan)</strong>: The unique login name for the account.
+2. <strong>Password Placeholder (x)</strong>: Historical password field. The literal <code>x</code> indicates that the encrypted password string is safely stored in <code>/etc/shadow</code>.
+3. <strong>User ID / UID (1000)</strong>: The numerical identifier assigned to the user by the kernel.
+4. <strong>Group ID / GID (100)</strong>: The numerical identifier of the user's primary group (by default, GID <code>100</code> corresponds to <code>users</code>).
+5. <strong>GECOS / Comment Field (Alan Hicks,,,)</strong>: Optional metadata, such as full name, office location, and contact numbers (managed via <code>chfn</code>).
+6. <strong>Home Directory (/home/alan)</strong>: The absolute path to the user's initial working directory upon login.
+7. <strong>Default Shell (/bin/bash)</strong>: The path to the command interpreter executed when the user logs in.</p>
+<h3 id="942-shadow-password-security-etcshadow">9.4.2 Shadow Password Security (/etc/shadow)</h3>
+<p>Because <code>/etc/passwd</code> must remain world-readable (so system programs can map UIDs to usernames), storing password hashes inside it presents a severe security risk. Slackware uses shadow password protection, moving encrypted hashes to <code>/etc/shadow</code>, which is readable only by root (permissions <code>0600</code>).</p>
+<p>A typical entry in <code>/etc/shadow</code> looks like this:</p>
+<pre><code class="language-text">darkstar:~\# cat /etc/shadow | grep alan
+alan:$6$h2sjEdiuwzO.R13H$cZfZjZO9imd4uqfJKal/2cdbLZu9e0EgDWoR96QuKdUTQ.dY7FJhy0:20775:0:99999:7:::
+</code></pre>
+<p>The fields in /etc/shadow specify:</p>
+<ol>
+<li><strong>Username</strong>: Matches the corresponding account in /etc/passwd.</li>
+<li><strong>Encrypted Password</strong>: The cryptographic password hash (typically SHA-512 in modern Slackware). An ! or * in this field locks the account.</li>
+<li><strong>Last Change Date</strong>: The date the password was last modified, expressed as the number of days elapsed since the Unix Epoch (January 1, 1970).</li>
+<li><strong>Minimum Password Age</strong>: Minimum number of days required before the password can be changed again.</li>
+<li><strong>Maximum Password Age</strong>: Maximum number of days the password remains valid before forcing a password change.</li>
+<li><strong>Warning Period</strong>: Number of days prior to password expiration that the user is warned to change credentials.</li>
+<li><strong>Inactivity Period</strong>: Days after password expiration during which the account remains accessible before being automatically disabled.</li>
+<li><strong>Account Expiration Date</strong>: Absolute date (in days since Epoch) when the account expires.</li>
+<li><strong>Reserved Field</strong>: Reserved for future use.</li>
+</ol>
+<h3 id="943-group-definitions-etcgroup">9.4.3 Group Definitions (/etc/group)</h3>
+<p>Group relationships are maintained in <code>/etc/group</code>. Each line defines a system group using four colon-separated fields:</p>
+<pre><code class="language-text">darkstar:~\# cat /etc/group | grep alan
+floppy:x:11:alan
+cdrom:x:19:alan
+plugdev:x:83:alan
+</code></pre>
+<ul>
+<li><strong>Group Name (wheel)</strong>: The unique string identifier for the group.</li>
+<li><strong>Group Password Placeholder (x)</strong>: Placeholder for optional group passwords (stored in <code>/etc/gshadow</code>).</li>
+<li><strong>Group ID / GID (10)</strong>: The unique numerical GID.</li>
+<li><strong>Member List (root,alan)</strong>: A comma-separated list of secondary users assigned to this group.</li>
+</ul>
+<h3 id="944-safe-manual-editing-with-vipw-and-vigr">9.4.4 Safe Manual Editing with vipw and vigr</h3>
+<p>Directly opening <code>/etc/passwd</code> or <code>/etc/shadow</code> with a standard text editor like <code>vi</code> or <code>nano</code> is dangerous, as concurrent writes can corrupt the system database.</p>
+<p>Slackware provides dedicated locking utilities for manual editing:</p>
+<ul>
+<li><strong>vipw</strong>: Safely opens <code>/etc/passwd</code> with mandatory file locking.</li>
+<li><strong>vipw -s</strong>: Safely opens <code>/etc/shadow</code> with file locking.</li>
+<li><strong>vigr</strong>: Safely opens <code>/etc/group</code> with file locking.</li>
+<li><strong>vigr -s</strong>: Safely opens <code>/etc/gshadow</code> with file locking.</li>
+</ul>
+<p>These tools respect your <code>EDITOR</code> or <code>VISUAL</code> environment variables and prevent race conditions by locking the files during editing.</p>
+<h3 id="945-complete-manual-account-setup-workflow">9.4.5 Complete Manual Account Setup Workflow</h3>
+<p>Creating a user manually requires more than adding text entries to configuration files. To fully set up a functional user account manually, follow these steps:</p>
+<ol>
+<li><strong>Lock and Edit Account Files</strong>: Run <code>vipw</code> to add the user entry to <code>/etc/passwd</code>, then run <code>vipw -s</code> to initialize the shadow entry.</li>
+<li><strong>Assign Group Memberships</strong>: Run <code>vigr</code> to add the username to appropriate secondary groups in <code>/etc/group</code>.</li>
+<li><strong>Create the Home Directory</strong>: Create the user's home directory and populate it with default profile templates from <code>/etc/skel/</code>:</li>
+</ol>
+<pre><code class="language-text">darkstar:~# mkdir -p /home/alan
+darkstar:~# cp -r /etc/skel/.[a-z]* /home/alan/
+</code></pre>
+<ul>
+<li><strong>Set Correct Ownership and Permissions</strong>: Assign ownership of the home directory and its contents to the new user and primary group:</li>
+</ul>
+<pre><code class="language-text">darkstar:~# chown -R alan:users /home/alan
+darkstar:~# chmod 701 /home/alan
+</code></pre>
+<ul>
+<li><strong>Set Initial Password</strong>: Initialize the account password using the <code>passwd</code> utility:</li>
+</ul>
+<pre><code class="language-text">darkstar:~# passwd alan
+</code></pre></section><nav class="chapter-nav" aria-label="Chapter navigation"><a href="chapter_08.html">&larr; Previous</a><a href="index.html">Main Menu</a><a href="chapter_10.html">Next &rarr;</a></nav></main>
+</body>
+</html>

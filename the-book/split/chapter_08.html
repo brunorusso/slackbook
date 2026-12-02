@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>8. Printing</title>
+  <style>
+    :root { --page-bg: #faf8f4; --panel-bg: #ffffff; --border: #d8d3c6; --text: #1f2933; --accent: #005a9c; --code-bg: #f3f4f6; }
+    body { margin: 0; background: var(--page-bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.7; }
+    main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .book-section, .book-menu { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem 1.5rem 2rem; }
+    .book-section img { max-width: 100%; height: auto; display: block; margin: 1rem auto; }
+    .book-section pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid var(--border); padding: 0.55rem; }
+    .chapter-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+    .chapter-nav a { color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 0.9rem; }
+    .chapter-nav a:hover { background: #eef6fb; }
+</style>
+</head>
+<body>
+  <main><section id="chapter_08" class="book-section"><h1 id="8-printing">8. Printing</h1>
+<h2 id="81-choosing-a-printer">8.1 Choosing A Printer</h2>
+<p>Historically, printer configuration on Linux required navigating complex spoolers and custom filter scripts, making hardware support hit-or-miss. Today, the vast majority of modern printers work seamlessly with Linux out of the box, although hardware compatibility can still vary depending on the manufacturer and model.</p>
+<p>When selecting a new printer for a Slackware environment:</p>
+<ul>
+<li><strong>Laser Printers:</strong> Generally offer the best out-of-the-box compatibility, particularly models supporting standard printer command languages like PostScript or PCL.</li>
+<li><strong>Inkjet Printers:</strong> Entry-level or budget inkjet models often rely on proprietary host-based rasterization protocols ("Winprinters") that may lack native Linux driver support.</li>
+</ul>
+<p>If you are uncertain about hardware compatibility prior to purchase, consult community resources such as OpenPrinting.org to verify driver availability and user reports.</p>
+<p><strong>The Common UNIX Printing System (CUPS)</strong></p>
+<p>Slackware manages printing services using <strong>CUPS</strong> (Common UNIX Printing System), the industry-standard printing environment across UNIX-like operating systems. CUPS manages print queues, rasterizes documents, converts job formats (such as PDF or PostScript), and communicates with physical local and network devices.</p>
+<p>CUPS features a built-in web-based administration interface that allows users and administrators to add printers, configure options, and monitor active print jobs.</p>
+<p><strong>Accessing the CUPS Web Interface</strong></p>
+<p>To configure a printer using CUPS, launch any web browser (such as <code>firefox</code> or console browsers like <code>links</code>) and navigate to:</p>
+<pre><code class="language-text">http://localhost:631
+</code></pre>
+<p><img alt="image" src="img/cups-01.png"></p>
+<h2 id="82-getting-the-driver">8.2 Getting the Driver</h2>
+<p>Before configuring a printer in CUPS, you must ensure the appropriate driver or description file is available on your system. Printer drivers generally fall into three main categories:</p>
+<ol>
+<li><strong>PostScript Printers:</strong> PostScript printers use the universal PostScript page description language to communicate with computers. A dedicated driver is usually unnecessary because Slackware includes <code>Ghostscript</code>, a PostScript-compatible subsystem, out of the box.</li>
+<li><strong>Gutenprint Drivers:</strong> <code>Gutenprint</code> is an open-source driver suite developed for Linux that provides support for hundreds of printer models.</li>
+<li><strong>Manufacturer-Provided Drivers:</strong> Printer manufacturers often provide Linux-specific drivers on their official support websites for models that require proprietary rasterizers.</li>
+</ol>
+<p><strong>Installing Drivers in Slackware</strong></p>
+<p>Because <code>Gutenprint</code> is pre-installed in Slackware, driver setup generally follows one of two methods:</p>
+<ul>
+<li><strong>Manufacturer Drivers:</strong> Installation is handled like any standard software package in Slackware. Download the package from the manufacturer and install it using <code>installpkg</code> (it may be necessary to convert RPM packages using <code>rpm2tgz</code> first). Always consult the documentation supplied with the driver package for special setup requirements.</li>
+<li><strong>PostScript PPD Files:</strong> For PostScript printers, no formal driver installation is required. Simply download the appropriate <strong>PPD</strong> (PostScript Printer Description) file for your model and save it in a sensible directory on your filesystem.</li>
+</ul>
+<blockquote>
+<p><strong>Note:</strong> In my environment, I use an HP Photosmart printer, whose drivers are installed by default on Slackware.</p>
+</blockquote>
+<p>Once you have identified and installed or downloaded the necessary driver components, you are ready to configure the printer in CUPS.</p>
+<h2 id="83-setting-up-a-printer-in-cups">8.3 Setting Up a Printer in CUPS</h2>
+<p>While CUPS manages its printer definitions behind the scenes in <code>/etc/cups/printers.conf</code>, the easiest and most straightforward way to configure a printer is through the built-in CUPS web administration interface.</p>
+<p><strong>Step-by-Step Web Interface Setup</strong></p>
+<ol>
+<li>
+<p><strong>Access the Administration Page:</strong>
+   Open any web browser (such as Firefox or <code>links</code>) and navigate to: <code>http://localhost:631</code>. Click on the <strong>Administration</strong> tab at the top of the page, then select <strong>Add Printer</strong>.</p>
+</li>
+<li>
+<p><strong>Authenticate as Root:</strong>
+   When prompted for administrative credentials, enter <code>root</code> as the username along with your system's <code>root</code> password.</p>
+</li>
+<li>
+<p><strong>Select the Printer Connection / Protocol:</strong>
+   CUPS will display a list of available local interfaces and network protocols:
+   * <strong>Local Printer:</strong> If your printer is connected directly via USB and powered on, it will appear under <em>Local Printers</em>.
+   * <strong>Network Printer:</strong> For networked printers, select the appropriate connection protocol (most commonly <strong>LPD/LPR Host or Printer</strong>, <strong>AppSocket/HP JetDirect</strong>, or <strong>IPP</strong>).</p>
+</li>
+<li>
+<p><strong>Specify the Device Location / URI (Network Printers Only):</strong>
+   If configuring a network printer, enter its IP address or network URI. For example, using the <code>LPD/LPR</code> protocol:<br>
+<code>lpd://192.168.4.8</code><br>
+<em>(You can locate your printer's IP address on its status screen or from your router's device list).</em></p>
+</li>
+<li>
+<p><strong>Enter Printer Details:</strong>
+   Provide human-readable information to identify the device:
+   * <strong>Name:</strong> A short, single-word identifier without spaces (e.g., <code>hp</code> or <code>office_hp</code>).
+   * <strong>Description:</strong> A distinctive description (e.g., <code>HP Photosmart</code>).
+   * <strong>Location:</strong> The physical placement of the machine (e.g., <code>Downstairs Office</code>).</p>
+</li>
+<li>
+<p><strong>Select the Printer Driver or PPD File:</strong><br>
+   Point CUPS to the appropriate printer model definition:
+   * <strong>Manufacturer List:</strong> Select the manufacturer (e.g., <em>Epson</em> or <em>HP</em>) and choose your model driver from the list (such as <em>HP Photosmart c4440 Series, hpcups 3.26.6 (en)</em>).
+   * <strong>PPD File:</strong> If you downloaded a custom <code>.ppd</code> file, click <strong>Browse...</strong> to upload the PPD directly.</p>
+</li>
+<li>
+<p><strong>Save and Set Default Options:</strong><br>
+   Click <strong>Add Printer</strong>, set default options (paper size, print quality, duplexing), and confirm. Your printer is now ready to receive print jobs.</p>
+</li>
+</ol>
+<blockquote>
+<p><strong>Under the Hood: How CUPS Stores Configuration</strong>
+When you complete the web setup, CUPS automatically generates an entry in <code>/etc/cups/printers.conf</code> defining attributes like <code>MakeModel</code> and <code>DeviceURI</code> (e.g., <code>lpd://192.168.4.8</code>). While manual editing of <code>/etc/cups/printers.conf</code> is possible, it requires stopping the <code>cupsd</code> daemon first (<code>/etc/rc.d/rc.cups stop</code>) to prevent configuration overwrites. Using the web interface handles daemon updates safely and automatically.</p>
+</blockquote>
+<pre><code class="language-text">darkstar:~# cat /etc/cups/printers.conf
+# Printer configuration file for CUPS v2.4.20
+# Written by cupsd
+# DO NOT EDIT THIS FILE WHEN CUPSD IS RUNNING
+NextPrinterId 2
+&lt;DefaultPrinter Photosmart_C4400&gt;
+PrinterId 1
+UUID urn:uuid:6c68e0ee-e32c-3a28-48a1-92bc88b33070
+Info
+Location
+MakeModel HP Photosmart c4400 Series, hpcups 3.26.6
+DeviceURI hp:/usb/Photosmart_C4400_series?serial=BR8BTFD0NW05BW
+State Idle
+StateTime 1795197275
+ConfigTime 1785366850
+Type 36892
+Accepting Yes
+Shared Yes
+JobSheets none none
+QuotaPeriod 0
+PageLimit 0
+KLimit 0
+OpPolicy default
+ErrorPolicy stop-printer
+&lt;/DefaultPrinter&gt;
+</code></pre>
+<p>As shown in the screenshot below, the newly configured printer is now visible and active within the CUPS web administration interface, displaying its status as Idle and ready to accept print jobs:</p>
+<p><img alt="image" src="img/cups-02.png"></p>
+<h2 id="84-printing-from-the-command-line">8.4 Printing from the Command Line</h2>
+<p>Now that you have successfully installed and configured your printer, you can print documents directly from the terminal using <code>lpr</code>.</p>
+<p>The <code>lpr</code> utility sends files to the print queue. Before printing, it is helpful to set a default printer on your system so you do not have to specify the target printer name with every command.</p>
+<p><strong>Setting the Default Printer</strong></p>
+<p><strong>Method 1: System-Wide (as Root)</strong>
+To set a system-wide default printer for all users on the machine, run <code>lpadmin</code> with the <code>-d</code> flag as <code>root</code>:</p>
+<pre><code class="language-bash">darkstar:~# lpadmin -d Photosmart_C4400
+</code></pre>
+<blockquote>
+<p>Note: In this example, <code>Photosmart_C4400</code> is the queue name defined during the CUPS setup (either in the web interface or <code>/etc/cups/printers.conf</code>).</p>
+</blockquote>
+<p><strong>Method 2: Per-User (Environment Variable)</strong>
+If you do not have root privileges on the workstation, you can set the default printer for your user account by exporting the PRINTER environment variable in your shell:</p>
+<pre><code class="language-bash">darkstar:~\$ export PRINTER=Photosmart_C4400
+</code></pre>
+<p>To make this setting permanent for your user account, add <code>export PRINTER=Photosmart_C4400</code> to your <code>~/.bashrc</code> configuration file.</p>
+<p><strong>Sending Jobs to the Printer</strong></p>
+<p>Once a default printer is configured, send any document to the print queue simply by passing the filename to lpr:</p>
+<pre><code class="language-bash">darkstar:~\$ lpr document.txt
+</code></pre>
+<p>If you have multiple printers configured and wish to send a document to a specific printer other than your default, use the -P flag:</p>
+<pre><code class="language-bash">darkstar:~\$ lpr -P Photosmart_C4400 document.txt
+</code></pre>
+<h3 id="841-formatting-for-print-with-pr">8.4.1 Formatting for Print with <code>pr</code></h3>
+<p>Like many traditional UNIX utilities, <code>lpr</code> adheres strictly to the UNIX philosophy: it does one thing—sending raw data to a print queue—without altering document layout, margins, or pagination. When printing unformatted plain text files, sending raw text directly to a printer can result in awkward page breaks, missing margins, or text running off the physical page boundaries.</p>
+<p>To format plain text documents before printing, use <code>pr</code>.</p>
+<p><code>pr</code> is a standard UNIX text formatting utility that prepares plain text files for printing by inserting proper page breaks, headers (including the timestamp, file name, and page number), footers, and margins. Because <code>pr</code> outputs its formatted text directly to standard output (<code>stdout</code>), it seamlessly integrates with <code>lpr</code> via standard shell pipelines.</p>
+<p><strong>Piping Formatted Text to <code>lpr</code></strong></p>
+<p>To format a text file and send the output directly to your default print queue in a single command, pipe the output of <code>pr</code> into <code>lpr</code>:</p>
+<pre><code class="language-bash">darkstar:~\$ pr document.txt | lpr
+</code></pre>
+<p>You can also customize the header title and layout options before sending the job to the printer:</p>
+<pre><code class="language-bash">darkstar:~\$ pr -h &quot;Quarterly Report&quot; -l 60 document.txt | lpr
+</code></pre>
+<p><strong>Common pr Command Flags</strong></p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-h <header></td>
+<td>Replaces the default header filename with a custom title string.</td>
+<td>pr -h "System Log" log.txt</td>
+</tr>
+<tr>
+<td>-l <lines></td>
+<td>Sets the page length in lines (default is 66 lines per page).</td>
+<td>pr -l 60 document.txt</td>
+</tr>
+<tr>
+<td>-w <width></td>
+<td>Sets the page width in columns (default is 72 columns).</td>
+<td>pr -w 80 document.txt</td>
+</tr>
+<tr>
+<td>-d</td>
+<td>Double-spaces the text output.</td>
+<td>pr -d document.txt</td>
+</tr>
+<tr>
+<td>-n</td>
+<td>Prepends line numbers to each line of formatted text.</td>
+<td>pr -n document.txt</td>
+</tr>
+<tr>
+<td>-m</td>
+<td>Formats and prints multiple files side-by-side in parallel columns.</td>
+<td>pr -m file1.txt file2.txt</td>
+</tr>
+</tbody>
+</table>
+<h2 id="85-printing-from-graphical-applications">8.5 Printing from Graphical Applications</h2>
+<p>Once a printer is configured in CUPS, it is instantly available across all Desktop Environments (such as KDE Plasma or XFCE) and graphical applications running on Slackware.</p>
+<p>Modern Linux applications rely on standardized GTK and Qt print dialog backends that communicate directly with the local CUPS daemon (<code>cupsd</code>).</p>
+<p><strong>Using standard Print Dialogs (<code>Ctrl+P</code>)</strong></p>
+<p>Whether you are editing a document in <strong>LibreOffice</strong>, viewing a PDF in <strong>Okular</strong>, or browsing the web in <strong>Firefox</strong>, sending a document to the printer follows a unified workflow:</p>
+<ol>
+<li><strong>Open the Print Dialog:</strong> Press <strong><code>Ctrl</code> + <code>P</code></strong> (or navigate to <strong>File → Print</strong> in the application menu).</li>
+<li><strong>Select the Printer:</strong> Choose your configured printer queue (e.g., <code>Photosmart_C4400</code>) from the destination list.</li>
+<li><strong>Adjust Print Options:</strong> Graphical dialogs automatically query CUPS for the printer's PPD capabilities, allowing you to configure:
+   * <strong>Page Range &amp; Copies:</strong> Print specific pages or collate multiple copies.
+   * <strong>Color &amp; Quality:</strong> Toggle between monochrome (grayscale) and full color, or adjust print resolution.
+   * <strong>Layout &amp; Duplex:</strong> Select paper orientation (Portrait/Landscape) and enable double-sided (duplex) printing if supported by the hardware.</li>
+<li><strong>Print:</strong> Click <strong>Print</strong> to send the processed document to the CUPS queue.</li>
+</ol>
+<p>Because CUPS handles queue management globally, print jobs submitted from graphical applications appear alongside CLI jobs in the CUPS web interface status page (<code>http://localhost:631/jobs</code>).</p></section><nav class="chapter-nav" aria-label="Chapter navigation"><a href="chapter_07.html">&larr; Previous</a><a href="index.html">Main Menu</a><a href="chapter_09.html">Next &rarr;</a></nav></main>
+</body>
+</html>

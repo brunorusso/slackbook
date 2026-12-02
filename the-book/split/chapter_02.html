@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2. Installation</title>
+  <style>
+    :root { --page-bg: #faf8f4; --panel-bg: #ffffff; --border: #d8d3c6; --text: #1f2933; --accent: #005a9c; --code-bg: #f3f4f6; }
+    body { margin: 0; background: var(--page-bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.7; }
+    main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .book-section, .book-menu { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem 1.5rem 2rem; }
+    .book-section img { max-width: 100%; height: auto; display: block; margin: 1rem auto; }
+    .book-section pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid var(--border); padding: 0.55rem; }
+    .chapter-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+    .chapter-nav a { color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 0.9rem; }
+    .chapter-nav a:hover { background: #eef6fb; }
+</style>
+</head>
+<body>
+  <main><section id="chapter_02" class="book-section"><h1 id="2-installation">2. Installation</h1>
+<p>Slackware's installation process is minimalist, transparent, and strongly reminiscent of traditional BSD operating systems. If you are accustomed to distributions that rely on modern graphical installers, Slackware's menu-driven text installer (<code>setup</code>) may feel unfamiliar at first. However, its simplicity is its greatest strength: it provides complete visibility and control over disk partitioning, package set selection, and initial system configuration without hidden abstractions.</p>
+<p>While Slackware has historically been distributed on CD and DVD media, modern installations are most frequently performed using bootable USB flash drives, virtual machine ISO images, or dedicated installation media. While this chapter focuses on standard bootable media installations, alternative deployment methods—such as PXE network booting—are fully supported using the tools and documentation located within the <code>usb-and-pxe-installers</code> directory on official Slackware mirrors.</p>
+<h2 id="21-hardware-requirements">2.1 Hardware Requirements</h2>
+<p>Slackware is renowned for being lightweight, efficient, and capable of running on a wide range of hardware—from legacy x86 systems to high-performance x86_64 servers and workstations.</p>
+<p><strong>Recommended System Specifications</strong></p>
+<ul>
+<li><strong>Processor (CPU):</strong> Any standard x86 or x86_64 processor.</li>
+<li><strong>System Memory (RAM):</strong> </li>
+<li><strong>Server / Command Line:</strong> 512 MB to 1 GB RAM minimum.</li>
+<li><strong>Desktop / Graphical Environments (KDE, XFCE, Web Browsers):</strong> 2 GB RAM or more is strongly recommended for a smooth desktop experience.</li>
+<li><strong>Disk Space:</strong></li>
+<li><strong>Full Installation:</strong> A complete installation of all package series requires approximately 25–27 GB of raw disk space.</li>
+<li><strong>Recommended Allocation:</strong> A minimum partition size of <strong>25 GB to 50 GB</strong> is recommended to allow adequate room for temporary build files, system logs, and user data.</li>
+<li><strong>Minimal Installation:</strong> If disk space is severely constrained, you can perform a custom installation containing only the core base system (Series <code>A</code>), requiring significantly less space.</li>
+</ul>
+<p><strong>Storage and Controller Support</strong></p>
+<p>Slackware's boot kernel include built-in support for nearly all modern and legacy storage controllers, including:</p>
+<ul>
+<li><strong>Storage Interfaces:</strong> NVMe, SATA (AHCI), SAS, and traditional SCSI devices.</li>
+<li><strong>Advanced Storage Layouts:</strong> Software RAID (RAID 0, 1, 5, 6, 10), Logical Volume Manager (LVM), and full-disk LUKS encryption.</li>
+</ul>
+<p><strong>Boot Media</strong></p>
+<p>While installation ISO images can be burned to optical media (DVDs), the vast majority of modern Slackware installations are performed using <strong>bootable USB flash drives</strong>. </p>
+<p>If your target machine lacks local media options, network deployments via PXE (Preboot Execution Environment) are fully supported using the documentation and scripts provided in the <code>usb-and-pxe-installers</code> directory on official Slackware mirrors.</p>
+<h2 id="22-booting-the-installer">2.2 Booting the Installer</h2>
+<p>Booting the Slackware installer requires starting your system from your prepared installation media—most commonly a bootable USB flash drive, a DVD, or a virtual ISO image mounted inside a hypervisor.</p>
+<p><strong>Accessing the Boot Menu (BIOS / UEFI)</strong></p>
+<p>To boot from your installation media:</p>
+<ol>
+<li>Insert the bootable USB drive or optical media, or attach the ISO file to your virtual machine.</li>
+<li>Restart the computer and access the system's <strong>Boot Menu</strong> by pressing the vendor-specific function key during post-screen power-on (typically <strong>F12</strong>, <strong>F11</strong>, <strong>F8</strong>, <strong>F2</strong>, or <strong>Del</strong>).</li>
+<li>Select your USB drive or optical media from the boot menu.</li>
+</ol>
+<blockquote>
+<p><strong>UEFI vs. Legacy BIOS Note:</strong> Modern systems support both UEFI and Legacy (CSM) boot modes. Slackware fully supports both. Ensure you select the boot mode that matches your intended disk layout (UEFI for GPT disks, or Legacy for traditional MBR disks).</p>
+</blockquote>
+<p><strong>The Bootloader Prompt &amp; Kernel Options</strong></p>
+<p>Once the installation media loads, you will be presented with the Slackware bootloader screen (ISOLINUX for Legacy BIOS or GRUB for UEFI systems):</p>
+<ul>
+<li><strong>Standard Boot:</strong> On nearly all machines, simply press <strong><code>Enter</code></strong> to load the default <code>generic.s</code> Linux kernel.</li>
+<li><strong>Custom Kernel Parameters:</strong> If your hardware requires special boot options (such as disabling specific power management features or forcing screen resolutions), you can type kernel arguments at the prompt before pressing <code>Enter</code>.</li>
+</ul>
+<p><img alt="image" src="img/01-installation-boot-menu.png"></p>
+<p>In the image below you see the boot process;</p>
+<p><img alt="image" src="img/02-installation-boot-start.png"></p>
+<p><strong>Initial Prompts: Keyboard Selection and Logging In</strong></p>
+<p>After the kernel finishes loading drivers into memory, the installer presents its first interactive prompt:</p>
+<ul>
+<li><strong>Keyboard Map Selection:</strong> If you are using a non-US keyboard layout (such as Brazilian ABNT2, AZERTY, or German), press <strong><code>1</code></strong> to enter the keyboard selection menu, select your keymap, and test your keys. If you use a standard US keyboard, simply press <strong><code>Enter</code></strong>.</li>
+</ul>
+<p><img alt="image" src="img/03-installation-select-keyboard.png"></p>
+<p>You can select the keyboard layout.</p>
+<p><img alt="image" src="img/04-installation-select-keyboard-layout.png"></p>
+<p>To validate the keyboard, you can test in the space showed in the below image. Type <strong>1</strong> to exit or <strong>2</strong> to change layout.</p>
+<p><img alt="image" src="img/05-installation-select-keyboard-layout-test.png"></p>
+<ul>
+<li><strong>Logging In:</strong> Next, you will reach the command prompt. Log in as <strong><code>root</code></strong> (no password is required) to begin:</li>
+</ul>
+<p><img alt="image" src="img/06-installation-login.png"></p>
+<blockquote>
+<p><strong>Note: Understanding the Slackware Installer Environment</strong>
+Unlike distributions that boot directly into a dedicated wizard installer, Slackware boots into a minimal, RAM-based Linux live environment. This shell provides all the utilities needed to partition disks, format filesystems, and launch the <code>setup</code> program manually—or serve as an emergency rescue environment to recover a non-booting system.  </p>
+<p>If your hardware requires advanced storage layouts—such as Software RAID, Logical Volume Manager (LVM), or full-disk encryption (LUKS)—you can configure them directly from this shell before launching <code>setup</code>. Comprehensive step-by-step guides for these advanced configurations are available in <code>README_RAID.TXT</code>, <code>README_LVM.TXT</code>, and <code>README_CRYPT.TXT</code> located on the installation media.</p>
+</blockquote>
+<h2 id="23-partitioning-the-disk">2.3 Partitioning the Disk</h2>
+<p>Unlike many Linux distributions that rely on graphical partitioning wizards, Slackware uses traditional console-based partitioning tools. While this may seem low-level at first, it gives you complete precision and control over your storage layout.</p>
+<p><strong>Understanding Linux Drive Naming Conventions</strong></p>
+<p>Before creating partitions, you must identify how your storage drives are designated by the Linux kernel in <code>/dev/</code>:</p>
+<ul>
+<li><strong>SATA / SSD / USB Drives:</strong> Identified as <code>/dev/sda</code>, <code>/dev/sdb</code>, etc. Partitions are appended directly with numbers (e.g., <code>/dev/sda1</code>, <code>/dev/sda2</code>).</li>
+<li><strong>NVMe M.2 SSDs:</strong> Identified as <code>/dev/nvme0n1</code>, <code>/dev/nvme1n1</code>, etc. Partitions use a <code>p</code> suffix (e.g., <code>/dev/nvme0n1p1</code>, <code>/dev/nvme0n1p2</code>).</li>
+<li><strong>SD Cards / MMC Devices:</strong> Identified as <code>/dev/mmcblk0</code>. Partitions use a <code>p</code> suffix (e.g., <code>/dev/mmcblk0p1</code>).</li>
+</ul>
+<p>To list all detected storage drives and their existing partition structures, run <code>fdisk -l</code> or <code>lsblk</code>:</p>
+<pre><code class="language-bash">root@darkstar:/# lsblk
+NAME      MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+sr0        11:0    1   5.3G  1 rom
+zram0     251:0    0   3.8G  0 disk [SWAP]
+nvme0n1     8:0    0   250G  0 disk
+root@darkstar:/# 
+</code></pre>
+<p><strong>Choosing a Partitioning Tool</strong></p>
+<p>Slackware includes several console disk partitioning utilities:</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Interface</th>
+<th>Description &amp; Best Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cfdisk</td>
+<td>Curses (Menu-driven)</td>
+<td>Recommended. An intuitive TUI that supports both modern GPT and traditional MBR partition tables.</td>
+</tr>
+<tr>
+<td>fdisk</td>
+<td>Command-line</td>
+<td>Traditional interactive utility. Excellent for precise partition table creation and manipulation.</td>
+</tr>
+<tr>
+<td>cgdisk / gdisk</td>
+<td>Curses / CLI</td>
+<td>Specifically designed for GUID Partition Tables (GPT) on modern UEFI systems.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommended Partitioning Schemes</strong></p>
+<p>Depending on whether your motherboard uses UEFI or Legacy BIOS, structure your partitions accordingly:</p>
+<p><strong>Layout 1</strong>: Modern UEFI System (GPT Partition Table)</p>
+<ol>
+<li><strong>EFI System Partition (ESP)</strong>: ~512 MB (Type: EFI System). Required by UEFI bootloaders to store boot files (will be formatted as FAT32).</li>
+<li><strong>Swap Partition</strong>: 2 GB to 8 GB (Type: Linux swap).</li>
+<li><strong>Root Partition (/)</strong>: Remaining disk space (Type: Linux filesystem), typically formatted as ext4.</li>
+</ol>
+<p><strong>Layout 2</strong>: Legacy BIOS System (MBR Partition Table)</p>
+<ol>
+<li><strong>Swap Partition</strong>: 2 GB to 8 GB (Type: Linux swap).</li>
+<li><strong>Root Partition (/)</strong>: Remaining disk space (Type: Linux filesystem).</li>
+</ol>
+<blockquote>
+<p><strong>Note: Partitioning Schemes are Guidelines, Not Rigid Rules</strong>
+The layouts described above represent recommended baselines for standard installations, but you are not required to follow them strictly. You can adjust partition sizes or create additional partitions based on your needs. For example, creating a separate <code>/home</code> partition is a common practice to preserve personal files across system upgrades or re-installations. Similarly, servers often benefit from dedicated partitions for <code>/var</code> or <code>/tmp</code>.</p>
+</blockquote>
+<p><strong>Installation Scenario Example</strong></p>
+<p>Installation Scenario Example</p>
+<p>To make the step-by-step guide easy to follow, we will assume a modern workstation setup with a <strong>250 GB NVMe SSD</strong> (<code>/dev/nvme0n1</code>) running in <strong>UEFI mode</strong>:</p>
+<ul>
+<li><strong>Target Drive:</strong> <code>/dev/nvme0n1</code> (250 GB NVMe M.2 SSD)</li>
+<li><strong>Partition Table Type:</strong> GPT (GUID Partition Table)</li>
+<li><strong>Planned Partition Structure:</strong></li>
+<li><code>/dev/nvme0n1p1</code> — <strong>512 MB</strong> (EFI System Partition - ESP)</li>
+<li><code>/dev/nvme0n1p2</code> — <strong>4 GB</strong> (Linux Swap Space)</li>
+<li><code>/dev/nvme0n1p3</code> — <strong>~245.5 GB</strong> (Root Partition <code>/</code>)</li>
+</ul>
+<p><strong>Step-by-Step Partitioning with <code>cgdisk</code></strong></p>
+<p>To partition your target NVMe drive, launch <code>cgdisk</code> specifying the device path:</p>
+<pre><code class="language-bash">root@darkstar:/# cgdisk /dev/nvme0n1
+</code></pre>
+<blockquote>
+<p>Note on Initial Warning Screen:
+If the disk is brand new or contains a legacy MBR partition table, cgdisk will display an informational screen explaining that it will create or convert to a GUID Partition Table (GPT). Simply press Enter (or any key) to dismiss the message and enter the main interactive menu.</p>
+</blockquote>
+<p><img alt="image" src="img/07-cgdisk_warning.png"></p>
+<ol>
+<li><strong>Creating the EFI System Partition (ESP)</strong></li>
+</ol>
+<ul>
+<li>Use the Up/Down arrow keys to highlight the Free Space.</li>
+<li>Select [ New ] at the bottom menu and press Enter.</li>
+<li>First sector: Press Enter to accept the default starting sector.</li>
+<li>Size: Type 512M and press Enter.</li>
+<li>Hex code: Type EF00 (EFI System) and press Enter.</li>
+<li>Partition name: Type EFI System and press Enter.</li>
+</ul>
+<ol start="2">
+<li>
+<p><strong>Creating the Swap Partition</strong>
+- Highlight the remaining Free Space, select [ New ], and press Enter.
+- First sector: Press Enter to accept the default.
+- Size: Type 4G and press Enter.
+- Hex code: Type 8200 (Linux swap) and press Enter.
+- Partition name: Type Swap and press Enter.</p>
+</li>
+<li>
+<p><strong>Creating the Root Partition (/)</strong>
+- Highlight the remaining Free Space, select [ New ], and press Enter.
+- First sector: Press Enter to accept the default.
+- Size: Press Enter to allocate all remaining disk space (~245.5 GB).
+- Hex code: Type 8300 (Linux filesystem) and press Enter.
+- Partition name: Type Root and press Enter.</p>
+</li>
+<li>
+<p><strong>Writing Changes to Disk</strong>
+- Select [ Write ] from the bottom menu and press Enter.
+- Type yes when prompted to confirm writing the new partition table to disk.
+- Select [ Quit ] to exit cgdisk and return to the root shell prompt.</p>
+</li>
+</ol>
+<p><img alt="image" src="img/08-cgdisk_partitions.png"></p>
+<pre><code class="language-bash">root@darkstar:/# lsblk
+NAME        MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+sr0          11:0    1   5.3G  1 rom
+zram0       251:0    0   3.8G  0 disk [SWAP]
+nvme0n1     259:0    0   250G  0 disk
+|-nvme0n1p1 259:1    0   512M  0 part
+|-nvme0n1p2 259:2    0     4G  0 part
+|-nvme0n1p3 259:3    0 245.5G  0 part
+root@darkstar:/#
+</code></pre>
+<p>At this point, we are done partitioning our disks and are ready to begin the <code>setup</code> program. However, if you have created any extended partitions, you may wish to reboot once to ensure that they are properly read by the kernel.</p>
+<h2 id="24-the-setup-program">2.4 The setup Program</h2>
+<p>Once your storage partitions are created, launching the Slackware installer is as simple as running a single command:</p>
+<pre><code class="language-bash">root@darkstar:/# setup
+</code></pre>
+<p><img alt="image" src="img/09-setup-main-screen.png"></p>
+<h3 id="241-help">2.4.1 Help</h3>
+<p>If you have never installed Slackware before, reading the <strong>HELP</strong> option provides a quick overview of how to navigate the interactive installer. </p>
+<p>While navigating the menu is fairly intuitive, if you have never used a curses-based program before, keep these standard control keys in mind:</p>
+<ul>
+<li><strong>Up / Down Arrows:</strong> Navigate through menu entries.</li>
+<li><strong>Tab / Left &amp; Right Arrows:</strong> Switch focus between action buttons at the bottom (e.g., <code>&lt;OK&gt;</code>, <code>&lt;Cancel&gt;</code>).</li>
+<li><strong>Spacebar:</strong> Toggle items on or off in selection lists.</li>
+<li><strong>Enter:</strong> Confirm your selection and execute the highlighted option.</li>
+</ul>
+<p><img alt="image" src="img/10-setup-help-menu.png"></p>
+<h3 id="242-keymap">2.4.2 Keymap</h3>
+<p>Before proceeding with partition configuration and package installation, Slackware gives you the opportunity to select an alternative keyboard layout. If you are using a standard US QWERTY keyboard, you can safely skip this step (or select <strong><code>qwerty/us.map</code></strong>). However, if you are using an international keyboard layout (such as <strong><code>br-abnt2.map</code></strong> for Brazilian Portuguese, or European layouts like <strong><code>fr.map</code></strong>, <strong><code>de.map</code></strong>, or <strong><code>uk.map</code></strong>), you should select the correct map now. </p>
+<p>Selecting the appropriate keymap ensures that special characters, accent marks, and symbols match your physical keyboard layout during the rest of the installation and inside the installed system.</p>
+<p><img alt="image" src="img/04-installation-select-keyboard-layout.png"></p>
+<blockquote>
+<p><strong>Tip: Testing Your Keymap</strong><br>
+After choosing a layout from the list, the installer allows you to type test characters into an interactive prompt. Take a moment to test symbols like <code>/</code>, <code>-</code>, <code>~</code>, and accent keys before accepting the selection.</p>
+</blockquote>
+<h3 id="243-addswap">2.4.3 Addswap</h3>
+<p>If you created a swap partition during disk partitioning, the <strong>ADDSWAP</strong> step allows you to enable it before starting memory-intensive installation processes. </p>
+<p>Swap space acts as virtual memory—a dedicated hard drive or SSD partition where inactive regions of system memory are copied when physical RAM becomes full. This allows the system to swap inactive data between RAM and storage, preventing out-of-memory errors.</p>
+<p>When you select <strong>ADDSWAP</strong>, the installer will automatically detect all swap partitions available on your storage devices (e.g., <code>/dev/nvme0n1p2</code> or <code>/dev/sda2</code>). It will ask if you want to format the swap space and scan for bad blocks, activate the partition immediately for the installation session, and write an entry to <code>/etc/fstab</code> so your installed Slackware system automatically mounts swap on boot.</p>
+<p><img alt="image" src="img/11-installation-swap-detected.png"></p>
+<blockquote>
+<p><strong>Tip: Bad Block Checking</strong><br>
+Unless you are installing on very old physical media, performing a quick format without a full surface scan is usually sufficient and significantly faster—especially on modern SSDs and virtual disks.</p>
+</blockquote>
+<p><img alt="image" src="img/12-installation-swap-bad-blocks.png"></p>
+<p>After Swap configured the message will be displeyed</p>
+<p><img alt="image" src="img/13-installation-swap-ok.png"></p>
+<h3 id="244-target">2.4.4 Target</h3>
+<p>Our next step is selecting our root partition (<code>/</code>) and defining any additional partitions Slackware should utilize. </p>
+<p><img alt="image" src="img/13-installation-select-boot-disk.png"></p>
+<p>When you select <strong>TARGET</strong>, the installer lists all available Linux partitions detected on your storage devices. You will first choose which partition will act as the root filesystem (for example, <code>/dev/nvme0n1p3</code> or <code>/dev/sda3</code>).</p>
+<p><img alt="image" src="img/14-installation-format-boot-disk.png"></p>
+<p>Once selected, you will be prompted to choose whether to format the partition and which filesystem to use:</p>
+<ul>
+<li><strong>Format Options:</strong> If installing to a new partition, you must format it (a quick format is recommended). If you are reinstalling or upgrading and have a partition containing data you wish to preserve—such as a dedicated <code>/home</code> partition—select the option to keep the existing filesystem.</li>
+<li><strong>Filesystem Type:</strong> Slackware supports several filesystems, including <strong><code>ext4</code></strong>, <code>xfs</code>, <code>btrfs</code>, and <code>ext3</code>. <strong><code>ext4</code></strong> is the recommended default for most workstation and server setups due to its stability, performance, and journal recovery capabilities.</li>
+</ul>
+<p><img alt="image" src="img/15-installation-format-finish.png"></p>
+<blockquote>
+<p><strong>Note on UEFI / EFI System Partitions:</strong><br>
+If you are installing in UEFI mode, after setting up your root partition, the installer will detect your EFI System Partition (e.g., <code>/dev/nvme0n1p1</code> formatted as FAT32) and prompt you to mount it at <code>/boot/efi</code>.</p>
+</blockquote>
+<p><img alt="image" src="img/16-installation-filesystem-boot-disk.png"></p>
+<p><img alt="image" src="img/17-installation-filesystem-boot-finish.png"></p>
+<h3 id="245-245-source">2.4.5 2.4.5 Source</h3>
+<p>In the <strong>SOURCE</strong> selection step, you specify where the installer can find the official Slackware package repository. </p>
+<p>Slackware provides remarkable flexibility for package retrieval, supporting local physical media, auxiliary storage partitions, and a full suite of network installation protocols.</p>
+<p><img alt="image" src="img/18-installation-select-source-slackware.png"></p>
+<p>When you select <strong>SOURCE</strong>, the installer presents the following options:</p>
+<ol>
+<li>
+<p><strong>Install from a Slackware CD or DVD</strong>
+   The traditional installation method. The installer automatically scans all optical drives connected to the system to locate the Slackware installation disc and its package series subdirectories.</p>
+</li>
+<li>
+<p><strong>Install from a Slackware USB stick</strong>
+   Ideal for modern workstations, laptops, and virtual machines without optical drives. The installer scans connected USB flash drives for the prepared Slackware package tree.</p>
+</li>
+<li>
+<p><strong>Install from a hard drive partition</strong>
+   Allows you to install Slackware from packages pre-downloaded onto an existing local disk partition (e.g., FAT32, NTFS, or ext4). The installer will prompt you to select the target partition and type the directory path where the package tree resides.</p>
+</li>
+<li>
+<p><strong>Install from NFS (Network File System)</strong>
+   Enables package installation across a local area network from an NFS server. If selected, Slackware will prompt you to configure your TCP/IP network settings (DHCP or static IP), followed by the NFS server's IP address and the exported directory path.</p>
+</li>
+<li>
+<p><strong>Install from FTP/HTTP server</strong>
+   Downloads and installs packages directly over the network from a local or remote FTP or HTTP/HTTPS mirror. The installer requires network configuration and the URL or IP address of the package repository.</p>
+</li>
+<li>
+<p><strong>Install from Samba share</strong>
+   Allows retrieving packages over a local network from a Windows or Samba shared folder. The installer will configure network access and ask for the Samba server IP, share name, and optional domain/user credentials.</p>
+</li>
+<li>
+<p><strong>Install from a pre-mounted directory</strong>
+   If you manually mounted a filesystem containing the Slackware packages from the shell prompt before launching <code>setup</code> (for example, mounting a secondary drive at <code>/mnt</code> with <code>mount</code>), this option lets you specify the exact directory path where the package tree is accessible.</p>
+</li>
+</ol>
+<blockquote>
+<p><strong>Note on Network Performance:</strong> Installing directly from an internet mirror over FTP/HTTP can be significantly slower than using local media or a local network share, as hundreds of individual package files must be retrieved across your internet connection.</p>
+<p><strong>Network Installation Note:</strong>
+If you select any of the network options (NFS, FTP/HTTP, or Samba), the <code>setup</code> utility will temporarily suspend media selection to walk you through configuring your network card and IP parameters first.</p>
+</blockquote>
+<p>In my case the better option is number <strong><em>1  Install from a Slackware CD or DVD</em></strong>. Use the better option to you.</p>
+<h3 id="246-select">2.4.6 Select</h3>
+<p>One unique feature of Slackware is its organization of software packages into logical <strong>package series</strong> (historically referred to as "disksets"). In the early days of Linux, packages were grouped into sets designed to fit onto physical 1.44 MB floppy disks, allowing users over slow dial-up modems to download and install only the specific components they required.</p>
+<p>While floppy disks are long obsolete, Slackware maintains this modular package series architecture. In the <strong>SELECT</strong> menu, the installer allows you to choose which series categories to install. This makes it easy to customize your system footprint—such as omitting graphical desktop environments (X11, KDE, XFCE) when building a lightweight headless server, or skipping software development tools if they are not needed.</p>
+<p><img alt="image" src="img/19-installation-select-series.png"></p>
+<blockquote>
+<p><strong>Important:</strong> The <strong><code>A</code></strong> (Base Linux System) series is <strong>always required</strong> for every installation, as it contains the essential system binaries, shell, and initialization tools needed to boot Slackware.</p>
+</blockquote>
+<p><strong>Summary of Common Package Series:</strong></p>
+<ul>
+<li><strong><code>A</code> (Base System):</strong> Core utilities, basic filesystem layout, and essential tools required for a booting system (<strong>Mandatory</strong>).</li>
+<li><strong><code>AP</code> (Applications):</strong> Non-graphical text-mode applications, system utilities, and console tools.</li>
+<li><strong><code>D</code> (Development):</strong> Compilers (GCC), development libraries, build scripts, headers, and programming environments.</li>
+<li><strong><code>E</code> (GNU Emacs):</strong> The GNU Emacs text editor and support packages.</li>
+<li><strong><code>F</code> (FAQ / Documentation):</strong> System documentation, HOWTO documents, and FAQs.</li>
+<li><strong><code>K</code> (Kernel Sources):</strong> Source code for the Linux kernel.</li>
+<li><strong><code>KDE</code> (KDE Plasma Desktop):</strong> The full-featured KDE Plasma desktop environment and application suite.</li>
+<li><strong><code>L</code> (Libraries):</strong> Shared system libraries required by console and graphical applications.</li>
+<li><strong><code>N</code> (Networking):</strong> Networking utilities, daemons, and servers (DHCP, SSH, BIND, Apache, Mail, etc.).</li>
+<li><strong><code>T</code> (TeX / TeX Live):</strong> The TeX/LaTeX typesetting system.</li>
+<li><strong><code>TCL</code> (Tcl/Tk):</strong> Tcl/Tk scripting language tools and GUI toolkits.</li>
+<li><strong><code>X</code> (X Window System):</strong> The X11 display server, drivers, fonts, and base windowing infrastructure.</li>
+<li><strong><code>XAP</code> (X Applications):</strong> Graphical applications for X11 (web browsers, media players, image viewers).</li>
+<li><strong><code>XFCE</code> (XFCE Desktop):</strong> The lightweight XFCE desktop environment.</li>
+<li><strong><code>Y</code> (Games):</strong> Classic BSD console games and utilities.</li>
+</ul>
+<blockquote>
+<p>Note: In my case I will install all series</p>
+</blockquote>
+<h3 id="247-install">2.4.7 Install</h3>
+<p>The <strong>INSTALL</strong> step is where the package installation process actually takes place. At this stage, Slackware prompts you to select a <strong>prompt mode</strong>, which determines how interactively the installer selects and unpacks software packages.</p>
+<p><img alt="image" src="img/20-installation-select-full.png"></p>
+<p>Slackware provides several prompt modes to accommodate different deployment needs:</p>
+<ul>
+<li>
+<p><strong><code>full</code> (Full Installation — Recommended):</strong>
+  Automatically installs every package included in your selected package series without prompting for individual confirmation. This is the <strong>strongly recommended</strong> choice for almost all users. It guarantees that all shared system libraries and dependencies are satisfied, resulting in a stable and complete system.</p>
+</li>
+<li>
+<p><strong><code>terse</code>:</strong>
+  Functions identically to <code>full</code>, but displays a compact, single-line status per package during installation rather than scrolling full package descriptions.</p>
+</li>
+<li>
+<p><strong><code>menu</code>:</strong> 
+  Presents an interactive menu for each package series, allowing you to select or deselect individual packages prior to installation. Useful for experienced users looking to prune non-essential software.</p>
+</li>
+<li>
+<p><strong><code>expert</code>:</strong> 
+  Provides granular, manual control over every package in every series. This mode is intended for advanced users building lightweight, specialized server appliances.</p>
+</li>
+<li>
+<p><strong><code>newbie</code>:</strong>
+  Automatically installs mandatory base packages, then pauses and prompts you individually for every optional package while displaying its full description. While informative for newcomers wanting to explore Slackware's software suite, this method makes the installation long and tedious.</p>
+</li>
+<li>
+<p><strong><code>custom</code> / <code>tagpath</code>:</strong>
+  Installs packages using custom, pre-configured <strong>tagfiles</strong>. Tagfiles allow system administrators to automate identical custom package selections across multiple deployments without manual menu interaction.</p>
+</li>
+</ul>
+<blockquote>
+<p><strong>Caution on Custom/Minimal Installations:</strong>
+Slackware does not feature automatic runtime dependency resolution. If you use <code>menu</code> or <code>expert</code> to unselect packages without a complete understanding of system dependencies, you risk omitting critical shared libraries and ending up with an unusable system.</p>
+</blockquote>
+<p><img alt="image" src="img/21-Installation-install-packages.png"></p>
+<h3 id="248-configure">2.4.8 Configure</h3>
+<p>Once all selected packages are installed, you enter the final phase of the installation process: <strong>CONFIGURE</strong>. At this stage, Slackware prompts you through several post-installation setup tasks to prepare your newly installed system for its first boot.</p>
+<p>Depending on the package series you installed, the installer may present various configuration options, but the core setup sequence handles all critical system services, network parameters, and bootloader settings.</p>
+<h3 id="2481-usb-boot-stick-creation">2.4.8.1 USB Boot Stick Creation</h3>
+<p>The first prompt in the configuration phase typically offers to create a bootable rescue disk. </p>
+<p>In earlier releases, Slackware created a 1.44 MB floppy disk for emergency recovery. Because modern Linux kernels and initial RAM disks are far too large to fit on floppy media, Slackware now offers to write a bootable Linux kernel image to a USB flash memory drive instead.</p>
+<p><img alt="image" src="img/22-installation-make-usb-boot-disk.png"></p>
+<p>If you do not intend to install a bootloader to your main drive, or if you want a reliable fallback mechanism in case of system recovery, creating a USB boot stick is highly recommended. </p>
+<blockquote>
+<p><strong>Warning: Data Loss on USB Drive</strong>
+Writing a boot stick will completely format and erase the contents of the target USB memory stick. Make sure to backup any important files on the drive before confirming this step.</p>
+</blockquote>
+<p>In our example scenario, we will select <strong><code>&lt;Skip&gt;</code></strong> to proceed directly with bootloader installation. However, keeping a bootable USB drive or installation media available is strongly recommended for system recovery and emergency troubleshooting.</p>
+<h3 id="2482-bootloader-configuration-elilo-for-uefi-nvme">2.4.8.2 Bootloader Configuration (ELILO for UEFI / NVMe)</h3>
+<p>When installing Slackware on modern hardware in UEFI mode (such as our 250 GB NVMe SSD setup), the installer automatically detects the UEFI firmware and presents a dedicated prompt regarding bootloader selection.</p>
+<p><img alt="image" src="img/23-installation-lilo.png"></p>
+<p>The installer displays the following warning:</p>
+<blockquote>
+<p><strong>UEFI FIRMWARE DETECTED</strong>
+Since LILO (the traditional LInux LOader) does not work with machines running UEFI firmware (except in Legacy BIOS mode), you probably do not need to install it. Instead, you'll need ELILO, which is a version of LILO designed to work with EFI/UEFI systems.</p>
+</blockquote>
+<p>Slackware offers two choices at this prompt:</p>
+<ul>
+<li><strong><code>skip</code> (Recommended &amp; Selected):</strong> Skips traditional LILO installation and proceeds directly to the <strong><code>eliloconfig</code></strong> setup tool designed for UEFI systems.</li>
+<li><strong><code>install</code>:</strong> Installs traditional LILO anyway (only intended for legacy BIOS/CSM mode).</li>
+</ul>
+<p>Selecting <strong><code>&lt;skip&gt;</code></strong> automatically launches <strong><code>eliloconfig</code></strong>, Slackware's automated installer for the EFI Linux Loader. Then select <strong>install</strong>.</p>
+<p><img alt="image" src="img/24-installation-elilo.png"></p>
+<p>After installation elilo and configure, the <strong>setup</strong> show the message <strong>Install Boot Menu Entry</strong>. Select <strong>install</strong></p>
+<p><img alt="image" src="img/25-installation-boot-menu.png"></p>
+<p>This step finished with the message.</p>
+<p><img alt="image" src="img/26-installation-elilo-installed.png"></p>
+<h3 id="2483-console-mouse-configuration-gpm">2.4.8.3 Console Mouse Configuration (GPM)</h3>
+<p>Next, Slackware prompts you to configure the console mouse server, <strong>GPM</strong> (<em>General Purpose Mouse</em>). </p>
+<p>This step configures mouse support for text-mode virtual consoles outside of graphical desktop environments. Enabling GPM allows you to easily select, copy, and paste text directly within the terminal prompt using your mouse buttons.</p>
+<p>In most cases, the installer will automatically detect your connected mouse (whether USB, PS/2, or virtualized) and pre-select the appropriate driver protocol (such as <strong><code>imps2</code></strong> for standard wheel mice). If the highlighted selection is correct, simply press <strong><code>Enter</code></strong> to accept it; otherwise, you can manually choose the protocol matching your specific hardware.</p>
+<p><img alt="image" src="img/27-installation-configure-mouse.png"></p>
+<p>After selecting the protocol, the installer will ask if you want to automatically start the GPM program at boot time. Selecting <strong><code>&lt;Yes&gt;</code></strong> is recommended for convenient command-line operation.</p>
+<p><img alt="image" src="img/28-installation-configure-mouse-confirm.png"></p>
+<h3 id="2484-network-configuration-netconfig">2.4.8.4 Network Configuration (<code>netconfig</code>)</h3>
+<p>The next stage in the configuration phase is setting up your network parameters using Slackware's <strong><code>netconfig</code></strong> utility. </p>
+<p>If you do not wish to configure your network at this stage (for example, on an offline machine), you can safely select <strong><code>&lt;No&gt;</code></strong> to skip it and run <code>netconfig</code> from the shell prompt later. Otherwise, selecting <strong><code>&lt;Yes&gt;</code></strong> launches the step-by-step setup wizard.</p>
+<p><img alt="image" src="img/29-installation-enabler-network.png"></p>
+<ol>
+<li><strong>Hostname</strong></li>
+</ol>
+<p>The first prompt asks you to enter a <strong>Hostname</strong> for your computer. A hostname is a single-word identifier that names your system on the local network (for example, <code>darkstar</code>, <code>workstation</code>, or <code>slackware</code>).</p>
+<p><img alt="image" src="img/30-installation-enabler-network-hostname.png"></p>
+<p>Type your chosen hostname and select <strong><code>&lt;OK&gt;</code></strong> (or press <strong><code>Enter</code></strong> to proceed).</p>
+<ol start="2">
+<li><strong>Domainname</strong></li>
+</ol>
+<p>Next, the installer prompts you for your network's <strong>Domain Name</strong> (such as <code>example.org</code>, <code>example.net</code>, or <code>localdomain</code>).</p>
+<p>The combination of the hostname and domain name forms your system's Fully Qualified Domain Name (FQDN), such as <code>darkstar.example.net</code>. This identity is used across local networks, internal DNS resolution, and system logs (<code>/etc/hosts</code>).</p>
+<p><img alt="image" src="img/31-installation-enabler-network-domain.png"></p>
+<blockquote>
+<p><strong>Fun Fact: Why "darkstar"?</strong>
+If you choose to skip network configuration, Slackware automatically assigns your machine the default hostname <strong><code>darkstar</code></strong>—a classic homage by Patrick Volkerding to the 1968 Grateful Dead song <em>Dark Star</em>.</p>
+</blockquote>
+<ol start="3">
+<li><strong>Network Address &amp; IP Configuration</strong></li>
+</ol>
+<p>After setting your hostname and domain name, <code>netconfig</code> moves on to network adapter and IP address assignment.</p>
+<ol>
+<li>VLAN Tagging Configuration</li>
+</ol>
+<p>The first prompt asks whether your network interface requires <strong>VLAN (Virtual Local Area Network)</strong> tagging.</p>
+<p><img alt="image" src="img/32-installation-vlan-yes-no.png"></p>
+<ul>
+<li><strong><code>&lt;No&gt;</code> (Default):</strong> Select this for standard home, office, or virtual machine networks where network traffic is untagged. </li>
+<li><strong><code>&lt;Yes&gt;</code>:</strong> Select this if your network switch requires an explicit <strong>VLAN ID</strong> (802.1Q tagging) on the network interface. If selected, the next screen will prompt you to enter your assigned 12-bit VLAN ID number.</li>
+</ul>
+<blockquote>
+<p>Note: In my installation VLAN it's not necessary</p>
+</blockquote>
+<ol start="2">
+<li>Selecting the IP Address Method</li>
+</ol>
+<p>Next, you must choose how your system acquires its IP address on the network. Slackware provides three options:</p>
+<ol>
+<li>
+<p><strong><code>static IP</code> Use a static IPv4 or IPv6 address to configure ethernet:</strong>
+   Manually assigns a fixed, permanent IP address to your network interface. This is essential when installing Slackware as a dedicated network server (such as a web server, database host, or SSH gateway) that must maintain a predictable address. Selecting this will prompt you to enter:
+   * <strong>IP Address</strong> (e.g., <code>192.168.1.50</code> or IPv6 address)
+   * <strong>Subnet Netmask</strong> (e.g., <code>255.255.255.0</code>)
+   * <strong>Default Gateway IP</strong> (e.g., <code>192.168.1.1</code>)
+   * <strong>Primary Nameserver / DNS IP</strong> (e.g., <code>1.1.1.1</code> or <code>8.8.8.8</code>)</p>
+</li>
+<li>
+<p><strong><code>DHCP</code> Use a DHCP (IPv4 or IPv6) server to configure ethernet:</strong>
+   Uses Slackware's traditional initialization scripts (<code>/etc/rc.d/rc.inet1</code>) to request a dynamic IP address from a local router or DHCP server upon system boot. Recommended for fixed Ethernet connections on home or office networks where <code>NetworkManager</code> overhead is not needed.</p>
+</li>
+</ol>
+<blockquote>
+<p><strong>Note on DHCP Hostname:</strong>
+Some network providers or enterprise DHCP servers require clients to submit a specific <strong>DHCP Hostname</strong> before issuing an IP lease. If prompted on the subsequent screen, enter your hostname (or leave it blank if not required).</p>
+</blockquote>
+<ol start="3">
+<li>
+<p><strong><code>NetworkManager</code> Autoconfigure network using NetworkManager (selecionado):</strong>
+   Delegates network management to the <code>NetworkManager</code> daemon. This is the simplest and most flexible option for modern workstations, laptops, and virtual machines—especially those using Wi-Fi or switching between multiple wired and wireless networks. It integrates seamlessly with desktop tray applets in KDE Plasma and XFCE for easy network configuration.</p>
+</li>
+<li>
+<p><strong><code>SLAAC</code> Use SLAAC to configure ethernet (IPv6 only):</strong>
+   Automatically configures IPv6 network addresses using Router Advertisement (RA) messages broadcast by IPv6 routers on the local network. Use this option in modern IPv6 environments that do not rely on a stateful DHCPv6 server.</p>
+</li>
+<li>
+<p><strong><code>loopback</code> Set up a loopback connection (modem or no net):</strong>
+   Configures only the local internal loopback adapter (<code>127.0.0.1</code> / <code>::1</code>). Select this option if your computer lacks a network card, uses a dial-up modem to be configured later, or is intended to operate completely offline.</p>
+</li>
+</ol>
+<p><img alt="image" src="img/33-installation-enabler-network-option.png"></p>
+<p>My choice is <strong>DHCP</strong>.</p>
+<p>If you select <strong><code>DHCP</code></strong>, the installer prompts you to specify which IP protocol version to configure:</p>
+<p><img alt="image" src="img/34-installation-dhcp-v4-v6.png"></p>
+<ul>
+<li><strong><code>DHCPv4</code>:</strong> Configures standard IPv4 networking only. This is the safest choice for legacy networks or routers without IPv6 support.</li>
+<li><strong><code>DHCPv6</code>:</strong> Configures IPv6 networking only, intended for pure IPv6 network environments.</li>
+<li><strong><code>Both</code> (Selected in our scenario):</strong> Attempts to request address leases for <strong>both IPv4 and IPv6</strong> simultaneously. This is the recommended setting for modern dual-stack networks where your Internet Service Provider (ISP) or local router provides dual-stack connectivity.</li>
+</ul>
+<p>In specific situations is necessary inform the hostname. In my case I will skip this section</p>
+<p><img alt="image" src="img/35-installation-dhcp-v4-v6-hostname.png"></p>
+<p>The last message in network configuration is abou loopback. The information is <strong>default</strong> and I recommend do not change this information, just select <code>&lt;Yes&gt;</code> option.</p>
+<p><img alt="image" src="img/36-installation-setup-loopback.png"></p>
+<p>So, you complete network configuration!</p>
+<p><img alt="image" src="img/37-installation-network-finish.png"></p>
+<h3 id="2485-startup-services-configuration">2.4.8.5 Startup Services Configuration</h3>
+<p>Once your network configuration is complete, Slackware prompts you to select which system services (daemons) should be automatically launched at boot time.</p>
+<p>Helpful descriptions for each service are displayed alongside the service names and at the bottom of the dialog screen. </p>
+<p><img alt="image" src="img/38-installation-enabler-load.png"></p>
+<p>Common services presented during this step include:</p>
+<ul>
+<li><strong><code>rc.bind</code> (DNS Server):</strong> Runs a local BIND domain name server.</li>
+<li><strong><code>rc.cups</code> (Common UNIX Printing System):</strong> Manages local and network printers.</li>
+<li><strong><code>rc.httpd</code> (Apache Web Server):</strong> Runs the Apache HTTP server.</li>
+<li><strong><code>rc.ntpd</code> (Network Time Protocol Daemon):</strong> Keeps system time synchronized with network time servers.</li>
+<li><strong><code>rc.samba</code> (Samba File/Print Sharing):</strong> Shares files and printers with Windows network clients.</li>
+<li><strong><code>rc.sshd</code> (OpenSSH Server):</strong> Enables secure remote command-line access to your system (<strong>Recommended</strong> if you plan to access the computer over the network).</li>
+</ul>
+<p>If you are unsure which services to enable, you can safely leave the default selections intact.</p>
+<blockquote>
+<p><strong>How Slackware Manages Services:</strong>
+Slackware uses a BSD-style init system located in <code>/etc/rc.d/</code>. Enabling a service in this menu sets the executable bit on its corresponding init script (e.g., <code>chmod +x /etc/rc.d/rc.sshd</code>). If disabled, the execute bit is removed (<code>chmod -x</code>). You can easily reconfigure startup services at any time after installation by running <strong><code>pkgtool</code></strong> as root or by manually modifying file permissions in <code>/etc/rc.d/</code>.</p>
+</blockquote>
+<h3 id="2486-console-screen-font-configuration-fontconfig">2.4.8.6 Console / Screen Font Configuration (FONTCONFIG)</h3>
+<p>Slackware gives you the opportunity to customize the text-mode size screen font used across your virtual consoles (<code>tty1</code> through <code>tty6</code>).</p>
+<p>This step invokes the <strong><code>FONTCONFIG</code></strong> utility, allowing you to select alternative screen fonts (stored in <code>/usr/share/kbd/consolefonts/</code>) for displaying international character sets or improving text readability on modern high-resolution displays.</p>
+<p><img alt="image" src="img/39-installation-enabler-console-font.png"></p>
+<ul>
+<li><strong><code>&lt;No&gt;</code> (Default / Skip):</strong> Retains the standard hardware VGA console font. This is the simplest choice for standard US/Latin text displays.</li>
+<li><strong><code>&lt;Yes&gt;</code> (Select Font):</strong> Displays a menu of available console fonts (such as <code>lat1-16.psfu</code>, <code>ter-116n</code>, or specific ISO/Unicode character sets). Choosing a font immediately applies it to your current setup session so you can test its appearance.</li>
+</ul>
+<blockquote>
+<p><strong>How Slackware Saves Console Fonts:</strong>
+When a custom font is selected, the installer creates or updates the <strong><code>/etc/rc.d/rc.font</code></strong> startup script and sets it as executable (<code>chmod +x</code>). During boot, <code>/etc/rc.d/rc.M</code> automatically executes <code>rc.font</code> to apply your chosen font to all virtual text terminals.</p>
+</blockquote>
+<h3 id="2487-hardware-clock-timezone-configuration">2.4.8.7 Hardware Clock &amp; Timezone Configuration</h3>
+<p>Every operating system needs to maintain accurate system time. In this step, Slackware guides you through configuring your Hardware Clock (RTC) and selecting your geographic Timezone.</p>
+<ol>
+<li><strong>Hardware Clock (UTC vs. Local Time)</strong></li>
+</ol>
+<p>First, the installer asks whether your computer's hardware clock is set to <strong>UTC</strong> (Coordinated Universal Time) or <strong>Local Time</strong>:</p>
+<ul>
+<li>
+<p><strong><code>&lt;No&gt;</code> (Hardware Clock set to Local Time):</strong>
+  Select this option if your motherboard's RTC is set to <strong>Local Time</strong>. This is typical for systems that dual-boot with Microsoft Windows, as Windows traditionally sets the hardware clock to local wall-clock time.</p>
+</li>
+<li>
+<p><strong><code>&lt;Yes&gt;</code> (Hardware Clock set to UTC):</strong>
+  Select this option if your motherboard's real-time clock (RTC) is configured in <strong>UTC</strong>. Linux applies your timezone offset dynamically, which is the standard and recommended setup for pure Linux installations, servers, and virtual machines to handle Daylight Saving Time transitions seamlessly.</p>
+</li>
+</ul>
+<p><img alt="image" src="img/40-installation-hardware-clock.png"></p>
+<ol start="2">
+<li>Timezone Selection</li>
+</ol>
+<p>Next, Slackware displays an extensive list of global regions and timezones derived from the standard <code>zoneinfo</code> database (located in <code>/usr/share/zoneinfo/</code>).</p>
+<p><img alt="image" src="img/41-installation-timezone.png"></p>
+<p>Scroll through the list using the arrow keys to locate and select your specific region (for example, <code>America/Sao_Paulo</code>, <code>America/New_York</code>, or <code>Europe/London</code>), then press <strong><code>Enter</code></strong> to confirm your selection.</p>
+<h3 id="2488-default-editor-configuration-ex-vi">2.4.8.8 Default Editor Configuration (ex / vi)</h3>
+<p>Slackware allows you to select which <code>vi</code> clone will serve as the system's default text editor.</p>
+<p>This step creates symbolic links in <code>/usr/bin/</code> for <code>/usr/bin/vi</code> and <code>/usr/bin/ex</code>, pointing to your chosen editor executable.</p>
+<p><img alt="image" src="img/42-installation-default-editor.png"></p>
+<p>Slackware provides three options:</p>
+<ul>
+<li>
+<p><strong><code>elvis</code> - Slackware's traditional ex/vi, no UTF8 support:</strong>
+  Slackware's traditional default <code>vi</code> clone from earlier releases. While fast and lightweight, <strong><code>elvis</code> does not support UTF-8</strong> character encoding.</p>
+</li>
+<li>
+<p><strong><code>nvi</code> - Classic BSD ex/vi, supports UTF8:</strong>
+  The classic BSD <code>vi</code> implementation, providing a lightweight editing environment with UTF-8 support.</p>
+</li>
+<li>
+<p><strong><code>vim</code> - Vi IMproved - top rated ex/vi clone, supports UTF8:</strong>
+  The de facto standard <code>vi</code> clone. It includes full UTF-8 character support, syntax highlighting, multi-level undo, and advanced text manipulation features.</p>
+</li>
+</ul>
+<blockquote>
+<p><strong>System Impact:</strong>
+Selecting <strong><code>vim</code></strong> ensures that standard command-line utilities and user shell commands calling <code>vi</code> or <code>ex</code> automatically invoke <code>vim</code> with modern UTF-8 support.</p>
+</blockquote>
+<h3 id="2489-default-desktop-environment-configuration-xwmconfig">2.4.8.9 Default Desktop Environment Configuration (<code>xwmconfig</code>)</h3>
+<p>If you installed the <strong>X</strong> (X Window System) package series, the installer prompts you to select the default desktop environment or window manager for your system.</p>
+<p>This step runs the <strong><code>xwmconfig</code></strong> tool, which configures the system-wide default X startup file (<code>/etc/X11/xinit/xinitrc</code>).</p>
+<p><img alt="image" src="img/43-installation-x11.png"></p>
+<p>Slackware includes a variety of desktop environments and lightweight window managers (such as <strong>KDE Plasma</strong>, <strong>XFCE</strong>, <strong>Fluxbox</strong>, <strong>Blackbox</strong>, <strong>WindowMaker (wmaker)</strong>, <strong>FVWM2</strong>, <strong>TWM</strong> and <strong>MWM</strong>). </p>
+<blockquote>
+<p><strong>Important Notes on Desktop Selection:</strong>
+* <strong>Installed Series Dependency:</strong> <code>xwmconfig</code> only displays options for environments that were actually installed during package selection. For example, if you chose to skip the <code>KDE</code> or <code>XFCE</code> package series, those options will not appear in the menu.
+* <strong>Per-User Customization:</strong> The selection made during installation applies as the system-wide default. However, individual users can override this setting at any time after logging in by running <strong><code>xwmconfig</code></strong> directly from their own user shell prompt.</p>
+</blockquote>
+<h3 id="24810-root-password-configuration">2.4.8.10 Root Password Configuration</h3>
+<p>The final configuration step is setting a password for the <strong>root</strong> user. </p>
+<p>The <code>root</code> user is the administrative superuser on Slackware and all UNIX-like operating systems. Because <code>root</code> possesses unrestricted system privileges—with the ability to modify any file, manage processes, and reconfigure system settings—establishing a strong, secure root password is vital for system security.</p>
+<p><img alt="image" src="img/44-installation-root-passord.png"></p>
+<ol>
+<li>Select <strong><code>&lt;Yes&gt;</code></strong> when prompted to set the root password.</li>
+<li>The installer will temporarily exit the graphical dialog and drop to a standard text console prompt.</li>
+</ol>
+<p><img alt="image" src="img/45-installation-root-passord-definition.png"></p>
+<ol start="3">
+<li>Type your desired password and press <strong><code>Enter</code></strong>. For security reasons, the characters will <strong>not</strong> be displayed on the screen as you type.</li>
+<li>Re-type the password when prompted to verify it.</li>
+</ol>
+<h3 id="24811-reboot-post-installation-first-steps">2.4.8.11 Reboot &amp; Post-Installation First Steps</h3>
+<p>Once configuration is complete, the installer displays the <strong>SETUP COMPLETE</strong> prompt instructing you to reboot your system.</p>
+<p><img alt="image" src="img/46-installation-reboot.png"></p>
+<ol>
+<li>Select <strong><code>&lt;OK&gt;</code></strong> and exit the setup main menu.</li>
+<li>The main screen of setup is displayed</li>
+<li>Select the last option <strong>EXIT</strong>. You see a message to remove the installation disk, press <code>enter</code>.</li>
+</ol>
+<p><img alt="image" src="img/47-installation-reboot-shell.png"></p>
+<p>Select the option <code>Reboot</code>. Ths system will be reboot.</p>
+<h2 id="25-first-login-and-creating-a-normal-user-account">2.5. First Login and Creating a Normal User Account</h2>
+<p>When your computer finishes booting and presents the local console login prompt, the very first task you should perform is creating a regular, unprivileged user account.</p>
+<p>By default, the only user account present on a fresh Slackware installation is <strong><code>root</code></strong>. Operating your computer daily as <code>root</code> is dangerous, as the superuser account has unrestricted access to alter or delete system files without confirmation.</p>
+<p>To set up a standard user account:</p>
+<ol>
+<li>Log in at the terminal prompt as <strong><code>root</code></strong> using the password created at the end of the installation process.</li>
+<li>Run the interactive <strong><code>adduser</code></strong> command:</li>
+</ol>
+<blockquote>
+<p>Security Tip:
+For detailed instructions on managing user permissions, password policies, and group memberships, see Chapter 9 ("Users and Groups").</p>
+</blockquote></section><nav class="chapter-nav" aria-label="Chapter navigation"><a href="chapter_01.html">&larr; Previous</a><a href="index.html">Main Menu</a><a href="chapter_03.html">Next &rarr;</a></nav></main>
+</body>
+</html>

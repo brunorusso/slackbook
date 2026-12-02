@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>24. Configuring and Enabling Core Server Services</title>
+  <style>
+    :root { --page-bg: #faf8f4; --panel-bg: #ffffff; --border: #d8d3c6; --text: #1f2933; --accent: #005a9c; --code-bg: #f3f4f6; }
+    body { margin: 0; background: var(--page-bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.7; }
+    main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .book-section, .book-menu { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem 1.5rem 2rem; }
+    .book-section img { max-width: 100%; height: auto; display: block; margin: 1rem auto; }
+    .book-section pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid var(--border); padding: 0.55rem; }
+    .chapter-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+    .chapter-nav a { color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 0.9rem; }
+    .chapter-nav a:hover { background: #eef6fb; }
+</style>
+</head>
+<body>
+  <main><section id="chapter_24" class="book-section"><h1 id="24-configuring-and-enabling-core-server-services">24. Configuring and Enabling Core Server Services</h1>
+<p>One of Slackware's greatest strengths as a server operating system is its simplicity and predictability. Unlike modern Linux distributions that rely on complex initialization daemons and unit configuration targets, Slackware adheres strictly to a traditional BSD-style init system.</p>
+<p>In Slackware, server services and network daemons are managed via standalone shell scripts stored in <code>/etc/rc.d/</code>. All server software provided by default—such as web servers, database engines, mail transfer agents, and file shares—is installed out-of-the-box in a disabled state for safety.</p>
+<h2 id="241-the-slackware-service-management-philosophy">24.1 The Slackware Service Management Philosophy</h2>
+<p>To enable or disable a server service in Slackware, you simply change the execute permissions of its corresponding init script in <code>/etc/rc.d/</code>.</p>
+<ol>
+<li>Enabling a Service for Automatic Boot Startup
+To configure a service to start automatically whenever the system boots, grant execution permissions (<code>+x</code>) to its script:</li>
+</ol>
+<pre><code class="language-bash">darkstar:~# chmod +x /etc/rc.d/rc.&lt;service&gt;
+</code></pre>
+<ol start="2">
+<li>Disabling a Service
+To prevent a service from launching at boot time, remove execution permissions (<code>-x</code>):</li>
+</ol>
+<pre><code class="language-bash">darkstar:~# chmod -x /etc/rc.d/rc.&lt;service&gt;
+</code></pre>
+<ol start="3">
+<li>Controlling Running Services Manually
+Regardless of whether a service is enabled at boot, you can manually start, stop, restart, or check its status as <code>root</code>:</li>
+</ol>
+<pre><code class="language-bash">darkstar:~# /etc/rc.d/rc.&lt;service&gt; start
+darkstar:~# /etc/rc.d/rc.&lt;service&gt; stop
+darkstar:~# /etc/rc.d/rc.&lt;service&gt; restart
+darkstar:~# /etc/rc.d/rc.&lt;service&gt; status
+</code></pre>
+<h2 id="242-core-server-services-available-in-slackware">24.2 Core Server Services Available in Slackware</h2>
+<p>Below is a categorized breakdown of the primary server-grade daemons included in the default Slackware software repositories (from the <code>n/</code>, <code>ap/</code>, and <code>a/</code> package sets).</p>
+<blockquote>
+<p><strong>Note:</strong> The goal of this section is not to provide an in-depth technical explanation of how each underlying protocol or service functions, but rather to show you how to enable, configure, and manage these daemons within a Slackware environment.</p>
+</blockquote>
+<h3 id="2421-web-and-database-stack-lamp">24.2.1. Web and Database Stack (LAMP)</h3>
+<p><strong>Apache HTTP Server (<code>httpd</code>)</strong></p>
+<ul>
+<li><strong>Package:</strong> <code>httpd</code> (Apache HTTP Server)</li>
+<li><strong>Init Script:</strong> <code>/etc/rc.d/rc.httpd</code></li>
+<li><strong>Configuration:</strong> <code>/etc/httpd/httpd.conf</code></li>
+<li><strong>Description:</strong> The industry-standard Apache web server. Out-of-the-box, it includes support for SSL/TLS, Virtual Hosts, and module integration (such as PHP).</li>
+<li><strong>Official Web site:</strong> <a href="https://httpd.apache.org/">https://httpd.apache.org/</a></li>
+</ul>
+<p><strong>Enabling and starting Apache:</strong></p>
+<pre><code class="language-bash">darkstar:~# chmod +x /etc/rc.d/rc.httpd
+darkstar:~# /etc/rc.d/rc.httpd start
+</code></pre>
+<p><strong>MariaDB Database Server (<code>mariadb</code>)</strong></p>
+<ul>
+<li><strong>Package:</strong> <code>mariadb</code> (Drop-in replacement for MySQL Database Server)</li>
+<li><strong>Init Script:</strong> <code>/etc/rc.d/rc.mysqld</code></li>
+<li><strong>Configuration:</strong> <code>/etc/my.cnf</code> and <code>/etc/my.cnf.d/</code></li>
+<li><strong>Description:</strong> Enterprise open-source relational database server.</li>
+<li><strong>Official Web site:</strong> <a href="https://mariadb.org/">https://mariadb.org/</a></li>
+</ul>
+<p><strong>Initial Setup &amp; Activation:</strong>
+Before launching MariaDB for the first time, initialize the system database files:</p>
+<pre><code class="language-bash">darkstar:~# mariadb-install-db --user=mysql
+darkstar:~# chmod +x /etc/rc.d/rc.mysqld
+darkstar:~# /etc/rc.d/rc.mysqld start
+darkstar:~# mariadb-secure-installation
+</code></pre>
+<p><strong>PHP Scripting Language Engine (<code>php</code>)</strong>
+* <strong>Package:</strong> <code>php</code> is a general-purpose scripting language geared toward web development.
+* <strong>Configuration:</strong> <code>/etc/httpd/mod_php.conf</code> and <code>/etc/php.ini</code>
+* <strong>Description:</strong> Enables PHP execution within the Apache web server.
+* <strong>Activation:</strong> Uncomment the PHP module loader line inside <code>/etc/httpd/httpd.conf</code>:</p>
+<p><code>apache
+  Include /etc/httpd/mod_php.conf</code></p>
+<ul>
+<li><strong>Official Web site:</strong> <a href="https://www.php.net/">https://www.php.net/</a></li>
+</ul>
+<h3 id="2422-secure-remote-access-and-management">24.2.2. Secure Remote Access and Management</h3>
+<p><strong>OpenSSH Daemon (<code>openssh</code>)</strong>
+* <strong>Package:</strong> <code>openssh</code> is the premier connectivity tool for remote login with the SSH protocol.
+* <strong>Init Script:</strong> <code>/etc/rc.d/rc.sshd</code>
+* <strong>Configuration:</strong> <code>/etc/ssh/sshd_config</code>
+* <strong>Description:</strong> Encrypted remote shell access and secure file transfer (SFTP/SCP).
+* <strong>Official Web site:</strong> <a href="https://www.openssh.org/">https://www.openssh.org/</a></p>
+<p><strong>Enabling OpenSSH:</strong></p>
+<pre><code class="language-bash">darkstar:~# chmod +x /etc/rc.d/rc.sshd
+darkstar:~# /etc/rc.d/rc.sshd start
+</code></pre>
+<h3 id="2423-file-sharing-and-network-storage">24.2.3. File Sharing and Network Storage</h3>
+<p><strong>Samba File and Print Server (<code>samba</code>)</strong>
+* <strong>Package:</strong> <code>samba</code> is the most feature-rich Open Source implementation of the SMB and Active Directory protocols for Linux and UNIX-like systems.
+* <strong>Init Script:</strong> <code>/etc/rc.d/rc.samba</code>
+* <strong>Configuration:</strong> <code>/etc/samba/smb.conf</code>
+* <strong>Description:</strong> Provides SMB/CIFS file and print sharing for Windows, macOS, and Linux clients, as well as Active Directory integration.
+* <strong>Official Web site:</strong> <a href="https://www.samba.org/">https://www.samba.org/</a></p>
+<p><strong>Enabling Samba:</strong></p>
+<pre><code class="language-bash">darkstar:~# cp /etc/samba/smb.conf-sample /etc/samba/smb.conf
+darkstar:~# chmod +x /etc/rc.d/rc.samba
+darkstar:~# /etc/rc.d/rc.samba start
+</code></pre>
+<h3 id="2424-network-file-system-nfs-utils">24.2.4 Network File System (<code>nfs-utils</code>)</h3>
+<ul>
+<li><strong>Package:</strong> <code>nfs-utils</code> is a protocol allowing remote access to a filesystem through the network</li>
+<li><strong>Init Script:</strong> <code>/etc/rc.d/rc.nfsd</code></li>
+<li><strong>Configuration:</strong> <code>/etc/exports</code></li>
+<li><strong>Description:</strong> High-performance native UNIX/Linux network file sharing.</li>
+<li><strong>Official Web site:</strong> <a href="https://linux-nfs.org/">https://linux-nfs.org/</a></li>
+</ul>
+<p><strong>Enabling NFS Server:</strong></p>
+<pre><code class="language-bash">darkstar:~# chmod +x /etc/rc.d/rc.nfsd
+darkstar:~# /etc/rc.d/rc.nfsd start
+</code></pre>
+<h3 id="2425-ftp-daemons-vsftpd-proftpd">24.2.5 FTP Daemons (<code>vsftpd</code> / <code>proftpd</code>)</h3>
+<ul>
+<li><strong>Packages:</strong> <code>vsftpd</code> (Very Secure FTP Daemon) / <code>proftpd</code> (ftp server written for use on Unix and Unix-a-like operating systems)</li>
+<li><strong>Init Scripts:</strong> <code>/etc/rc.d/rc.inetd</code> / <code>/etc/rc.d/rc.inetd</code></li>
+<li><strong>Description:</strong> Secure, high-speed FTP server implementations.</li>
+<li><strong>Official Web site:</strong> <a href="https://security.appspot.com/vsftpd.html">https://security.appspot.com/vsftpd.html</a> and <a href="http://www.proftpd.org/">http://www.proftpd.org/</a></li>
+</ul>
+<p><strong>To enable vsftpd</strong></p>
+<pre><code class="language-bash">darkstar:~# vi /etc/inetd.conf
+</code></pre>
+<p>Uncomment the line, removing the symbol <code>#</code></p>
+<pre><code class="language-text">ftp     stream  tcp     nowait  root    /usr/sbin/tcpd  vsftpd
+</code></pre>
+<p><strong>To enable proftpd</strong></p>
+<pre><code class="language-bash">darkstar:~# vi /etc/inetd.conf
+</code></pre>
+<p>Uncomment the line, removing the symbol <code>#</code></p>
+<pre><code class="language-text">ftp     stream  tcp     nowait  root    /usr/sbin/tcpd  proftpd
+</code></pre>
+<p>And restart the service inetd</p>
+<pre><code class="language-bash">darkstar:~# chmod +x /etc/rc.d/rc.inetd
+darkstar:~# /etc/rc.d/rc.inetd restart
+</code></pre>
+<h3 id="2426-domain-name-system-dns-and-dhcp">24.2.6 Domain Name System (DNS) and DHCP</h3>
+<p><strong>BIND DNS Server (<code>bind</code>)</strong>
+* <strong>Package:</strong> <code>bind</code> is a DNS server
+* <strong>Init Script:</strong> <code>/etc/rc.d/rc.bind</code>
+* <strong>Configuration:</strong> <code>/etc/named.conf</code>
+* <strong>Description:</strong> The Internet standard Domain Name System (<code>named</code>) daemon for authoritative and caching name servers.
+* <strong>Official Web site:</strong> <a href="https://www.isc.org/bind/">https://www.isc.org/bind/</a></p>
+<pre><code class="language-bash">darkstar:~# chmod +x /etc/rc.d/rc.bind
+darkstar:~# /etc/rc.d/rc.bind start
+</code></pre>
+<p><strong>Dnsmasq DNS/DHCP Server (<code>dnsmasq</code>)</strong>
+* <strong>Package:</strong> <code>dnsmasq</code> provides network infrastructure for networks
+* <strong>Init Script:</strong> <code>/etc/rc.d/rc.dnsmasq</code>
+* <strong>Configuration:</strong> <code>/etc/dnsmasq.conf</code>
+* <strong>Description:</strong> A lightweight DNS forwarder, DHCP server, and router advertisement daemon ideal for small business networks or home routers.
+* <strong>Official Web site:</strong> <a href="https://thekelleys.org.uk/dnsmasq/doc.html">https://thekelleys.org.uk/dnsmasq/doc.html</a></p>
+<pre><code class="language-bash">darkstar:~# chmod +x /etc/rc.d/rc.dnsmasq
+darkstar:~# /etc/rc.d/rc.dnsmasq start
+</code></pre>
+<h3 id="2427-mail-services-mta-imap-pop3">24.2.7. Mail Services (MTA / IMAP / POP3)</h3>
+<p><strong>Postfix Mail Transfer Agent (<code>postfix</code>)</strong>
+* <strong>Package:</strong> <code>postfix</code>  is mail server and as an alternative to the widely-used Sendmail program.
+* <strong>Init Script:</strong> <code>/etc/rc.d/rc.postfix</code>
+* <strong>Configuration:</strong> <code>/etc/postfix/main.cf</code>
+* <strong>Description:</strong> High-performance, secure SMTP mail transfer agent. Slackware also includes classic <code>sendmail</code> as an alternative.
+* <strong>Official Web site:</strong> <a href="https://www.postfix.org/">https://www.postfix.org/</a></p>
+<pre><code class="language-bash">darkstar:~# chmod +x /etc/rc.d/rc.postfix
+darkstar:~# /etc/rc.d/rc.postfix start
+</code></pre>
+<p><strong>Dovecot IMAP/POP3 Server (<code>dovecot</code>)</strong>
+* <strong>Package:</strong> <code>dovecot</code> is an open source email server for Linux/UNIX-like systems
+* <strong>Init Script:</strong> <code>/etc/rc.d/rc.dovecot</code>
+* <strong>Configuration:</strong> <code>/etc/dovecot/dovecot.conf</code>
+* <strong>Description:</strong> Secure, enterprise-grade IMAP and POP3 server for mail client access.
+* <strong>Official Web site:</strong> <a href="https://dovecot.org/">https://dovecot.org/</a></p>
+<pre><code class="language-bash">darkstar:~# chmod +x /etc/rc.d/rc.dovecot
+darkstar:~# /etc/rc.d/rc.dovecot start
+</code></pre>
+<h3 id="2428-network-infrastructure-and-security">24.2.8. Network Infrastructure and Security</h3>
+<p><strong>Network Time Protocol (<code>ntp</code>)</strong>
+* <strong>Package:</strong> <code>ntp</code> is a protocol designed to synchronize the clocks of computers over a network to a common timebase
+* <strong>Init Script:</strong> <code>/etc/rc.d/rc.ntpd</code>
+* <strong>Configuration:</strong> <code>/etc/ntp.conf</code>
+* <strong>Description:</strong> Keeps system clock precisely synchronized across the network.
+* <strong>Official Web site:</strong> <a href="https://www.ntp.org/">https://www.ntp.org/</a></p>
+<pre><code class="language-bash">darkstar:~# chmod +x /etc/rc.d/rc.ntpd
+darkstar:~# /etc/rc.d/rc.ntpd start
+</code></pre>
+<h3 id="2429-openvpn-server-openvpn">24.2.9 OpenVPN Server (<code>openvpn</code>)</h3>
+<ul>
+<li><strong>Package:</strong> <code>openvpn</code>  is a full-featured open source SSL VPN solution</li>
+<li><strong>Init Script:</strong> <code>/etc/rc.d/rc.openvpn</code></li>
+<li><strong>Configuration:</strong> <code>/etc/openvpn/</code></li>
+<li><strong>Description:</strong> SSL/TLS Virtual Private Network server for secure site-to-site or road-warrior access.</li>
+<li><strong>Official Web site:</strong> <a href="https://community.openvpn.net/">https://community.openvpn.net/</a></li>
+</ul>
+<pre><code class="language-bash">darkstar:~# chmod +x /etc/rc.d/rc.openvpn
+darkstar:~# /etc/rc.d/rc.openvpn start
+</code></pre>
+<h2 id="243-server-services-reference-summary">24.3 Server Services Reference Summary</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Service Category</th>
+<th style="text-align: left;">Daemon / Software</th>
+<th style="text-align: left;">Init Script Path</th>
+<th style="text-align: left;">Primary Config File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Web Server</strong></td>
+<td style="text-align: left;">Apache (<code>httpd</code>)</td>
+<td style="text-align: left;"><code>/etc/rc.d/rc.httpd</code></td>
+<td style="text-align: left;"><code>/etc/httpd/httpd.conf</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Database</strong></td>
+<td style="text-align: left;">MariaDB (<code>mariadb</code>)</td>
+<td style="text-align: left;"><code>/etc/rc.d/rc.mysqld</code></td>
+<td style="text-align: left;"><code>/etc/my.cnf</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Remote Access</strong></td>
+<td style="text-align: left;">OpenSSH (<code>sshd</code>)</td>
+<td style="text-align: left;"><code>/etc/rc.d/rc.sshd</code></td>
+<td style="text-align: left;"><code>/etc/ssh/sshd_config</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>File Sharing (SMB)</strong></td>
+<td style="text-align: left;">Samba (<code>smbd</code>/<code>nmbd</code>)</td>
+<td style="text-align: left;"><code>/etc/rc.d/rc.samba</code></td>
+<td style="text-align: left;"><code>/etc/samba/smb.conf</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>File Sharing (NFS)</strong></td>
+<td style="text-align: left;">NFS Utilities</td>
+<td style="text-align: left;"><code>/etc/rc.d/rc.nfsd</code></td>
+<td style="text-align: left;"><code>/etc/exports</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FTP</strong></td>
+<td style="text-align: left;">vsftpd</td>
+<td style="text-align: left;"><code>/etc/rc.d/rc.vsftpd</code></td>
+<td style="text-align: left;"><code>/etc/vsftpd.conf</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DNS Server</strong></td>
+<td style="text-align: left;">BIND (<code>named</code>)</td>
+<td style="text-align: left;"><code>/etc/rc.d/rc.bind</code></td>
+<td style="text-align: left;"><code>/etc/named.conf</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DNS / DHCP</strong></td>
+<td style="text-align: left;">Dnsmasq</td>
+<td style="text-align: left;"><code>/etc/rc.d/rc.dnsmasq</code></td>
+<td style="text-align: left;"><code>/etc/dnsmasq.conf</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Mail Transfer</strong></td>
+<td style="text-align: left;">Postfix</td>
+<td style="text-align: left;"><code>/etc/rc.d/rc.postfix</code></td>
+<td style="text-align: left;"><code>/etc/postfix/main.cf</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Mail Delivery</strong></td>
+<td style="text-align: left;">Dovecot</td>
+<td style="text-align: left;"><code>/etc/rc.d/rc.dovecot</code></td>
+<td style="text-align: left;"><code>/etc/dovecot/dovecot.conf</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Time Sync</strong></td>
+<td style="text-align: left;">NTP (<code>ntpd</code>)</td>
+<td style="text-align: left;"><code>/etc/rc.d/rc.ntpd</code></td>
+<td style="text-align: left;"><code>/etc/ntp.conf</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>VPN</strong></td>
+<td style="text-align: left;">OpenVPN</td>
+<td style="text-align: left;"><code>/etc/rc.d/rc.openvpn</code></td>
+<td style="text-align: left;"><code>/etc/openvpn/*.conf</code></td>
+</tr>
+</tbody>
+</table></section><nav class="chapter-nav" aria-label="Chapter navigation"><a href="chapter_23.html">&larr; Previous</a><a href="index.html">Main Menu</a><a href="index.html">Main Menu</a></nav></main>
+</body>
+</html>

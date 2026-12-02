@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>23. Slackware in Docker</title>
+  <style>
+    :root { --page-bg: #faf8f4; --panel-bg: #ffffff; --border: #d8d3c6; --text: #1f2933; --accent: #005a9c; --code-bg: #f3f4f6; }
+    body { margin: 0; background: var(--page-bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.7; }
+    main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .book-section, .book-menu { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem 1.5rem 2rem; }
+    .book-section img { max-width: 100%; height: auto; display: block; margin: 1rem auto; }
+    .book-section pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid var(--border); padding: 0.55rem; }
+    .chapter-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+    .chapter-nav a { color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 0.9rem; }
+    .chapter-nav a:hover { background: #eef6fb; }
+</style>
+</head>
+<body>
+  <main><section id="chapter_23" class="book-section"><h1 id="23-slackware-in-docker">23. Slackware in Docker</h1>
+<p>Containerization has revolutionized software development, deployment, and testing. While Slackware is traditionally known for bare-metal servers and workstations, running Slackware inside Docker containers provides a lightweight, reproducible, and isolated environment for testing configurations, running isolated services, and building software packages.</p>
+<p>Official and community-maintained container images for Slackware are available via the community registry at <code>registry.slackware.nl</code>. These images support both <code>15.0</code> (stable) and <code>-current</code> (development) releases across <code>x86_64</code> and <code>i586</code> architectures.</p>
+<blockquote>
+<p><strong>Note:</strong> The release tags and supported architectures described in this chapter reflect the repository status as of November 2026 (Slackware 15.0 and <code>-current</code>). As future stable versions—such as Slackware 16.0—are released, new image tags will be made available. Always consult <code>registry.slackware.nl</code> for the most up-to-date list of available tags.</p>
+</blockquote>
+<h2 id="231-image-architecture-base-vs-builder">23.1 Image Architecture: Base vs. Builder</h2>
+<p>Slackware container images are divided into two primary tiers:</p>
+<ol>
+<li>
+<p><strong>Base Images (<code>slackware:15.0</code>, <code>slackware:current</code>)</strong>: A minimal, stripped-down Slackware installation containing essential system utilities and a configured <code>slackpkg</code> package manager. Base images are designed to keep container footprints small for production services and general use.</p>
+</li>
+<li>
+<p><strong>Builder Images (<code>slackware-builder:15.0</code>, <code>slackware-builder:current</code>)</strong>: A heavy-duty development environment equipped with the full Slackware toolchain—including <code>gcc</code>, <code>g++</code>, <code>make</code>, <code>cmake</code>, <code>meson</code>, <code>ninja</code>, <code>llvm</code>, <code>rust</code>, <code>go</code>, <code>python3-build</code>, and <code>kernel-headers</code>. These images allow developers to compile software and execute SlackBuild scripts immediately without downloading build tools at runtime.</p>
+</li>
+</ol>
+<h2 id="232-quick-start-running-slackware-containers">23.2 Quick Start: Running Slackware Containers</h2>
+<ol>
+<li>Launching an Interactive Session</li>
+</ol>
+<p>To pull and start an interactive bash session in a clean Slackware 15.0 container:</p>
+<pre><code class="language-bash">darkstar:~\$ docker run -it --rm registry.slackware.nl/slackware/slackware:15.0 /bin/bash
+Unable to find image 'registry.slackware.nl/slackware/slackware:15.0' locally
+15.0: Pulling from slackware/slackware
+a1eb8b37a61f: Pull complete 
+Digest: sha256:9a3eb2d386cb12af046e4384a4fe152138b1c29ffa8156a7666ba6fcb18618ab
+Status: Downloaded newer image for registry.slackware.nl/slackware/slackware:15.0
+bash-5.1# ps xau
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  0.0  0.0   4284  3456 pts/0    Ss   01:16   0:00 /bin/bash
+root           7  0.0  0.0   4228  2400 pts/0    R+   01:16   0:00 ps xau
+</code></pre>
+<ol start="2">
+<li>Managing Packages inside a Container</li>
+</ol>
+<p>Inside a running container, slackpkg can be used to update package lists and install software. To run slackpkg in non-interactive batch mode (essential for container scripts), pass -batch=on:</p>
+<pre><code class="language-text">bash-5.1# slackpkg update
+
+Updating the package lists...
+        Downloading...
+                        Downloading https://slackware.nl/slackware/slackware64-15.0/CHECKSUMS.md5.asc...
+2026-11-26 01:17:50 URL:https://slackware.nl/slackware/slackware64-15.0/CHECKSUMS.md5.asc [232/232] -&gt; &quot;/tmp/slackpkg.TtIqng/CHECKSUMS.md5.asc&quot; [1]
+Files //var/lib/slackpkg/CHECKSUMS.md5.asc and /tmp/slackpkg.TtIqng/CHECKSUMS.md5.asc differ
+
+        Downloading...
+                        Downloading https://slackware.nl/slackware/slackware64-15.0/ChangeLog.txt...
+2026-11-26 01:17:53 URL:https://slackware.nl/slackware/slackware64-15.0/ChangeLog.txt [2454284/2454284] -&gt; &quot;/tmp/slackpkg.TtIqng/ChangeLog.txt&quot; [1]
+                List of all files
+                        Downloading https://slackware.nl/slackware/slackware64-15.0/patches/MANIFEST.bz2...
+2026-11-26 01:18:00 URL:https://slackware.nl/slackware/slackware64-15.0/patches/MANIFEST.bz2 [18874996/18874996] -&gt; &quot;/tmp/slackpkg.TtIqng/patches-MANIFEST.bz2&quot; [1]
+                        Downloading https://slackware.nl/slackware/slackware64-15.0/slackware64/MANIFEST.bz2...
+2026-11-26 01:18:03 URL:https://slackware.nl/slackware/slackware64-15.0/slackware64/MANIFEST.bz2 [4199768/4199768] -&gt; &quot;/tmp/slackpkg.TtIqng/slackware64-MANIFEST.bz2&quot; [1]
+                        Downloading https://slackware.nl/slackware/slackware64-15.0/extra/MANIFEST.bz2...
+2026-11-26 01:18:08 URL:https://slackware.nl/slackware/slackware64-15.0/extra/MANIFEST.bz2 [4524146/4524146] -&gt; &quot;/tmp/slackpkg.TtIqng/extra-MANIFEST.bz2&quot; [1]
+                        Downloading https://slackware.nl/slackware/slackware64-15.0/pasture/MANIFEST.bz2...
+2026-11-26 01:18:10 URL:https://slackware.nl/slackware/slackware64-15.0/pasture/MANIFEST.bz2 [210060/210060] -&gt; &quot;/tmp/slackpkg.TtIqng/pasture-MANIFEST.bz2&quot; [1]
+                        Downloading https://slackware.nl/slackware/slackware64-15.0/testing/MANIFEST.bz2...
+2026-11-26 01:19:55 URL:https://slackware.nl/slackware/slackware64-15.0/testing/MANIFEST.bz2 [5013528/5013528] -&gt; &quot;/tmp/slackpkg.TtIqng/testing-MANIFEST.bz2&quot; [1]
+                Checksums
+                        Downloading https://slackware.nl/slackware/slackware64-15.0/CHECKSUMS.md5...
+2026-11-26 01:19:59 URL:https://slackware.nl/slackware/slackware64-15.0/CHECKSUMS.md5 [1464132/1464132] -&gt; &quot;/tmp/slackpkg.TtIqng/CHECKSUMS.md5&quot; [1]
+                        Downloading https://slackware.nl/slackware/slackware64-15.0/CHECKSUMS.md5.asc...
+2026-11-26 01:20:00 URL:https://slackware.nl/slackware/slackware64-15.0/CHECKSUMS.md5.asc [232/232] -&gt; &quot;/tmp/slackpkg.TtIqng/CHECKSUMS.md5.asc&quot; [1]
+                Package List
+                        Downloading https://slackware.nl/slackware/slackware64-15.0/FILELIST.TXT...
+2026-11-26 01:20:03 URL:https://slackware.nl/slackware/slackware64-15.0/FILELIST.TXT [1915981/1915981] -&gt; &quot;/tmp/slackpkg.TtIqng/FILELIST.TXT&quot; [1]
+                Package descriptions
+                        Downloading https://slackware.nl/slackware/slackware64-15.0/patches/PACKAGES.TXT...
+2026-11-26 01:20:05 URL:https://slackware.nl/slackware/slackware64-15.0/patches/PACKAGES.TXT [131257/131257] -&gt; &quot;/tmp/slackpkg.TtIqng/patches-PACKAGES.TXT&quot; [1]
+                        Downloading https://slackware.nl/slackware/slackware64-15.0/slackware64/PACKAGES.TXT...
+2026-11-26 01:20:09 URL:https://slackware.nl/slackware/slackware64-15.0/slackware64/PACKAGES.TXT [864745/864745] -&gt; &quot;/tmp/slackpkg.TtIqng/slackware64-PACKAGES.TXT&quot; [1]
+                        Downloading https://slackware.nl/slackware/slackware64-15.0/extra/PACKAGES.TXT...
+2026-11-26 01:20:10 URL:https://slackware.nl/slackware/slackware64-15.0/extra/PACKAGES.TXT [40815/40815] -&gt; &quot;/tmp/slackpkg.TtIqng/extra-PACKAGES.TXT&quot; [1]
+                        Downloading https://slackware.nl/slackware/slackware64-15.0/pasture/PACKAGES.TXT...
+2026-11-26 01:20:11 URL:https://slackware.nl/slackware/slackware64-15.0/pasture/PACKAGES.TXT [2163/2163] -&gt; &quot;/tmp/slackpkg.TtIqng/pasture-PACKAGES.TXT&quot; [1]
+                        Downloading https://slackware.nl/slackware/slackware64-15.0/testing/PACKAGES.TXT...
+2026-11-26 01:20:13 URL:https://slackware.nl/slackware/slackware64-15.0/testing/PACKAGES.TXT [22923/22923] -&gt; &quot;/tmp/slackpkg.TtIqng/testing-PACKAGES.TXT&quot; [1]
+        Formatting lists to slackpkg style...
+                Package List: using CHECKSUMS.md5 as source
+                Package descriptions
+
+</code></pre>
+<p>Now, we are install httpd and mariadb</p>
+<pre><code class="language-text">bash-5.1# slackpkg install httpd mariadb
+
+Looking for httpd mariadb in package list. Please wait... DONE
+
+httpd-2.4.71-x86_64-1_slack15.0.txz
+mariadb-10.5.29-x86_64-1_slack15.0.txz
+
+Total package(s): 2
+
+Do you wish to install selected packages (Y/n)? y
+
+Package: httpd-2.4.71-x86_64-1_slack15.0.txz
+                        Downloading https://slackware.nl/slackware/slackware64-15.0/./patches/packages/httpd-2.4.71-x86_64-1_slack15.0.txz...
+2026-11-26 01:22:40 URL:https://slackware.nl/slackware/slackware64-15.0/patches/packages/httpd-2.4.71-x86_64-1_slack15.0.txz [4258688/4258688] -&gt; &quot;//var/cache/packages/./patches/packages/httpd-2.4.71-x86_64-1_slack15.0.txz&quot; [1]
+                        Downloading https://slackware.nl/slackware/slackware64-15.0/./patches/packages/httpd-2.4.71-x86_64-1_slack15.0.txz.asc...
+2026-11-26 01:22:40 URL:https://slackware.nl/slackware/slackware64-15.0/patches/packages/httpd-2.4.71-x86_64-1_slack15.0.txz.asc [232/232] -&gt; &quot;//var/cache/packages/./patches/packages/httpd-2.4.71-x86_64-1_slack15.0.txz.asc&quot; [1]
+
+Package: mariadb-10.5.29-x86_64-1_slack15.0.txz
+                        Downloading https://slackware.nl/slackware/slackware64-15.0/./patches/packages/mariadb-10.5.29-x86_64-1_slack15.0.txz...
+2026-11-26 01:22:45 URL:https://slackware.nl/slackware/slackware64-15.0/patches/packages/mariadb-10.5.29-x86_64-1_slack15.0.txz [30109476/30109476] -&gt; &quot;//var/cache/packages/./patches/packages/mariadb-10.5.29-x86_64-1_slack15.0.txz&quot; [1]
+                        Downloading https://slackware.nl/slackware/slackware64-15.0/./patches/packages/mariadb-10.5.29-x86_64-1_slack15.0.txz.asc...
+2026-11-26 01:22:46 URL:https://slackware.nl/slackware/slackware64-15.0/patches/packages/mariadb-10.5.29-x86_64-1_slack15.0.txz.asc [195/195] -&gt; &quot;//var/cache/packages/./patches/packages/mariadb-10.5.29-x86_64-1_slack15.0.txz.asc&quot; [1]
+        Package httpd-2.4.71-x86_64-1_slack15.0.txz is already in cache - not downloading
+        Installing httpd-2.4.71-x86_64-1_slack15.0...
+Verifying package httpd-2.4.71-x86_64-1_slack15.0.txz.
+Installing package httpd-2.4.71-x86_64-1_slack15.0.txz:
+PACKAGE DESCRIPTION:
+# httpd (The Apache HTTP Server)
+#
+# Apache is an HTTP server designed as a plug-in replacement for the
+# NCSA HTTP server. It fixes numerous bugs in the NCSA server and
+# includes many frequently requested new features, and has an API which
+# allows it to be extended to meet users' needs more easily.
+#
+# Apache is the most popular web server in the known universe; over
+# half of the servers on the Internet are running Apache or one of
+# its variants.
+#
+Executing install script for httpd-2.4.71-x86_64-1_slack15.0.txz.
+Package httpd-2.4.71-x86_64-1_slack15.0.txz installed.
+        Package mariadb-10.5.29-x86_64-1_slack15.0.txz is already in cache - not downloading
+        Installing mariadb-10.5.29-x86_64-1_slack15.0...
+Verifying package mariadb-10.5.29-x86_64-1_slack15.0.txz.
+Installing package mariadb-10.5.29-x86_64-1_slack15.0.txz:
+PACKAGE DESCRIPTION:
+# mariadb (Drop-in replacement for the MySQL Database Server)
+#
+# MariaDB is a backward compatible, drop-in replacement branch of the
+# MySQL(R) Database Server. It includes all major open source storage
+# engines, including the Aria storage engine.
+#
+# Homepage: http://mariadb.org/
+#
+Executing install script for mariadb-10.5.29-x86_64-1_slack15.0.txz.
+Package mariadb-10.5.29-x86_64-1_slack15.0.txz installed.
+
+</code></pre>
+<h2 id="233-building-packages-with-slackware-builder">23.3 Building Packages with <code>slackware-builder</code></h2>
+<p>Compiling software directly on a host machine can contaminate the host system with temporary header files or build dependencies. Using the <code>slackware-builder</code> image ensures clean, isolated build environments.</p>
+<p><strong>Workflow: Executing a SlackBuild in Docker</strong></p>
+<p>Suppose you have a local directory (<code>~/builds/htop</code>) containing <code>htop.SlackBuild</code>, <code>htop.info</code>, and the source tarball. You can mount your local directory into the container using a Docker volume (<code>-v</code>), execute the build, and output the compiled <code>.txz</code> package back to your host filesystem:</p>
+<pre><code class="language-bash">darkstar:~\$ docker run --rm \
+  -v ~/builds/htop:/build \
+  -w /build \
+  registry.slackware.nl/slackware/slackware-builder:current \
+  bash -c &quot;sh htop.SlackBuild &amp;&amp; cp /tmp/htop-*.txz /build/&quot;
+</code></pre>
+<p>When the command completes:
+1. The package is built inside the isolated container using the pre-installed compiler toolchain.
+2. The finished <code>.txz</code> package is saved in your local <code>~/builds/htop</code> directory on the host.
+3. The container self-destructs (<code>--rm</code>), leaving your host system untouched.</p>
+<h2 id="234-automated-custom-builder-images-build-builder-imagesh">23.4 Automated Custom Builder Images (<code>build-builder-image.sh</code>)</h2>
+<p>For system administrators and developers maintaining custom build environments or private container registries, Eric Hameleers <a href="https://blog.slackware.nl/">Alien BOB</a> maintains the official container build scripts and Dockerfiles on the Slackware Community Forge:</p>
+<ul>
+<li><strong>Repository Location:</strong> <a href="https://forge.slackware.nl/slackware/docker-images">https://forge.slackware.nl/slackware/docker-images</a></li>
+</ul>
+<p><strong>Obtaining the Build Scripts</strong></p>
+<p>Before generating custom images, clone the repository to your host system using <code>git</code>:</p>
+<pre><code class="language-bash">darkstar:~\$ git clone https://forge.slackware.nl/slackware/docker-images.git
+darkstar:~\$ cd docker-images/scripts
+</code></pre>
+<p>This repository contains the build-builder-image.sh script alongside the full set of Dockerfile templates and configuration files required to build both base and development images.</p>
+<p><strong>How Image Verification Works</strong></p>
+<p>To prevent unnecessary rebuilds, the build script uses a smart base digest check:
+1. It inspects the remote base image's unique SHA256 digest (<code>slackware.builder.base-digest</code>).
+2. It checks if a local builder image already exists with a matching digest label.
+3. If the base image has been updated on the registry, the script automatically triggers a rebuild of the builder image; otherwise, it skips the build process.</p>
+<p><strong>Command-Line Usage</strong></p>
+<p>The build script supports arguments for targeting specific releases and architectures:</p>
+<pre><code class="language-text"># Build the builder image for Slackware 15.0 (x86_64)
+darkstar:~# ./build-builder-image.sh --version current --arch x86_64
+brusso@maria ~/t/d/scripts (master)&gt; ./build-builder-image.sh --version current --arch x86_64
+[2026-11-26 07:44:10] [builder] === registry.slackware.nl/slackware/slackware-builder:current ===
+[2026-11-26 07:44:10] [builder]   Pulling base image registry.slackware.nl/slackware/slackware:current...
+current: Pulling from slackware/slackware
+0bb4c137ba13: Pull complete 
+Digest: sha256:b2fabf622982a24d698818584865d127e1bd69dee6421d42cba297b4a55fd0be
+Status: Downloaded newer image for registry.slackware.nl/slackware/slackware:current
+registry.slackware.nl/slackware/slackware:current
+[2026-11-26 07:44:36] [builder]   Base image changed; rebuilding.
+[2026-11-26 07:44:36] [builder]     Was : ...
+[2026-11-26 07:44:36] [builder]     Now : registry.slackware.nl/slackware/slackware@sha256:b2fabf62298...
+[2026-11-26 07:44:36] [builder]   Building registry.slackware.nl/slackware/slackware-builder:current...
+[+] Building 1113.8s (7/7) FINISHED                                                                                                                                                                                          docker:default
+ =&gt; [internal] load build definition from Dockerfile                                                                                                                                                                                   0.0s
+ =&gt; =&gt; transferring dockerfile: 3.03kB                                                                                                                                                                                                 0.0s
+ =&gt; WARN: NoEmptyContinuation: Empty continuation line (line 110)                                                                                                                                                                      0.0s
+ =&gt; [internal] load metadata for registry.slackware.nl/slackware/slackware:current                                                                                                                                                     0.0s
+ =&gt; [internal] load .dockerignore                                                                                                                                                                                                      0.0s
+ =&gt; =&gt; transferring context: 2B                                                                                                                                                                                                        0.0s
+ =&gt; [1/3] FROM registry.slackware.nl/slackware/slackware:current                                                                                                                                                                       0.0s
+ =&gt; [2/3] RUN LC_ALL=C slackpkg -batch=on -default_answer=y update                                                                                                                                                                   103.8s
+ =&gt; [3/3] RUN LC_ALL=C slackpkg -delall=on -batch=on -default_answer=y install     gcc     gcc-g++     gcc-gfortran     gccmakedep     binutils     google-go-lang     llvm     rust     rust-bindgen     cargo-c     cargo-vendor-  989.8s
+ =&gt; exporting to image                                                                                                                                                                                                                20.0s 
+ =&gt; =&gt; exporting layers                                                                                                                                                                                                               20.0s 
+ =&gt; =&gt; writing image sha256:f334343167c32eabb64890fcff96f4603423e709920cec12bf680bfb290ff848                                                                                                                                           0.0s 
+ =&gt; =&gt; naming to registry.slackware.nl/slackware/slackware-builder:current                                                                                                                                                             0.0s 
+
+ 1 warning found (use docker --debug to expand):                                                                                                                                                                                            
+ - NoEmptyContinuation: Empty continuation line (line 110)
+[2026-11-26 08:03:10] [builder]   Pushing registry.slackware.nl/slackware/slackware-builder:current...
+The push refers to repository [registry.slackware.nl/slackware/slackware-builder]
+22717905d3e9: Preparing 
+28573a68af2b: Preparing 
+62bb7b183f43: Preparing 
+unauthorized: reqPackageAccess
+
+
+darkstar:~#  docker images | grep slackware
+registry.slackware.nl/slackware/slackware-builder   current   f334343167c3   57 minutes ago   7.1GB
+</code></pre>
+<pre><code class="language-bash"># Force a rebuild even if the base image digest has not changed
+darkstar:~# ./build-builder-image.sh --version current --arch x86_64 --force
+</code></pre>
+<p><strong>Script Flags Reference</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Flag</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>-v, --version &lt;ver&gt;</code></strong></td>
+<td style="text-align: left;">Specifies the target Slackware version (<code>15.0</code> or <code>current</code>). Default is <code>current</code>.</td>
+<td style="text-align: left;"><code>./build-builder-image.sh -v 15.0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>-a, --arch &lt;arch&gt;</code></strong></td>
+<td style="text-align: left;">Specifies target architecture (<code>x86_64</code> or <code>i586</code>). Default is <code>x86_64</code>.</td>
+<td style="text-align: left;"><code>./build-builder-image.sh -a x86_64</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>-f, --force</code></strong></td>
+<td style="text-align: left;">Forces image creation even if the base image digest remains unchanged.</td>
+<td style="text-align: left;"><code>./build-builder-image.sh --force</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="235-best-practices-for-slackware-dockerfiles">23.5 Best Practices for Slackware Dockerfiles</h2>
+<p>When writing custom <code>Dockerfile</code> scripts based on Slackware, follow these guidelines:</p>
+<ol>
+<li><strong>Chain Commands in a Single <code>RUN</code> Block:</strong> Combine package updates, software installation, and cache cleanup into a single layer to minimize the final image footprint.</li>
+</ol>
+<pre><code class="language-dockerfile">FROM registry.slackware.nl/slackware/slackware:current
+
+RUN slackpkg -batch=on update &amp;&amp; \
+    slackpkg -batch=on install python3 libffi &amp;&amp; \
+    slackpkg -batch=on clean &amp;&amp; \
+    rm -rf /var/cache/slackpkg/* /tmp/*
+</code></pre>
+<ol start="2">
+<li><strong>Set Non-Interactive Environment Variables:</strong> Disable interactive prompts during script execution.</li>
+<li><strong>Use Specific Image Tags:</strong> Avoid using <code>:latest</code> in production Dockerfiles; pin your base images to specific tag such as <code>:15.0</code> or <code>:current</code>.</li>
+</ol>
+<p><strong>Building and Verifying Custom Docker Images</strong></p>
+<ol>
+<li><strong>Building the Container Image</strong></li>
+</ol>
+<p>To compile your custom image using the local Dockerfile, run docker build:</p>
+<pre><code class="language-text">darkstar:~# docker build -t slack:1 .
+[+] Building 30.4s (6/6) FINISHED                                                                                                                                                                                            docker:default
+ =&gt; [internal] load build definition from Dockerfile                                                                                                                                                                                   0.0s
+ =&gt; =&gt; transferring dockerfile: 255B                                                                                                                                                                                                   0.0s
+ =&gt; [internal] load metadata for registry.slackware.nl/slackware/slackware:current                                                                                                                                                     0.0s
+ =&gt; [internal] load .dockerignore                                                                                                                                                                                                      0.0s
+ =&gt; =&gt; transferring context: 2B                                                                                                                                                                                                        0.0s
+ =&gt; CACHED [1/2] FROM registry.slackware.nl/slackware/slackware:current                                                                                                                                                                0.0s
+ =&gt; [2/2] RUN slackpkg -batch=on update &amp;&amp;     slackpkg -batch=on install python3 libffi &amp;&amp;     slackpkg -batch=on clean &amp;&amp;     rm -rf /var/cache/slackpkg/* /tmp/*                                                                   30.3s
+ =&gt; exporting to image                                                                                                                                                                                                                 0.0s
+ =&gt; =&gt; exporting layers                                                                                                                                                                                                                0.0s
+ =&gt; =&gt; writing image sha256:ea29deb58d9aece5e7497fed8de2332d77102479de6984b9ae15aa569152fe72                                                                                                                                           0.0s
+ =&gt; =&gt; naming to docker.io/library/slack:1   
+</code></pre>
+<ol start="2">
+<li><strong>Inspecting the Generated Image</strong></li>
+</ol>
+<p>Verify that the image is available in your host's Docker storage:</p>
+<pre><code class="language-bash">darkstar:~# docker images | grep slack
+slack                                               1         ea29deb58d9a   2 minutes ago       418MB
+</code></pre>
+<ol start="3">
+<li><strong>Launching an Interactive Shell</strong></li>
+</ol>
+<p>To test the environment inside your new custom container:</p>
+<pre><code class="language-bash">darkstar:~# docker run -it --rm slack:1 /bin/bash
+
+bash-5.3# ps xau
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  0.1  0.0   4840  4052 pts/0    Ss   12:08   0:00 /bin/bash
+root           7  0.0  0.0   6924  3976 pts/0    R+   12:09   0:00 ps xau
+
+
+</code></pre></section><nav class="chapter-nav" aria-label="Chapter navigation"><a href="chapter_22.html">&larr; Previous</a><a href="index.html">Main Menu</a><a href="chapter_24.html">Next &rarr;</a></nav></main>
+</body>
+</html>

@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>16. Basic Command-Line Networking Utilities</title>
+  <style>
+    :root { --page-bg: #faf8f4; --panel-bg: #ffffff; --border: #d8d3c6; --text: #1f2933; --accent: #005a9c; --code-bg: #f3f4f6; }
+    body { margin: 0; background: var(--page-bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.7; }
+    main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .book-section, .book-menu { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem 1.5rem 2rem; }
+    .book-section img { max-width: 100%; height: auto; display: block; margin: 1rem auto; }
+    .book-section pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid var(--border); padding: 0.55rem; }
+    .chapter-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+    .chapter-nav a { color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 0.9rem; }
+    .chapter-nav a:hover { background: #eef6fb; }
+</style>
+</head>
+<body>
+  <main><section id="chapter_16" class="book-section"><h1 id="16-basic-command-line-networking-utilities">16. Basic Command-Line Networking Utilities</h1>
+<p>So you have finally set up your network connection—now what? How do you verify that it is functioning correctly? How do you confirm that your configuration is accurate, and what tools do you use to diagnose issues or interact with remote hosts? </p>
+<p>This chapter explores the foundational command-line networking utilities included with Slackware Linux, covering network diagnostics, remote administration, console web browsing, and file transfer tools.</p>
+<h2 id="161-network-diagnostic-tools">16.1 Network Diagnostic Tools</h2>
+<p>Slackware Linux includes a rich selection of networking tools for troubleshooting connectivity, monitoring network traffic, and discovering active hosts. While a few utilities offer graphical interfaces, command-line tools remain the primary choice for remote server administration, quick terminal diagnostics, and shell scripting.</p>
+<p>This section explores foundational diagnostic utilities—ranging from basic connectivity checks (<code>ping</code>, <code>traceroute</code>) to secure administration (<code>ssh</code>, <code>telnet</code>), packet inspection (<code>tcpdump</code>), port scanning (<code>nmap</code>), and DNS troubleshooting (<code>host</code>, <code>dig</code>).</p>
+<h3 id="1611-ping-testing-network-reachability">16.1.1 <code>ping</code> — Testing Network Reachability</h3>
+<p>The <code>ping</code> utility is the fundamental diagnostic tool for verifying whether a host is active and reachable across a local network or the Internet. Conceptually, <code>ping</code> acts like sonar for IP networks: it transmits ICMP (Internet Control Message Protocol) <strong>ECHO_REQUEST</strong> packets to a target IP address or hostname and waits for a corresponding <strong>ECHO_REPLY</strong>.</p>
+<p>By default on Linux, <code>ping</code> continues to send one packet per second until manually interrupted by pressing <code>&lt;CTRL&gt;-c</code>. Upon termination, it presents a statistical summary detailing packet loss and Round-Trip Time (RTT) latency. In the example below, <code>-c 3</code> is used to send exactly three packets before exiting automatically:</p>
+<pre><code class="language-text">darkstar:~# ping -c 3 www.slackware.com 
+PING e9788.dscx.akamaiedge.net (2.19.10.212) 56(84) bytes of data.
+64 bytes from a2-19-10-212.deploy.static.akamaitechnologies.com (2.19.10.212): icmp_seq=1 ttl=53 time=4.39 ms
+64 bytes from a2-19-10-212.deploy.static.akamaitechnologies.com (2.19.10.212): icmp_seq=2 ttl=53 time=19.2 ms
+64 bytes from a2-19-10-212.deploy.static.akamaitechnologies.com (2.19.10.212): icmp_seq=3 ttl=53 time=4.50 ms
+
+--- e9788.dscx.akamaiedge.net ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+rtt min/avg/max/mdev = 4.387/9.346/19.156/6.936 ms
+</code></pre>
+<p><strong>Understanding the Output Fields</strong></p>
+<ul>
+<li><strong>bytes from</strong>: Confirms that a response packet was received and displays its payload size (typically 64 bytes).</li>
+<li><strong>icmp_seq</strong>: The sequence number of the packet, allowing you to detect dropped packets or out-of-order delivery.</li>
+<li><strong>ttl (Time to Live)</strong>: The remaining hop count. Each router along the path decrements this value by 1, preventing lost packets from looping endlessly.</li>
+<li><strong>time</strong>: The total round-trip time (in milliseconds) required for the packet to reach the target and return.</li>
+<li><strong>rtt min/avg/max/mdev</strong>: Summary statistics calculated at the end of the session, showing minimum, average, maximum latency, and mean deviation.</li>
+</ul>
+<p><strong>Common ping Command Flags</strong></p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-c <count></td>
+<td>Stops after sending a specified number of packets.</td>
+<td>ping -c 4 www.slackware.com</td>
+</tr>
+<tr>
+<td>-i <seconds></td>
+<td>Adjusts the time interval between packets (default is 1 second).</td>
+<td>ping -i 0.5 www.slackware.com</td>
+</tr>
+<tr>
+<td>-s <bytes></td>
+<td>Specifies the ICMP packet payload size (default is 56 bytes).</td>
+<td>ping -s 1000 www.slackware.com</td>
+</tr>
+<tr>
+<td>-W <seconds></td>
+<td>Sets the timeout waiting for a reply for each packet.</td>
+<td>ping -W 2 www.slackware.com</td>
+</tr>
+<tr>
+<td>-4 / -6</td>
+<td>Forces IPv4 or IPv6 resolution explicitly.</td>
+<td>ping -6 www.slackware.com</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Security Note on ICMP Filtering</strong>: While ping is an excellent tool for verifying connectivity, many network firewalls and routers are configured to drop ICMP Echo requests for security or anti-reconnaissance reasons. Consequently, a host may fail to reply to ping even though its HTTP, SSH, or other services are fully operational.</p>
+</blockquote>
+<h3 id="1612-traceroute-tracing-network-hops">16.1.2 <code>traceroute</code> — Tracing Network Hops</h3>
+<p>The <code>traceroute</code> utility maps the path (route) that IP packets travel from your local system to a remote destination host. It identifies every intermediate router (hop) along the route while measuring the round-trip latency for each jump.</p>
+<p>Conceptually, <code>traceroute</code> works by transmitting a sequence of probe packets with incrementally increasing <strong>Time to Live (TTL)</strong> values—starting at <code>TTL=1</code>. The first router along the path decrements the TTL to <code>0</code>, drops the packet, and sends an ICMP <strong>Time Exceeded</strong> message back to your machine. <code>traceroute</code> logs the router's IP address and latency, then increments the TTL to <code>2</code>, repeating the process hop-by-hop until the target destination is reached.</p>
+<pre><code class="language-text">
+darkstar:~# traceroute www.slackware.com
+traceroute to www.slackware.com (2.19.10.216), 30 hops max, 60 byte packets
+ 1  192.168.1.1 (192.168.1.1)  6.792 ms  6.740 ms  6.719 ms
+ 2  * * *
+ 3  201-1-230-94.dsl.telesp.net.br (201.1.230.94)  9.902 ms 201-1-230-92.dsl.telesp.net.br (201.1.230.92)  9.880 ms  9.860 ms
+ 4  179-88-6-72.user.vivozap.com.br (179.88.6.72)  9.842 ms 152-255-169-246.user.vivozap.com.br (152.255.169.246)  9.817 ms 152-255-183-228.user.vivozap.com.br (152.255.183.228)  9.799 ms
+ 5  187-100-57-102.dsl.telesp.net.br (187.100.57.102)  9.818 ms  9.798 ms  9.776 ms
+ 6  84.16.7.106 (84.16.7.106)  9.756 ms  5.982 ms  5.909 ms
+ 7  5.53.0.85 (5.53.0.85)  10.267 ms  14.243 ms  14.178 ms
+ 8  * * *
+ 9  * * *
+10  * * *
+11  a2-19-10-216.deploy.static.akamaitechnologies.com (2.19.10.216)  6.736 ms  6.690 ms  12.074 ms
+
+</code></pre>
+<p><strong>Understanding the Output Fields</strong></p>
+<ul>
+<li><strong>Hop Number (Column 1)</strong>: The sequential distance (number of routers traversed) from your system.</li>
+<li><strong>Hostname / IP Address (Column 2)</strong>: The domain name (if reverse DNS resolution succeeds) and IP address of the intermediate router interface.</li>
+<li><strong>RTT Probes (Columns 3–5)</strong>: By default, traceroute sends three probe packets per hop, displaying the latency in milliseconds (ms) for each attempt.</li>
+</ul>
+<p><strong>Common traceroute Command Flags</strong></p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-n</td>
+<td>Disables reverse DNS lookups (displays numerical IP addresses only, speeding up output).</td>
+<td>traceroute -n www.slackware.com</td>
+</tr>
+<tr>
+<td>-I</td>
+<td>Uses ICMP ECHO requests instead of default high-port UDP datagrams.</td>
+<td>traceroute -I www.slackware.com</td>
+</tr>
+<tr>
+<td>-T</td>
+<td>Uses TCP SYN packets (useful for tracing paths through strict firewalls on port 80/443).</td>
+<td>traceroute -T -p 80 www.slackware.com</td>
+</tr>
+<tr>
+<td>-m <hops></td>
+<td>Sets the maximum hop limit (default is 30 hops).</td>
+<td>traceroute -m 15 www.slackware.com</td>
+</tr>
+<tr>
+<td>-w <seconds></td>
+<td>Sets the timeout duration waiting for a response (default is 5 seconds).</td>
+<td>traceroute -w 2 www.slackware.com</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Handling Asterisks (<em> * </em>)</strong>: If a hop displays asterisks (<em> * </em>) instead of latency times, it indicates that the intermediate router dropped the probe or was configured to suppress ICMP Time Exceeded responses. This does not necessarily mean a network failure unless all subsequent hops also fail to respond.</p>
+</blockquote>
+<h3 id="1613-telnet-testing-raw-tcp-connections">16.1.3 <code>telnet</code> — Testing Raw TCP Connections</h3>
+<p>Historically, <code>telnet</code> was the standard utility for accessing remote UNIX shells over a network. <code>telnet</code> establishes an unencrypted text connection between two host computers and hands direct control of the terminal session to the user. However, because <code>telnet</code> transmits all data—including usernames and passwords—in cleartext over the network, using it for remote shell administration has been superseded by <code>ssh</code>.</p>
+<p>Today, <code>telnet</code> remains an indispensable network diagnostic tool. Because it creates a raw TCP connection to any arbitrary port, system administrators use it to test socket availability and interact manually with text-based network protocols (such as HTTP, SMTP, or POP3).</p>
+<p><strong>Testing Raw Port Connectivity</strong></p>
+<p>To test whether a remote service is listening on a specific port, specify the target hostname (or IP address) followed by the port number:</p>
+<pre><code class="language-text">
+darkstar:~$ telnet 127.0.0.1 80
+Trying 127.0.0.1...
+Connected to 127.0.0.1.
+Escape character is '^]'.
+get
+HTTP/1.1 400 Bad Request
+Date: Fri, 20 Nov 2026 20:39:03 GMT
+Server: Apache/2.4.71 (Unix)
+Content-Length: 266
+Connection: close
+Content-Type: text/html; charset=iso-8859-1
+
+&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.01//EN&quot; &quot;http://www.w3.org/TR/html4/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;
+&lt;title&gt;400 Bad Request&lt;/title&gt;
+&lt;/head&gt;&lt;body&gt;
+&lt;h1&gt;Bad Request&lt;/h1&gt;
+&lt;p&gt;Your browser sent a request that this server could not understand.&lt;br /&gt;
+&lt;/p&gt;
+&lt;/body&gt;&lt;/html&gt;
+Connection closed by foreign host.
+
+</code></pre>
+<p>If the port is open and listening, <code>telnet</code> displays <code>Connected to &lt;hostname&gt;</code>. Once connected, you can type raw protocol commands directly into the socket (such as sending a <code>GET / HTTP/1.1</code> request to a web server).</p>
+<p><strong>Escaping and Closing a Session</strong></p>
+<p>When interacting with a raw TCP socket, the remote server may not close the connection automatically. To manually break out of an active <code>telnet</code> session:</p>
+<ol>
+<li>Press <code>&lt;CTRL&gt;-]</code> (Control + Right Bracket) to trigger the escape sequence.</li>
+<li>At the telnet&gt; prompt, type <code>quit</code> (or <code>close</code>) and press ENTER:</li>
+</ol>
+<blockquote>
+<p><strong>Security Warning</strong>: Never use <code>telnet</code> across untrusted or public networks to authenticate or execute remote shell commands. For all secure remote administration, use OpenSSH (<code>ssh</code>).</p>
+</blockquote>
+<h3 id="1614-ssh-secure-shell-remote-access">16.1.4 <code>ssh</code> — Secure Shell Remote Access</h3>
+<p>While <code>telnet</code> serves well as a raw TCP diagnostic tool, its cleartext nature makes it entirely unsuited for remote shell administration. Modern operating systems rely on the Secure Shell protocol via <strong>OpenSSH</strong>, or <code>ssh</code>, to provide encrypted, authenticated network communication across untrusted networks.</p>
+<p><code>ssh</code> uses strong public-key cryptography to encrypt all traffic—including user credentials, interactive shell sessions, and transferred files—protecting sessions against eavesdropping, connection hijacking, and packet tampering.</p>
+<p><strong>Basic Connection Syntax</strong></p>
+<p>To open a secure terminal session on a remote server, specify the remote username and hostname (or IP address):</p>
+<pre><code class="language-bash">darkstar:~# ssh username@remote.host
+username@remote.host\`s password: secret
+</code></pre>
+<p>If your local username matches your remote login name, you can omit username@ and simply specify the host: <code>ssh remote.host</code></p>
+<p><strong>First-Time Connection and Host Verification</strong></p>
+<p>When connecting to a host for the first time, <code>ssh</code> prompts you to verify and store the server's public host key fingerprint locally in <code>~/.ssh/known_hosts</code>:</p>
+<pre><code class="language-text">The authenticity of host 'remote.host (192.168.1.50)' can't be established.
+ED25519 key fingerprint is SHA256:x8K9+.../vT4.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added 'remote.host' (ED25519) to the list of known hosts.
+username@remote.host's password: 
+</code></pre>
+<p>Once accepted, <code>ssh</code> remembers the host key. On subsequent connections, <code>ssh</code> automatically validates the server's identity against <code>~/.ssh/known_hosts</code> before prompting for credentials.</p>
+<p><strong>Host Key Mismatches and Man-in-the-Middle (MITM) Protection</strong></p>
+<p>If a remote server's host key changes after your initial connection, <code>ssh</code> halts the connection process immediately and displays a prominent security warning:</p>
+<pre><code class="language-text">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
+Someone could be eavesdropping on you right now (man-in-the-middle attack)!
+</code></pre>
+<p>This error usually indicates one of two scenarios:</p>
+<ol>
+<li><strong>Security Attack</strong>: An unauthorized third party is intercepting your connection attempt (Man-in-the-Middle attack).</li>
+<li><strong>Administrative Change</strong>: The remote server was reinstalled or its SSH host keys were legitimately regenerated.</li>
+</ol>
+<p>If the change was planned, you must remove the old host key entry from <code>~/.ssh/known_hosts</code> (using <code>ssh-keygen -R remote.host</code>) before ssh will allow you to reconnect.</p>
+<p><strong>Common ssh Command Flags</strong></p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-p <port></td>
+<td>Specifies a non-standard SSH port (default is port 22).</td>
+<td>ssh -p 2222 username@10.0.0.1</td>
+</tr>
+<tr>
+<td>-i <identity_file></td>
+<td>Selects a specific private SSH key file for public-key authentication.</td>
+<td>ssh -i ~/.ssh/id_ed25519 username@10.0.0.1</td>
+</tr>
+<tr>
+<td>-X / -Y</td>
+<td>Enables X11 forwarding, allowing remote graphical applications to render locally.</td>
+<td>ssh -X username@remote.host</td>
+</tr>
+<tr>
+<td>-v / -vvv</td>
+<td>Enables verbose debugging mode, invaluable for troubleshooting connection failures.</td>
+<td></td>
+</tr>
+<tr>
+<td>ssh -v username@10.0.0.1</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>-L <local>:<host>:<port></td>
+<td>Configures local port forwarding (SSH tunneling).</td>
+<td>ssh -L 8080:localhost:80 user@remote.host</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1615-tcpdump-network-packet-analyzer">16.1.5 <code>tcpdump</code> — Network Packet Analyzer</h3>
+<p>While tools like <code>ping</code>, <code>traceroute</code>, and <code>ssh</code> focus on establishing connections or verifying host reachability, <code>tcpdump</code> allows you to inspect the network traffic itself. As a powerful command-line packet analyzer (or packet sniffer), <code>tcpdump</code> captures, decodes, and analyzes raw network packets originating from or received by your machine.</p>
+<p>Because capturing raw network traffic requires placing network interfaces into promiscuous mode, <code>tcpdump</code> must be executed with root privileges (<code>root</code>).</p>
+<p><strong>Basic Packet Capture</strong></p>
+<p>By default, running <code>tcpdump</code> without arguments captures packets on the first active non-loopback network interface it finds:</p>
+<pre><code class="language-bash">darkstar:~# tcpdump -i wlan0 -c 10
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on wlan0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+20:40:04.639235 IP Samsung.local.8001 &gt; st-routers.mcast.net.8001: UDP, length 198
+20:40:04.663824 IP maria.local.50354 &gt; dns.google.domain: 6404+ PTR? 7.0.0.224.in-addr.arpa. (40)
+20:40:04.672803 IP dns.google.domain &gt; maria.local.50354: 6404 1/0/0 PTR st-routers.mcast.net. (74)
+20:40:04.673010 IP maria.local.46542 &gt; dns.google.domain: 46187+ PTR? 49.1.168.192.in-addr.arpa. (43)
+20:40:04.677160 IP dns.google.domain &gt; maria.local.46542: 46187 NXDomain 0/0/0 (43)
+20:40:04.778288 IP maria.local.mdns &gt; mdns.mcast.net.mdns: 0 PTR (QM)? 49.1.168.192.in-addr.arpa. (43)
+20:40:05.040189 IP Samsung.local.mdns &gt; mdns.mcast.net.mdns: 0*- [0q] 1/0/2 (Cache flush) PTR Samsung.local. (102)
+20:40:05.040664 IP maria.local.54180 &gt; dns.google.domain: 53960+ PTR? 8.8.8.8.in-addr.arpa. (38)
+20:40:05.045386 IP dns.google.domain &gt; maria.local.54180: 53960 1/0/0 PTR dns.google. (62)
+20:40:05.045501 IP maria.local.50772 &gt; dns.google.domain: 61754+ PTR? 102.1.168.192.in-addr.arpa. (44)
+10 packets captured
+15 packets received by filter
+0 packets dropped by kernel
+
+</code></pre>
+<p>In the example above, <code>-i eth0</code> selects the target interface, and <code>-c 10</code> limits the capture session to three packets before terminating automatically.</p>
+<p><strong>Understanding Packet Output Fields</strong></p>
+<p>A standard IP packet output line in tcpdump contains several key components:</p>
+<ul>
+<li><strong>Timestamp (20:40:04.639235)</strong>: Displays local time down to microsecond precision.</li>
+<li><strong>Protocol (IP / IP6)</strong>: Identifies the network layer protocol.</li>
+<li><strong>Source &amp; Destination (maria.local.mdns &gt; mdns.mcast.net.mdns)</strong>: Indicates the sending address/port followed by &gt; pointing to the receiving address/port.</li>
+<li><strong>TCP Flags (Flags [P.])</strong>: Represents TCP control flags (P for Push, . for ACK, S for SYN, F for FIN, R for RST).</li>
+<li><strong>Sequence &amp; Acknowledgment (seq, ack)</strong>: Tracks TCP payload offsets during data transmission.</li>
+<li><strong>Payload Size (length 43)</strong>: Specifies the length (in bytes) of the application payload data.</li>
+</ul>
+<p><strong>Common tcpdump Command Flags</strong></p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-D</td>
+<td>Lists all available network interfaces on the machine.</td>
+<td>tcpdump -D</td>
+</tr>
+<tr>
+<td>-i <interface></td>
+<td>Specifies the interface to monitor (use any for all interfaces).</td>
+<td>tcpdump -i wlan0</td>
+</tr>
+<tr>
+<td>-n</td>
+<td>Prevents DNS hostname resolution (shows numerical IP addresses).</td>
+<td>tcpdump -n -i eth0</td>
+</tr>
+<tr>
+<td>-nn</td>
+<td>Prevents host and port name resolution (shows numerical IPs and port numbers).</td>
+<td>tcpdump -nn -i eth0</td>
+</tr>
+<tr>
+<td>-c <count></td>
+<td>Stops capturing after receiving the specified number of packets.</td>
+<td>tcpdump -c 10</td>
+</tr>
+<tr>
+<td>-A</td>
+<td>Prints packet payloads in readable ASCII text (great for debugging HTTP/plain text).</td>
+<td>tcpdump -A -i eth0 port 80</td>
+</tr>
+<tr>
+<td>-X</td>
+<td>Prints packet payloads in both Hexadecimal and ASCII format.</td>
+<td>tcpdump -X -i eth0</td>
+</tr>
+<tr>
+<td>-v / -vv</td>
+<td>Increases verbosity, displaying TTL, TOS, and IP header options.</td>
+<td>tcpdump -v -i eth0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1616-nmap-network-exploration-and-port-scanning">16.1.6 <code>nmap</code> — Network Exploration and Port Scanning</h3>
+<p>Suppose you need to determine which network services are running across a machine (or several machines), discover active hosts on a subnet, or audit network firewall rules. Manually executing <code>ping</code> or <code>telnet</code> against every individual IP address and port is tedious and time-consuming. The standard tool for network discovery and security auditing is <code>nmap</code> (Network Mapper).</p>
+<p><code>nmap</code> is capable of scanning TCP and UDP ports, identifying running services and version numbers, detecting remote operating systems, and performing automated security checks across single targets or large networks.</p>
+<p><strong>Host Discovery (Subnet Scanning)</strong></p>
+<p>To quickly identify active hosts on a network without performing a full port scan, use host discovery mode (<code>-sn</code>, historically known as <code>-sP</code>). <code>nmap</code> accepts target specifications in various formats, including individual hostnames, IP ranges, or CIDR subnet notation:</p>
+<pre><code class="language-bash">darkstar:~# nmap -sn 192.168.1.0/24
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-11-20 20:47 -0300
+RTTVAR has grown to over 2.3 seconds, decreasing to 2.0
+Nmap scan report for GPT-2731GN2A4P.GPT-2731GN2A4P (192.168.1.1)
+Host is up (0.019s latency).
+MAC Address: C0:3D:D9:73:31:48 (MitraStar Technology)
+Nmap scan report for 192.168.1.10
+Host is up (0.13s latency).
+MAC Address: 26:0C:A9:F2:E2:AD (Unknown)
+Nmap scan report for 192.168.1.27
+Host is up (0.20s latency).
+MAC Address: 18:0B:1B:52:68:F9 (Amazon Technologies)
+Nmap scan report for 192.168.1.49
+Host is up (0.17s latency).
+MAC Address: 70:B1:3D:41:E3:E0 (Samsung Electronics)
+Nmap scan report for 192.168.1.83
+Host is up (0.015s latency).
+MAC Address: E0:D3:62:95:34:46 (TP-Link Systems)
+Nmap scan report for 192.168.1.84
+Host is up (0.0046s latency).
+MAC Address: C2:D5:51:54:E2:F8 (Unknown)
+Nmap scan report for 192.168.1.123
+Host is up (2.3s latency).
+MAC Address: C2:C9:E3:04:7B:9C (Unknown)
+Nmap scan report for 192.168.1.201
+Host is up (3.2s latency).
+MAC Address: C2:C9:E3:04:7B:9C (Unknown)
+Nmap scan report for 192.168.1.102
+Host is up.
+Nmap done: 256 IP addresses (9 hosts up) scanned in 8.24 seconds
+</code></pre>
+<p><strong>Port and Service Inspection</strong></p>
+<p>When inspecting a specific target, <code>nmap</code> scans common TCP ports and reports their status along with detected service versions:</p>
+<pre><code class="language-bash">darkstar:~# nmap -sV 192.168.1.1
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-11-20 20:48 -0300
+Nmap scan report for GPT-2731GN2A4P.GPT-2731GN2A4P (192.168.1.1)
+Host is up (0.0067s latency).
+Not shown: 993 closed tcp ports (reset)
+PORT    STATE    SERVICE VERSION
+21/tcp  filtered ftp
+22/tcp  open     ssh     Dropbear sshd 2019.78 (protocol 2.0)
+23/tcp  filtered telnet
+53/tcp  filtered domain
+80/tcp  open     http
+161/tcp filtered snmp
+443/tcp filtered https
+1 service unrecognized despite returning data. If you know the service/version, please submit the following fingerprint at https://nmap.org/cgi-bin/submit.cgi?new-service :
+SF-Port80-TCP:V=7.993%I=7%D=11/20%Time=6B00DC57%P=x86_64-slackware-linux-g
+SF:nu%r(GetRequest,2F1,&quot;HTTP/1\.0\x20200\x20Ok\r\nDate:\x20Fri,\x2020\x20N
+SF:ov\x202026\x2020:49:39\x20GMT\r\nContent-Type:\x20text/html;\x20charset
+SF:=UTF-8\r\nX-XSS-Protection:\x201\r\nX-Content-Type-Options:\x20'nosniff
+SF:'\r\nX-Frame-Options:\x20SAMEORIGIN\r\nContent-Security-Policy:\x20fram
+SF:e-ancestors\x20'self';default-src\x20'self';\x20script-src\x20'self'\x2
+SF:0'unsafe-inline'\x20'unsafe-eval';style-src\x20'self'\x20'unsafe-inline
+SF:'\r\nContent-Length:\x20336\r\nLast-Modified:\x20Thu,\x2011\x20Sep\x202
+SF:025\x2002:12:15\x20GMT\r\nConnection:\x20close\r\n\r\n&lt;html&gt;\r\n\t&lt;head
+SF:&gt;\r\n\t\t&lt;title&gt;movistar&lt;/title&gt;\r\n\t\t&lt;meta\x20http-equiv=\&quot;Content-T
+SF:ype\&quot;\x20content=\&quot;text/html;\x20charset=UTF-8\&quot;&gt;\r\n\t\t&lt;meta\x20http-
+SF:equiv=\&quot;Pragma\&quot;\x20content=\&quot;no-cache\&quot;&gt;\r\n\t\t&lt;meta\x20http-equiv=\&quot;
+SF:Cache-Control\&quot;\x20CONTENT=\&quot;no-cache\&quot;&gt;\r\n\t\t&lt;meta\x20http-equiv=\&quot;r
+SF:efresh\&quot;\x20content=\&quot;0;\x20url=cgi-bin/\&quot;&gt;\r\n\t\t&lt;meta\x20name=\&quot;robo
+SF:ts\&quot;\x20content=\&quot;noindex\&quot;&gt;\r\n\t&lt;/head&gt;\r\n&lt;/html&gt;&quot;);
+MAC Address: C0:3D:D9:73:31:48 (MitraStar Technology)
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 22.86 seconds
+</code></pre>
+<p><strong>Understanding Port States</strong></p>
+<ul>
+<li><strong>open</strong>: An application is actively accepting incoming TCP connections or UDP packets on this port.</li>
+<li><strong>closed</strong>: The port is accessible (the system receives packets), but no service is currently listening on it.</li>
+<li><strong>filtered</strong>: A firewall, filter, or network rule is blocking probes, preventing nmap from determining whether the port is open or closed.</li>
+</ul>
+<p><strong>Common nmap Command Flags</strong></p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-sn</td>
+<td>Performs host discovery only (no port scan; modern replacement for -sP).</td>
+<td>nmap -sn 10.0.0.0/24</td>
+</tr>
+<tr>
+<td>-sS</td>
+<td>Performs a stealthy TCP SYN half-open scan (default when run as root).</td>
+<td>nmap -sS 192.168.1.1</td>
+</tr>
+<tr>
+<td>-sT</td>
+<td>Performs a full TCP connect scan (used when unprivileged).</td>
+<td>nmap -sT 192.168.1.1</td>
+</tr>
+<tr>
+<td>-sV</td>
+<td>Interrogates open ports to determine service and software version details.</td>
+<td>nmap -sV 192.168.1.50</td>
+</tr>
+<tr>
+<td>-O</td>
+<td>Enables remote Operating System detection (fingerprinting).</td>
+<td>nmap -O 192.168.1.1</td>
+</tr>
+<tr>
+<td>-p <ports></td>
+<td>Restricts the scan to specific ports or port ranges.</td>
+<td>nmap -p 22,80,443,8000-8080 10.0.0.1</td>
+</tr>
+<tr>
+<td>-A</td>
+<td>Enables aggressive mode (combines OS detection, version scanning, and traceroute).</td>
+<td>nmap -A 192.168.1.1</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Legal and Ethical Notice</strong>: Scanning external networks or third-party systems without explicit authorization can be flagged as hostile reconnaissance by network administrators or security systems. Always confine unauthorized network testing to your own local hardware or lab environments.</p>
+<p><strong>Warning</strong>
+Be warned! Some Internet Service Providers frown heavily on port scanning and may take measures to prevent you from doing it. <code>nmap</code> and applications like it are best used on your own systems for maintenance and security purposes, not as general purpose Internet scanners.</p>
+</blockquote>
+<h3 id="1617-host-quick-dns-lookups">16.1.7 <code>host</code> — Quick DNS Lookups</h3>
+<p>Many network connectivity issues stem from Domain Name System (DNS) resolution failures rather than physical link or routing problems. Because DNS maps human-readable domain names (such as <code>www.slackware.com</code>) to numerical IP addresses, verifying name resolution is a critical diagnostic step. The <code>host(1)</code> utility provides a simple, high-level interface for querying DNS servers.</p>
+<p>When executed with a domain name, <code>host</code> queries your system's configured name servers (defined in <code>/etc/resolv.conf</code>) to resolve IP addresses, CNAME aliases, and mail exchange records:</p>
+<pre><code class="language-bash">darkstar:~# host slackware.com
+slackware.com has address 64.57.102.36
+slackware.com mail is handled by 10 mail.cwo.com.
+</code></pre>
+<p><strong>Reverse DNS Lookups (PTR Records)</strong></p>
+<p>host also performs reverse DNS lookups—converting an IP address back into its associated domain name pointer—when given an IP address instead of a domain:</p>
+<pre><code class="language-bash">darkstar:~# host 64.57.102.36
+36.102.57.64.in-addr.arpa domain name pointer connie.slackware.com.
+</code></pre>
+<p><strong>Querying Specific Record Types</strong></p>
+<p>By default, host queries common host and mail records. You can query specific resource record types using the -t (type) flag:</p>
+<ul>
+<li>Mail Servers (MX):</li>
+</ul>
+<pre><code class="language-bash">darkstar:~# host -t MX slackware.com
+slackware.com mail is handled by 10 mail.cwo.com.
+</code></pre>
+<ul>
+<li>Authoritative Name Servers (NS):</li>
+</ul>
+<pre><code class="language-bash">darkstar:~# host -t NS slackware.com
+slackware.com name server NS1.CWO.com.
+slackware.com name server NS2.CWO.com.
+</code></pre>
+<ul>
+<li>Text Records (TXT, used for SPF/DKIM verification):</li>
+</ul>
+<pre><code class="language-bash">darkstar:~# host -t TXT slackware.com
+slackware.com descriptive text &quot;v=spf1 ip4:64.57.102.36/29 -all&quot;
+</code></pre>
+<p><strong>Common host Command Flags</strong></p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-t <type></td>
+<td>Specifies the DNS record type to query (A, AAAA, MX, NS, TXT, SOA, PTR, ANY).</td>
+<td>host -t TXT slackware.com</td>
+</tr>
+<tr>
+<td>-a</td>
+<td>Verbose mode (displays all records, TTL values, and DNS header metadata; equivalent to host -v -t ANY).</td>
+<td>host -a slackware.com</td>
+</tr>
+<tr>
+<td>-4 / -6</td>
+<td>Forces host to use IPv4 or IPv6 transport for querying name servers.</td>
+<td>host -4 slackware.com</td>
+</tr>
+<tr>
+<td>-W <seconds></td>
+<td>Sets the timeout duration waiting for a reply from the DNS server.</td>
+<td>host -W 3 slackware.com</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>DNS Troubleshooting Tip</strong>: If ping 64.57.102.34 succeeds but ping www.slackware.com fails, your TCP/IP network connection is functioning, but your DNS resolution is failing. Running host www.slackware.com will instantly confirm whether name resolution is working correctly.</p>
+</blockquote>
+<h3 id="1618-dig-advanced-dns-querying-and-troubleshooting">16.1.8 <code>dig</code> — Advanced DNS Querying and Troubleshooting</h3>
+<p>While <code>host</code> offers quick and human-friendly DNS resolution, <code>dig</code> (Domain Information Groper) is the definitive command-line utility for in-depth DNS inspection and troubleshooting. <code>dig</code> queries name servers directly and displays their raw responses in standard BIND resource record format.</p>
+<p>System administrators favor <code>dig</code> because it provides precise details about query execution performance, server response flags, authoritative record paths, and exact Time-To-Live (TTL) countdowns.</p>
+<p><strong>Standard Query Structure and Output</strong></p>
+<p>Executing <code>dig</code> against a domain name returns several structured response sections:</p>
+<pre><code class="language-text">darkstar:~# dig www.slackware.com
+
+; &lt;&lt;&gt;&gt; DiG 9.20.30 &lt;&lt;&gt;&gt; www.slackware.com
+;; global options: +cmd
+;; Got answer:
+;; -&gt;&gt;HEADER&lt;&lt;- opcode: QUERY, status: NOERROR, id: 3097
+;; flags: qr rd ra; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 512
+;; QUESTION SECTION:
+;www.slackware.com.             IN      A
+
+;; ANSWER SECTION:
+www.slackware.com.      14400   IN      CNAME   www.slackware.com.edgekey.net.
+www.slackware.com.edgekey.net. 600 IN   CNAME   e9788.dscx.akamaiedge.net.
+e9788.dscx.akamaiedge.net. 20   IN      A       2.19.10.212
+e9788.dscx.akamaiedge.net. 20   IN      A       2.19.10.216
+
+;; Query time: 210 msec
+;; SERVER: 8.8.8.8#53(8.8.8.8) (UDP)
+;; WHEN: Fri Nov 20 21:02:00 -03 2026
+;; MSG SIZE  rcvd: 157
+
+</code></pre>
+<p><strong>Understanding Key Output Sections</strong></p>
+<ul>
+<li><strong>HEADER Section (<code>status: NOERROR</code>)</strong>: Displays transaction status (<code>NOERROR</code> indicates success; <code>NXDOMAIN</code> means the domain does not exist; <code>SERVFAIL</code> signals a server error) and control flags (<code>qr</code> = query response, rd = recursion desired, ra = recursion available).</li>
+<li><strong>QUESTION SECTION</strong>: Displays the exact request sent to the DNS server (querying the A record for <code>www.slackware.com.</code>).</li>
+<li><strong>ANSWER SECTION</strong>: Contains the records returned by the name server, along with their remaining TTL (in seconds), record class (<code>IN</code> for Internet), type (<code>CNAME</code>, <code>A</code>), and target values.</li>
+<li><strong>Footer Metadata</strong>: Displays round-trip query latency (<code>210 msec</code>), the specific IP address and port of the name server that answered (<code>SERVER: 8.8.8.8#53</code>), and the total response size in bytes.</li>
+</ul>
+<p><strong>Advanced Usage Patterns</strong></p>
+<ol>
+<li><strong>Directing Queries to a Specific Name Server (@server)</strong></li>
+</ol>
+<p>By default, <code>dig</code> queries the local resolvers listed in <code>/etc/resolv.conf</code>. To test a specific remote or internal DNS server directly, prefix its IP address or hostname with <code>@</code>:</p>
+<pre><code class="language-text">darkstar:~# dig @8.8.8.8 slackware.com MX
+
+; &lt;&lt;&gt;&gt; DiG 9.20.30 &lt;&lt;&gt;&gt; @8.8.8.8 slackware.com MX
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; -&gt;&gt;HEADER&lt;&lt;- opcode: QUERY, status: NOERROR, id: 58049
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 512
+;; QUESTION SECTION:
+;slackware.com.                 IN      MX
+
+;; ANSWER SECTION:
+slackware.com.          3600    IN      MX      10 mail.cwo.com.
+
+;; Query time: 213 msec
+;; SERVER: 8.8.8.8#53(8.8.8.8) (UDP)
+;; WHEN: Fri Nov 20 21:07:22 -03 2026
+;; MSG SIZE  rcvd: 67
+
+</code></pre>
+<ol start="2">
+<li><strong>Concise Output (+short)</strong></li>
+</ol>
+<p>When writing shell scripts or when you only need raw record values without diagnostic headers, append the +short option:</p>
+<pre><code class="language-text">darkstar:~# dig www.slackware.com +short
+www.slackware.com.edgekey.net.
+e9788.dscx.akamaiedge.net.
+2.19.10.212
+2.19.10.216
+</code></pre>
+<ol start="3">
+<li><strong>Tracing Resolution Delegation (+trace)</strong></li>
+</ol>
+<p>The +trace option instructs dig to perform iterative queries starting from the Internet Root Name Servers down through Top-Level Domain (TLD) servers to the authoritative DNS servers, exposing every link in the resolution chain:</p>
+<pre><code class="language-text">darkstar:~# dig slackware.com +trace
+
+; &lt;&lt;&gt;&gt; DiG 9.20.30 &lt;&lt;&gt;&gt; slackware.com +trace
+;; global options: +cmd
+.                       87203   IN      NS      f.root-servers.net.
+.                       87203   IN      NS      d.root-servers.net.
+.                       87203   IN      NS      h.root-servers.net.
+.                       87203   IN      NS      k.root-servers.net.
+.                       87203   IN      NS      e.root-servers.net.
+.                       87203   IN      NS      j.root-servers.net.
+.                       87203   IN      NS      m.root-servers.net.
+.                       87203   IN      NS      b.root-servers.net.
+.                       87203   IN      NS      g.root-servers.net.
+.                       87203   IN      NS      l.root-servers.net.
+.                       87203   IN      NS      i.root-servers.net.
+.                       87203   IN      NS      a.root-servers.net.
+.                       87203   IN      NS      c.root-servers.net.
+.                       87203   IN      RRSIG   NS 8 0 518400 20261203210000 20261120200000 8763 . wXqvjLA/VsoWyPiq92LlUfhV5ynMB9S+lb4e4oU4fnglhvFiVyUPGLKz sMH9F6OcW/P2muoU5ljpdsPtKxeTE77+/xAwjgkO6YryiJKnnflRluko AgWlWGpA18M618AujCidtSKs3d41iiNGHvojjgsR/bXVVPW/2bK+cuG7 5CNHToJKzDWiGRUv8le8jqvyeBkkQNK2Cd9ZJR2M++Gg++XCVxQ0LQYZ 3JdQBCTVNaFbzQ9QX8zqlKU/b/0Ue4pjfVCvIXX1+QDI3GgoNkDU3PnL ffb7yLMWRwyGbLzE8BsXdY2dLqBSmSH4Vc2MbHp4/3S/IWj/CgwPJdDO WDBCWg==
+;; Received 525 bytes from 8.8.8.8#53(8.8.8.8) in 25 ms
+
+;; UDP setup with 2001:503:c27::2:30#53(2001:503:c27::2:30) for slackware.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 2001:503:c27::2:30#53(2001:503:c27::2:30) for slackware.com failed: network unreachable.
+;; no servers could be reached
+;; UDP setup with 2001:503:c27::2:30#53(2001:503:c27::2:30) for slackware.com failed: network unreachable.
+com.                    172800  IN      NS      a.gtld-servers.net.
+com.                    172800  IN      NS      b.gtld-servers.net.
+com.                    172800  IN      NS      c.gtld-servers.net.
+com.                    172800  IN      NS      d.gtld-servers.net.
+com.                    172800  IN      NS      e.gtld-servers.net.
+com.                    172800  IN      NS      f.gtld-servers.net.
+com.                    172800  IN      NS      g.gtld-servers.net.
+com.                    172800  IN      NS      h.gtld-servers.net.
+com.                    172800  IN      NS      i.gtld-servers.net.
+com.                    172800  IN      NS      j.gtld-servers.net.
+com.                    172800  IN      NS      k.gtld-servers.net.
+com.                    172800  IN      NS      l.gtld-servers.net.
+com.                    172800  IN      NS      m.gtld-servers.net.
+com.                    86400   IN      DS      19718 13 2 8ACBB0CD28F41250A80A491389424D341522D946B0DA0C0291F2D3D7 71D7805A
+com.                    86400   IN      RRSIG   DS 8 1 86400 20261203210000 20261120200000 8763 . jX10URSJQVYzwtXiGCSQOojof3SMg9wfSkeUJ8PgCC8Q8FHJIFE8gcu4 S5NxSWdlT/PZGjZduIqJe2e2QMmjeZmosJSGkHBFXfGyBwifvFuCNn7O pO67GRw9aowo/s22w4bETdwOdeNhV5TJj/ACO0gxqJ7ASeRX+LDAIrZK S1FE8uiGaLAHgt9wRCd0YZxtEHcUcJZSyNENuiRYRAKXKYXf/ldo3J4n jrpyT3FkaUykx9Sns66CK15jWWuDMhmSBgGNqi83JTFvI9bqp7N1Tk4s Em+xiuG6CaAqDV6CklXXMogeFN0g5eGO8OAeqQDk0fG0QvEnh+ZZa9i4 ZjZ8HQ==
+;; Received 1173 bytes from 192.5.5.241#53(f.root-servers.net) in 3 ms
+
+slackware.com.          172800  IN      NS      ns2.cwo.com.
+slackware.com.          172800  IN      NS      ns1.cwo.com.
+CK0POJMG874LJREF7EFN8430QVIT8BSM.com. 900 IN NSEC3 1 1 0 - CK0Q35HRS4H76G6CHNB9414CJN6S5UPL NS SOA RRSIG DNSKEY NSEC3PARAM
+CK0POJMG874LJREF7EFN8430QVIT8BSM.com. 900 IN RRSIG NSEC3 13 2 900 20261126002640 20261118231640 65344 com. B7Yrt+EyOBChfhURhB3ti52cnZS4118tPepxRpCHqD5KvY3rmtKp83Dg zuHkkOJO8wgvKlla0/TjE3Vo4W89gg==
+5JAHAIAIN8UU1FLEMNUVVSCIADBP64J2.com. 900 IN NSEC3 1 1 0 - 5JAHUS79T8RDV6TAMN1344L8A7MLO0LM NS DS RRSIG
+5JAHAIAIN8UU1FLEMNUVVSCIADBP64J2.com. 900 IN RRSIG NSEC3 13 2 900 20261124024452 20261117013452 65344 com. AbyQhGM/em9HtxJ+jFAuwbCT67Hm3Fkqa0feZtfXqcJrts1VW1ijKro6 /eCxvYuk226A/3rcjP+oGsOt2Xg7vg==
+;; Received 471 bytes from 192.54.112.30#53(h.gtld-servers.net) in 190 ms
+
+slackware.com.          14400   IN      A       64.57.102.36
+;; Received 58 bytes from 52.70.171.109#53(ns2.cwo.com) in 129 ms
+</code></pre>
+<ol start="4">
+<li><strong>Reverse DNS Lookups (-x)</strong></li>
+</ol>
+<p>To resolve an IP address to its hostname pointer using dig, use the -x flag:</p>
+<pre><code class="language-text">darkstar:~# dig -x 64.57.102.34 +short
+slackware.com.
+</code></pre>
+<p><strong>Common dig Options and Flags</strong></p>
+<table>
+<thead>
+<tr>
+<th>Flag / Option</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>@server</td>
+<td>Directs the query to a specific DNS server instead of local system defaults.</td>
+<td>dig @1.1.1.1 slackware.com</td>
+</tr>
+<tr>
+<td>-t <type></td>
+<td>Specifies the record type (A, AAAA, MX, NS, TXT, SOA, ANY).</td>
+<td>dig slackware.com -t TXT</td>
+</tr>
+<tr>
+<td>-x <IP></td>
+<td>Performs a reverse DNS lookup for an IP address.</td>
+<td>dig -x 64.57.102.34</td>
+</tr>
+<tr>
+<td>+short</td>
+<td>Prints only answer values, suppressing headers and metadata.</td>
+<td>dig slackware.com +short</td>
+</tr>
+<tr>
+<td>+trace</td>
+<td>Traces the full DNS delegation path starting from root servers.</td>
+<td>dig slackware.com +trace</td>
+</tr>
+<tr>
+<td>+noall +answer</td>
+<td>Suppresses all output sections except the ANSWER section.</td>
+<td>dig slackware.com +noall +answer</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1619-curl-http-inspection-and-transfer-utility">16.1.9 <code>curl</code> — HTTP Inspection and Transfer Utility</h3>
+<p>While <code>telnet</code> allows raw TCP connections, modern web diagnosis requires supporting encrypted HTTPS, inspecting HTTP headers, and testing RESTful endpoints. The <code>curl</code> (Client URL) utility is the universal command-line tool for transferring data and testing web protocols (including HTTP, HTTPS, FTP, and SFTP).</p>
+<p>System administrators frequently use <code>curl</code> to verify web server responsiveness, inspect HTTP response codes, trace redirect chains, and validate SSL/TLS certificates without rendering full HTML pages.</p>
+<p><strong>Inspecting HTTP Headers (<code>-I</code>)</strong></p>
+<p>To inspect a web server's response headers without downloading the full page body, use the <code>-I</code> (head) flag:</p>
+<pre><code class="language-bash">darkstar:~# curl -I https://www.slackware.com
+HTTP/2 301 
+server: AkamaiGHost
+content-length: 0
+location: http://www.slackware.com/
+date: Sat, 21 Nov 2026 00:17:27 GMT
+
+</code></pre>
+<p><strong>Following Redirects (-L) and Verbose Debugging (-v)</strong></p>
+<ul>
+<li><strong>Following HTTP Redirects (-L)</strong>: If a URL redirects (e.g., HTTP 301 or 302 to HTTPS), curl stops by default. The -L flag instructs curl to follow the location header until reaching the final destination:</li>
+</ul>
+<pre><code class="language-text">darkstar:~# curl -I -L http://slackware.com
+HTTP/1.1 301 Moved Permanently
+Date: Sat, 21 Nov 2026 00:18:58 GMT
+Server: Apache/2.2.22
+Location: http://www.slackware.com/
+Content-Type: text/html; charset=iso-8859-1
+
+HTTP/1.1 200 OK
+Server: Apache/2.2.22
+Last-Modified: Thu, 03 Feb 2022 20:54:49 GMT
+ETag: &quot;3c6282-1889-5d723584fb840&quot;
+Accept-Ranges: bytes
+Content-Length: 6281
+Content-Type: text/html
+Date: Sat, 21 Nov 2026 00:19:17 GMT
+Connection: keep-alive
+
+</code></pre>
+<ul>
+<li><strong>Verbose Connection Tracing (-v)</strong>: To view the complete TLS handshake, DNS resolution details, and sent/received headers, use verbose mode:</li>
+</ul>
+<pre><code class="language-text">darkstar:~# curl -v https://www.slackware.com
+*   Trying [2600:1419:6a00:e::211:2f6c]:443...
+* Immediate connect fail for 2600:1419:6a00:e::211:2f6c: A rede está fora de alcance
+* connect to 2600:1419:6a00:e::211:2f6c port 443 from :: port 0 failed: A rede está fora de alcance
+*   Trying [2600:1419:6a00:e::211:2f67]:443...
+* Immediate connect fail for 2600:1419:6a00:e::211:2f67: A rede está fora de alcance
+* connect to 2600:1419:6a00:e::211:2f67 port 443 from :: port 0 failed: A rede está fora de alcance
+* Host www.slackware.com:443 was resolved.
+* IPv6: 2600:1419:6a00:e::211:2f6c, 2600:1419:6a00:e::211:2f67
+* IPv4: 2.19.10.216, 2.19.10.212
+*   Trying 2.19.10.216:443...
+* ALPN: curl offers h2,http/1.1
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+* SSL Trust Anchors:
+*   CApath: /etc/ssl/certs
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / RSASSA-PSS
+* ALPN: server accepted h2
+* Server certificate:
+*   subject: CN=slackware.com
+*   start date: Oct 14 09:50:15 2026 GMT
+*   expire date: Jan 12 09:50:14 2027 GMT
+*   issuer: C=US; O=Let's Encrypt; CN=YR2
+*   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+*   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+*   Certificate level 2: Public key type RSA (4096/152 Bits/secBits), signed using sha256WithRSAEncryption
+*   Certificate level 3: Public key type RSA (4096/152 Bits/secBits), signed using sha256WithRSAEncryption
+*   subjectAltName: &quot;www.slackware.com&quot; matches cert's &quot;www.slackware.com&quot;
+* OpenSSL verify result: 0
+* SSL certificate verified via OpenSSL.
+* Established connection to www.slackware.com (2.19.10.216 port 443) from 192.168.1.102 port 40516 
+* using HTTP/2
+* [HTTP/2] [1] OPENED stream for https://www.slackware.com/
+* [HTTP/2] [1] [:method: GET]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: www.slackware.com]
+* [HTTP/2] [1] [:path: /]
+* [HTTP/2] [1] [user-agent: curl/8.23.0]
+* [HTTP/2] [1] [accept: */*]
+&gt; GET / HTTP/2
+&gt; Host: www.slackware.com
+&gt; User-Agent: curl/8.23.0
+&gt; Accept: */*
+&gt; 
+* Request completely sent off
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+&lt; HTTP/2 301 
+&lt; server: AkamaiGHost
+&lt; content-length: 0
+&lt; location: http://www.slackware.com/
+&lt; date: Sat, 21 Nov 2026 00:19:50 GMT
+&lt; 
+* Connection #0 to host www.slackware.com:443 left intact
+
+</code></pre>
+<p><strong>Common curl Diagnostic Flags</strong></p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-I</td>
+<td>Fetches HTTP response headers only (HEAD request).</td>
+<td>curl -I https://slackware.com</td>
+</tr>
+<tr>
+<td>-L</td>
+<td>Follows HTTP Location: redirects automatically.</td>
+<td>curl -I -L http://slackware.com</td>
+</tr>
+<tr>
+<td>-v</td>
+<td>Enables verbose output, showing raw request/response headers and TLS data.</td>
+<td>curl -v https://slackware.com</td>
+</tr>
+<tr>
+<td>-k</td>
+<td>Bypasses SSL/TLS certificate verification (useful for self-signed cert testing).</td>
+<td>curl -k https://192.168.1.1</td>
+</tr>
+<tr>
+<td>-o <file></td>
+<td>Saves output to a specified local file instead of stdout.</td>
+<td>curl -o page.html https://slackware.com</td>
+</tr>
+<tr>
+<td>-s</td>
+<td>Silent mode (suppresses progress meters and error messages).</td>
+<td>curl -s https://slackware.com</td>
+</tr>
+</tbody>
+</table>
+<h2 id="162-console-web-browsers">16.2 Console Web Browsers</h2>
+<p>While graphical desktop environments in Slackware include full-featured GUI web browsers like Firefox, accessing the web directly from a terminal or virtual console is often necessary. Whether you are operating on a headless server, troubleshooting web connectivity over a low-bandwidth SSH session, or simply prefer working without a graphical desktop, Slackware includes several powerful text-based web browsers.</p>
+<p>Console web browsers parse HTML and render web pages entirely within a text terminal. They are lightweight, extremely fast, and designed for complete keyboard-driven navigation.</p>
+<h3 id="1621-lynx-text-based-web-browsing">16.2.1 <code>lynx</code> — Text-Based Web Browsing</h3>
+<p>The venerable <code>lynx</code> browser is the oldest and most widely recognized console-based web browser included in Slackware Linux. Designed strictly for text terminals, <code>lynx</code> ignores inline images, multimedia, frames, and JavaScript, rendering web content purely as formatted text.</p>
+<p>While the lack of modern web technology support limits its use on complex, script-heavy websites, <code>lynx</code> offers unmatched speed and efficiency for reading text documentation, viewing online articles, or gathering information across low-bandwidth SSH connections.</p>
+<p><img alt="image" src="img/lynx.png"></p>
+<p><strong>Terminal Keyboard Navigation</strong></p>
+<p>Navigation in <code>lynx</code> is intuitive and entirely keyboard-driven:</p>
+<ul>
+<li><strong>Up / Down Arrows</strong>: Move cursor focus between hyperlinks and form input fields.</li>
+<li><strong>Right Arrow / Enter</strong>: Follow the selected hyperlink or submit a form.</li>
+<li><strong>Left Arrow</strong>: Return to the previous page in navigation history.</li>
+<li><strong><code>g</code> (Go)</strong>: Open a prompt to type a new URL or local file path.</li>
+<li><strong><code>/</code> (Search)</strong>: Search for a text string within the currently active page.</li>
+<li><strong><code>q</code> (Quit)</strong>: Exit <code>lynx</code> (press <code>y</code> upon confirmation).</li>
+</ul>
+<p>Scripting and Non-Interactive Extraction (<code>-dump</code> and <code>-source</code>)</p>
+<p>For system administrators, <code>lynx</code>'s greatest strength lies in its ability to execute non-interactively inside shell scripts and command pipelines:</p>
+<p><strong>Rendering Formatted Text to Console (<code>-dump</code>)</strong></p>
+<p>The <code>-dump</code> flag formats a target web page into plain text and prints it directly to <code>stdout</code>, allowing you to inspect content or pipe it to tools like <code>less</code> or <code>grep</code>:</p>
+<pre><code class="language-text">darkstar:~# lynx -dump https://www.slackware.com | head -n 20
+                         The Slackware Linux Project
+
+   [1]Slackware Logo
+   [2]News
+
+   [3]Security Advisories
+
+   [4]FAQ
+
+   [5]Book
+
+   [6]General Info
+
+   [7]Get Slack
+
+   [8]Install Help
+
+   [9]Configuration
+
+   [10]Packages
+
+</code></pre>
+<h3 id="1622-links-enhanced-console-web-browsing">16.2.2 <code>links</code> — Enhanced Console Web Browsing</h3>
+<p>A more feature-rich alternative to <code>lynx</code> is <code>links</code>, a versatile console web browser that offers significantly improved HTML table rendering, frame support, and optional background color display.</p>
+<p>Unlike <code>lynx</code>, <code>links</code> incorporates an intuitive pull-down menu system. Pressing the <code>&lt;ESC&gt;</code> key (or clicking the top row of the terminal window with a mouse when <code>gpm</code> is active) reveals a familiar menu bar for managing bookmarks, managing view options, saving pages, and entering URLs.</p>
+<p><img alt="image" src="img/links.png"></p>
+<p><strong>Key Features and Terminal Navigation</strong></p>
+<ul>
+<li><strong>Advanced Layout Engine:</strong> Formats complex multi-column HTML tables and nested frames with higher fidelity than older text-based engines.</li>
+<li><strong>Pull-Down Menu System:</strong> Accessible anytime by pressing <code>&lt;ESC&gt;</code> to trigger the file, view, and setup menus.</li>
+<li><strong>Mouse Integration:</strong> Full mouse support inside virtual consoles (via the <code>gpm</code> daemon) and graphical terminal windows.</li>
+<li><strong>Graphical Mode (<code>links -g</code>):</strong> When launched with the <code>-g</code> flag in an X11 environment or Linux framebuffer, <code>links</code> operates as a lightweight graphical web browser capable of rendering inline images (<code>JPEG</code>, <code>PNG</code>, <code>GIF</code>).</li>
+</ul>
+<p><strong>Essential Keyboard Shortcuts</strong></p>
+<p>Navigation in <code>links</code> relies primarily on standard directional keys and mnemonic shortcuts:</p>
+<ul>
+<li><strong>Up / Down Arrows</strong>: Move focus sequentially through links and page elements.</li>
+<li><strong>Right Arrow / Enter</strong>: Follow the selected link or open a menu item.</li>
+<li><strong>Left Arrow</strong>: Go back one page in navigation history.</li>
+<li><strong><code>&lt;ESC&gt;</code></strong>: Toggle the top menu bar on or off.</li>
+<li><strong><code>g</code> (Go)</strong>: Open a dialog box to enter a target URL or local file path.</li>
+<li><strong><code>d</code> (Download)</strong>: Download the target file specified by the selected link.</li>
+<li><strong><code>/</code> (Search)</strong>: Search for a text string within the current page.</li>
+<li><strong><code>q</code> (Quit)</strong>: Prompt to exit <code>links</code>.</li>
+</ul>
+<h3 id="1623-wget-non-interactive-network-downloader">16.2.3 <code>wget</code> — Non-Interactive Network Downloader</h3>
+<p>Unlike interactive console web browsers, <code>wget</code> is a non-interactive command-line utility designed strictly for retrieving files over network protocols, including HTTP, HTTPS, and FTP. <code>wget</code> does not parse or format HTML for display; instead, it saves downloaded resources directly to local disk storage in their exact raw binary or text format.</p>
+<p>Because <code>wget</code> operates non-interactively, it can run in the background without user intervention, making it ideal for shell scripts, scheduled cron jobs, and large batch file downloads over unstable or low-bandwidth network links.</p>
+<p>Basic File Downloading</p>
+<p>To retrieve a remote file and save it in the current working directory:</p>
+<pre><code class="language-text">darkstar:~# wget https://mirrors.slackware.com/slackware/slackware64-current/ChangeLog.txt
+--2026-11-20 16:29:00--  https://mirrors.slackware.com/slackware/slackware64-current/ChangeLog.txt
+Resolving mirrors.slackware.com (mirrors.slackware.com)... 151.101.1.91
+Connecting to mirrors.slackware.com (mirrors.slackware.com)|151.101.1.91|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 2312174 (2,2M) [text/plain]
+Saving to: ‘ChangeLog.txt’
+
+ChangeLog.txt               100%[=============================&gt;]   2,20M   194KB/s    in 13s     
+
+2026-11-20 16:29:00 (177 KB/s) - ‘ChangeLog.txt’ saved [2312174/2312174]
+</code></pre>
+<p><strong>Key Features and Advanced Workflows</strong></p>
+<ol>
+<li><strong>Resuming Partial Downloads (-c)</strong></li>
+</ol>
+<p>If a large file download (such as an ISO image) is interrupted due to a dropped connection, append the -c (continue) flag to resume downloading from where it left off, avoiding the need to restart from the beginning:</p>
+<pre><code class="language-text">darkstar:~# wget -c https://mirrors.slackware.com/slackware/slackware-iso/slackware64-15.0-iso/slackware64-15.0-install-dvd.iso
+</code></pre>
+<ol start="2">
+<li><strong>Recursive Mirroring and Website Retrieval (-r / -m)</strong></li>
+</ol>
+<p>wget can follow internal HTML hyperlinks to download entire directory trees or mirror remote sites locally:</p>
+<ul>
+<li>-r: Enables recursive retrieval.</li>
+<li>-l <depth>: Sets the maximum recursion depth (default is 5 levels).</li>
+<li>-np (no-parent): Prevents wget from ascending into parent directories above the specified URL.</li>
+<li>-m (mirror): Enables infinite recursion, timestamp checking, and preserves remote permissions (ideal for site backups).</li>
+</ul>
+<pre><code class="language-text">darkstar:~# wget -r -np -l 2 https://mirrors.slackware.com/slackware/slackware64-current/slackware64/a/
+</code></pre>
+<ol start="3">
+<li><strong>Background Downloading (-b)</strong></li>
+</ol>
+<p>To initiate a large download process and return immediately to the shell prompt, use -b. wget detaches into the background and logs progress to wget-log:</p>
+<pre><code class="language-text">darkstar:~# wget -b https://mirrors.slackware.com/slackware/slackware-iso/slackware64-15.0-iso/slackware64-15.0-install-dvd.iso
+Continuing in background, pid 32548.
+Output will be written to ‘wget-log’.
+</code></pre>
+<p><strong>Common wget Command Flags</strong></p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-c</td>
+<td>Resumes an interrupted file download.</td>
+<td>wget -c https://.../image.iso</td>
+</tr>
+<tr>
+<td>-O <file></td>
+<td>Saves the downloaded content under a custom local filename.</td>
+<td>wget -O my_changelog.txt https://.../ChangeLog.txt</td>
+</tr>
+<tr>
+<td>-b</td>
+<td>Runs the download process in the background.</td>
+<td>wget -b https://.../bigfile.zip</td>
+</tr>
+<tr>
+<td>-r</td>
+<td>Enables recursive downloading of linked subdirectories.</td>
+<td>wget -r https://.../docs/</td>
+</tr>
+<tr>
+<td>-np</td>
+<td>Do not ascend to the parent directory when downloading recursively.</td>
+<td>wget -r -np https://.../docs/</td>
+</tr>
+<tr>
+<td>-m</td>
+<td>Enables mirror mode (shortcut for -r -N -l inf --no-remove-listing).</td>
+<td>wget -m ftp://ftp.slackware.com/</td>
+</tr>
+<tr>
+<td>--limit-rate=<speed></td>
+<td>Limits bandwidth consumption (e.g., 500k or 2m).</td>
+<td>wget --limit-rate=500k https://.../iso</td>
+</tr>
+<tr>
+<td>-i <file></td>
+<td>Downloads a list of URLs specified line-by-line in a text file.</td>
+<td>wget -i download_list.txt</td>
+</tr>
+</tbody>
+</table>
+<h2 id="163-console-e-mail-clients">16.3 Console E-Mail Clients</h2>
+<p>While graphical desktop environments in Slackware offer full GUI mail user agents such as Thunderbird or KMail, text-based console email clients remain immensely popular among Linux system administrators and power users. </p>
+<p>Console email clients allow you to read, compose, and manage messages directly from a virtual terminal or remote SSH session. They are lightweight, blazingly fast, highly scriptable, and driven entirely by keyboard shortcuts. Once you adapt to terminal-based mail management, the speed and deep configurability of these tools often make them preferable to traditional GUI clients.</p>
+<p>This section covers two primary console email tools included with Slackware: <code>mailx</code>, a lightweight utility ideal for quick command-line messaging and shell scripting, and <code>mutt</code>, a feature-rich, highly customizable terminal Mail User Agent (MUA).</p>
+<h3 id="1631-alpine-formerly-pine-menu-driven-console-mail">16.3.1 <code>alpine</code> (formerly <code>pine</code>) — Menu-Driven Console Mail</h3>
+<p><code>pine(1)</code> (Program for Internet News and Email) is one of the oldest and most user-friendly command-line email clients in UNIX history. Originally developed by the University of Washington, <code>pine</code> carried restrictive trademark and copyright licenses. In 2006, the codebase was re-written under the open-source Apache License, giving birth to <code>alpine(1)</code>—the modern, license-compliant successor included with Slackware Linux.</p>
+<p>On Slackware systems, you can launch the application by typing either <code>alpine</code> or <code>pine</code> at the shell prompt.</p>
+<h4 id="interface-and-keyboard-navigation">Interface and Keyboard Navigation</h4>
+<p>Unlike minimal command-line mail utilities, <code>alpine</code> features an intuitive, text-based menu interface. The bottom of the screen continuously displays a reference bar showing available keyboard shortcuts for the active context:</p>
+<pre><code class="language-text">  ? HELP       P PREVMSG     - PREVPG    \$ SORT
+  O OTHER CMDS N NEXTMSG    Spc NEXTPG   D DELETE
+</code></pre>
+<p><img alt="image" src="img/pine.png"></p>
+<p>Main menu navigation relies on simple single-key commands:</p>
+<ul>
+<li>M (Main Menu): Returns to the primary selection menu.</li>
+<li>I (Folder Index): Displays the list of messages in the current folder.</li>
+<li>L (Folder List): Displays local mail folders and remote IMAP server connections.</li>
+<li>C (Compose): Opens the built-in text editor (pico) to write a new email.</li>
+<li>S (Setup): Opens the configuration menu.</li>
+<li>Q (Quit): Prompts to safely exit alpine.</li>
+</ul>
+<p><strong>Configuring Remote Mail Servers</strong></p>
+<p>By default, <code>alpine</code> checks for local system mail delivered to your machine (e.g., /var/spool/mail/username). To receive and send emails using an external mail service, you must configure your network protocols (IMAP/POP3 for receiving and SMTP for sending):</p>
+<ol>
+<li>Press <code>S</code> from the main menu to enter Setup.</li>
+<li>Press <code>C</code> to select Config.</li>
+<li>Fill in your personal information and server credentials:
+    Personal Name: Your full display name (e.g., Bruno Russo).
+    User Domain: Your email domain suffix (e.g., YOUR-DOMAIN-NAME.COM).
+    SMTP Server (for sending): The address and port of your outbound mail server (e.g., smtp.example.com:587/sub/user=brusso).
+    Inbox Path: The remote IMAP or POP3 inbox location (e.g., {imap.example.com:993/ssl/user=brusso}INBOX).</li>
+</ol>
+<p>Once configured, press <code>E</code> to exit setup and Y to save your changes to your ~/.pinerc configuration file.</p>
+<h3 id="1632-mutt-powerful-terminal-mail-user-agent">16.3.2 <code>mutt</code> — Powerful Terminal Mail User Agent</h3>
+<p>For users who demand maximum control, deep customizability, and raw speed, <code>mutt</code> is the console mail user agent (MUA) of choice. Unlike <code>alpine</code>, <code>mutt</code> eschews on-screen help bars and menu systems, utilizing every inch of screen real estate for index lists, message headers, and threaded conversations.</p>
+<p>Adhering strictly to the UNIX philosophy—building focused tools that do one task exceptionally well—<code>mutt</code> focuses primarily on composing, reading, and sorting email. While modern versions include built-in support for IMAP, POP3, and SMTP, <code>mutt</code> is traditionally paired with specialized external utilities for mail retrieval and delivery.</p>
+<p><img alt="image" src="img/mutt.png"></p>
+<p><strong>Key Features and Architecture</strong></p>
+<ul>
+<li><strong>Threaded Conversation View:</strong> Automatically groups related messages into visual conversation threads, making high-volume mailing lists easy to track.</li>
+<li><strong>Extensive Customization (<code>~/.muttrc</code>):</strong> Virtually every behavior, color scheme, keybinding, and header format is configured via <code>~/.muttrc</code> (documented in <code>muttrc</code>).</li>
+<li><strong>MIME and Crypto Integration:</strong> Built-in handling for multi-part MIME attachments and PGP/GPG encryption and signing.</li>
+</ul>
+<p><strong>Interface and Keyboard Navigation</strong></p>
+<p>Upon launching <code>mutt</code>, press <strong><code>?</code></strong> at any time to open the interactive keybinding reference. Default navigation relies on simple single-key commands:</p>
+<ul>
+<li><strong><code>j</code> / <code>k</code> (or Down/Up Arrows)</strong>: Navigate down or up through the message index.</li>
+<li><strong><code>Enter</code> / <code>Space</code></strong>: Open and display the selected email.</li>
+<li><strong><code>m</code> (Mail)</strong>: Compose a new email message using your default text editor (e.g., <code>vi</code>).</li>
+<li><strong><code>r</code> (Reply)</strong>: Reply to the sender of the current message.</li>
+<li><strong><code>d</code> (Delete)</strong>: Mark the selected message for deletion.</li>
+<li><strong><code>q</code> (Quit)</strong>: Exit <code>mutt</code> (saving index changes and purging deleted messages).</li>
+</ul>
+<p><strong>Common <code>mutt</code> Command Flags</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Flag</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>-f &lt;mailbox&gt;</code></strong></td>
+<td style="text-align: left;">Opens a specific mailbox folder directly.</td>
+<td style="text-align: left;"><code>mutt -f ~/Mail/inbox</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>-s &lt;subject&gt;</code></strong></td>
+<td style="text-align: left;">Sets the subject line for non-interactive command-line sending.</td>
+<td style="text-align: left;"><code>mutt -s "System Log" user@example.com &lt; log.txt</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>-a &lt;file&gt;</code></strong></td>
+<td style="text-align: left;">Attaches a file to an outgoing message.</td>
+<td style="text-align: left;"><code>mutt -s "Report" -a file.pdf -- user@example.com</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>-H &lt;draft&gt;</code></strong></td>
+<td style="text-align: left;">Specifies a draft file to resume editing and sending.</td>
+<td style="text-align: left;"><code>mutt -H draft.txt</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="1633-mailx-interactive-and-scriptable-mail-utility">16.3.3 <code>mailx</code> — Interactive and Scriptable Mail Utility</h3>
+<p>Dating back to the earliest versions of AT&amp;T UNIX and Berkeley Mail, <code>mailx</code> is a classic command-line mail utility. While modern users often prefer feature-rich MUAs like <code>alpine</code> or <code>mutt</code> for daily interactive communication, <code>mailx</code> remains indispensable in the Linux ecosystem due to its simplicity, low footprint, and seamless integration with shell scripts.</p>
+<p><code>mailx</code> operates in two distinct modes: an interactive mode for reading local system mail spools and an automated, non-interactive mode for dispatching email notifications from scripts.</p>
+<p><strong>Reading Local System Mail</strong></p>
+<p>When launched without arguments, <code>mailx</code> checks your user's system mail spool (typically <code>/var/spool/mail/&lt;username&gt;</code>) and presents a list of pending messages:</p>
+<pre><code class="language-text">darkstar:~# mailx
+Heirloom mailx version 12.4 7/29/08. Type ? for help.
+&quot;/var/spool/mail/root&quot;: 2 messages 2 new
+&gt;N 1 To root Thu Mar 10 23:33 52/1902 Register with the Linux counter project
+&gt;N 2 To root Thu Mar 10 23:35 321/15417 Welcome to Linux (Slackware 15.0)!
+?
+</code></pre>
+<ul>
+<li>
+<p><strong>Reading Messages</strong>: Type a message number at the <code>?</code> prompt and press ENTER. <code>mailx</code> displays the email using the system pager (<code>more</code>). Press <code>q</code> to return to the message list or ENTER to move to the next message.</p>
+</li>
+<li>
+<p><strong>Getting Help</strong>: Type <code>?</code> at the prompt to view available internal commands for replying (<code>r</code>), deleting (<code>d</code>), saving (<code>s</code>), or listing headers (<code>h</code>).</p>
+</li>
+</ul>
+<p><strong>Non-Interactive Email Sending in Shell Scripts</strong></p>
+<p>The primary strength of mailx lies in sending automated emails directly from command-line scripts without requiring user interaction.</p>
+<ol>
+<li><strong>Sending a File as Message Body</strong></li>
+</ol>
+<p>By combining input redirection (&lt;) with the -s (subject) flag, you can send log files, report documents, or system alerts directly to a recipient:</p>
+<pre><code class="language-text">darkstar:~\$ mailx -s &quot;Daily System Report&quot; bob@example.com &lt; ~/report.txt
+</code></pre>
+<ol start="2">
+<li><strong>Piping Command Output</strong></li>
+</ol>
+<p>You can also pipe the standard output (stdout) of any Linux utility directly into mailx:</p>
+<pre><code class="language-text">darkstar:~\$ dmesg | mailx -s &quot;Boot Log Warnings&quot; admin@example.com
+</code></pre>
+<p><strong>Outbound SMTP Delivery and Custom Headers</strong></p>
+<p>By default, <code>mailx</code> relies on the local system Mail Transfer Agent (MTA). To send messages directly through a remote SMTP server, use the -S option to define inline server variables:</p>
+<pre><code class="language-text">darkstar:~\$ mailx -n \
+  -S smtp=&quot;smtp.example.com:587&quot; \
+  -S smtp-auth=&quot;login&quot; \
+  -S smtp-auth-user=&quot;user@example.com&quot; \
+  -S smtp-auth-password=&quot;secretpassword&quot; \
+  -S from=&quot;Bob Dobbs &lt;bob@example.com&gt;&quot; \
+  -s &quot;Automated Alert&quot; \
+  admin@example.com &lt; ~/alert.txt
+</code></pre>
+<h2 id="164-ftp-clients">16.4 FTP Clients</h2>
+<p>Vast amounts of software archives, system documentation, and OS packages are hosted on File Transfer Protocol (FTP) servers around the world. In fact, Slackware Linux was first publicly offered via FTP in 1993 and continues to be distributed across global mirror networks using FTP, HTTP, and RSYNC today. Mastering command-line file transfer tools is an essential skill for system administrators managing remote servers and repositories.</p>
+<p>While traditional unencrypted FTP has largely been supplemented by secure protocols (such as FTPS and SFTP over SSH) for private data transmission, public software archives still rely heavily on anonymous FTP for fast, unauthenticated file distribution.</p>
+<p>Slackware includes several command-line FTP clients tailored for different administrative workflows:</p>
+<ul>
+<li><strong><code>ftp</code></strong>: The traditional, minimal interactive client available on virtually all UNIX-like operating systems.</li>
+<li><strong><code>ncftp</code></strong>: An enhanced interactive client offering tab completion, automatic anonymous login, and recursive file retrieval (<code>mget</code>/<code>mput</code>).</li>
+<li><strong><code>lftp</code></strong>: A highly sophisticated transfer manager supporting directory mirroring (<code>mirror</code>), background job queuing, and multi-protocol transfers (FTP, HTTP, HTTPS, SFTP).</li>
+</ul>
+<h3 id="1641-ftp-standard-file-transfer-protocol-client">16.4.1 <code>ftp</code> — Standard File Transfer Protocol Client</h3>
+<p>The simplest FTP client included with Slackware is <code>ftp(1)</code>. It provides a straightforward, interactive interface for transferring files between local and remote hosts over the File Transfer Protocol. While standard <code>ftp</code> has fallen out of favor with some experienced users due to its lack of advanced automation features, it remains a reliable, ubiquitous tool referenced extensively across online documentation and legacy guides.</p>
+<p>When connecting to a public software repository, standard convention is to authenticate using <code>anonymous</code> as the username and your email address (or a placeholder) as the password.</p>
+<hr>
+<h4 id="interactive-ftp-session-example">Interactive FTP Session Example</h4>
+<p>To start an interactive session, pass the target server hostname or IP address to <code>ftp</code>:</p>
+<pre><code class="language-text">darkstar:~\$ ftp ftp.osuosl.org
+ftp ftp.slackware.com
+Trying 140.211.166.134...
+Connected to ftp.slackware.com (140.211.166.134).
+220-
+220----------------------------------------------------------------------------
+220-                      R S Y N C . O S U O S L . O R G
+220-                          Oregon State University
+220-                              Open Source Lab
+220-
+220-       Unauthorized use is prohibited - violators will be prosecuted
+220----------------------------------------------------------------------------
+220-
+220-                For more information about the OSL visit:
+220-                  https://osuosl.org/services/hosting/
+220-
+220-          This host is the home to the primary archives of several
+220-           projects.  We would prefer that only primary/secondary
+220-                    mirrors use this service.  Thanks!
+220-
+220----------------------------------------------------------------------------
+220-
+220-     Some projects (mariadb, cran, fedora, centos-stream, msys2, ...)
+220-     are only available from rsync.osuosl.org. If you see &quot;Unknown
+220-     module&quot;, use rsync://rsync.osuosl.org/&lt;module&gt; instead.
+220-
+220----------------------------------------------------------------------------
+220-
+220 
+Name (ftp.slackware.com:root): anonymous
+331 Please specify the password.
+Password:
+230 Login successful.
+Remote system type is UNIX.
+Using binary mode to transfer files.
+ftp&gt; cd pub/slackware/slackware-current/
+250 Directory successfully changed.
+ftp&gt; passive
+Passive mode on.
+ftp&gt; get ChangeLog.txt
+local: ChangeLog.txt remote: ChangeLog.txt
+227 Entering Passive Mode (140,211,166,134,98,134).
+150 Opening BINARY mode data connection for ChangeLog.txt (2290578 bytes).
+226 Transfer complete.
+2290578 bytes received in 1,83 secs (1254,68 Kbytes/sec)
+ftp&gt; bye
+221 Goodbye.
+</code></pre>
+<p><strong>Key Internal FTP Commands</strong></p>
+<p>Once connected, you operate within the interactive ftp&gt; shell prompt using specific internal commands:</p>
+<ul>
+<li><strong>ls / dir</strong>: Lists files and subdirectories in the remote working directory.</li>
+<li><strong>cd <directory></strong>: Changes the active directory on the remote server.</li>
+<li><strong>lcd <directory></strong>: Changes the local working directory on your machine.</li>
+<li><strong>bin / ascii</strong>: Switches data transfer modes between binary (required for packages, compressed .txz archives, and images) and ASCII (for plain text files).</li>
+<li><strong>get <file></strong>: Downloads a single file from the server to your local directory.</li>
+<li><strong>put <file></strong>: Uploads a single file from your local system to the server.</li>
+<li><strong>mget <pattern></strong>: Downloads multiple files using wildcards (e.g., mget *.txz).</li>
+<li><strong>passive</strong>: Toggles Passive (PASV) mode on or off, essential for establishing data connections behind local NAT routers or strict firewalls.</li>
+<li><strong>bye / quit</strong>: Ends the FTP session and exits to your system shell.</li>
+</ul>
+<h3 id="1642-ncftp-enhanced-interactive-ftp-client">16.4.2 <code>ncftp</code> — Enhanced Interactive FTP Client</h3>
+<p><code>ncftp</code> (pronounced <em>nick-F-T-P</em>) is a feature-rich alternative to standard <code>ftp</code>, designed for improved usability. It introduces interactive enhancements such as command-line tab completion, bookmarking, visual progress meters, and automatic anonymous authentication.</p>
+<p>Unlike standard <code>ftp</code>, <code>ncftp</code> automatically logs in as <code>anonymous</code> by default without prompting, unless a specific username is provided via the <code>-u</code> option. Its primary operational advantage is native support for recursive directory transfers using <code>mget -R</code> and <code>mput -R</code>.</p>
+<p>Interactive Session and Recursive Retrieval Example</p>
+<pre><code class="language-text">darkstar:~# ncftp ftp.osuosl.org
+NcFTP 3.3.0 (Apr 23, 2025) by Mike Gleason (http://www.NcFTP.com/contact/).
+
+Copyright (c) 1992-2025 by Mike Gleason.
+All rights reserved.
+
+Connecting to 64.50.233.100...                                                                                                                                                               
+
+---------------------------------------------------------------------------
+                      R S Y N C . O S U O S L . O R G
+                          Oregon State University
+                              Open Source Lab
+
+       Unauthorized use is prohibited - violators will be prosecuted
+---------------------------------------------------------------------------
+
+                For more information about the OSL visit:
+                  https://osuosl.org/services/hosting/
+
+          This host is the home to the primary archives of several
+           projects.  We would prefer that only primary/secondary
+                    mirrors use this service.  Thanks!
+
+---------------------------------------------------------------------------
+
+     Some projects (mariadb, cran, fedora, centos-stream, msys2, ...)
+     are only available from rsync.osuosl.org. If you see &quot;Unknown
+     module&quot;, use rsync://rsync.osuosl.org/&lt;module&gt; instead.
+
+---------------------------------------------------------------------------
+
+
+Logging in...                                                                                                                                                                                
+Login successful.
+Logged in to ftp.osuosl.org.     
+ncftp / &gt; cd pub/slackware/slackware-current
+Directory successfully changed.
+ncftp ...ware/slackware-current &gt; mget -R isolinux
+isolinux/README.TXT:                                     2,37 kB   16,66 kB/s  
+isolinux/README_SPLIT.TXT:                             767,00 B    5,65 kB/s  
+isolinux/efiboot.img:                                    1,41 MB  530,92 kB/s  
+isolinux/f2.txt:                                       590,00 B    4,20 kB/s  
+isolinux/initrd.img:                                    82,23 MB    1,05 MB/s  
+isolinux/iso.sort:                                      50,00 B  359,91 B/s   
+isolinux/isolinux.bin:                                  24,00 kB   89,38 kB/s  
+isolinux/isolinux.cfg:                                 512,00 B    3,67 kB/s  
+isolinux/make-slackware-iso.sh:                          8,91 kB   64,89 kB/s  
+isolinux/message.txt:                                  961,00 B    6,45 kB/s  
+isolinux/setpkg:                                         2,81 kB   20,95 kB/s  
+isolinux/sbootmgr/RAWRITE.EXE:                          35,22 kB  132,35 kB/s  
+isolinux/sbootmgr/RAWRITE12.DOC:                         2,09 kB   15,53 kB/s  
+isolinux/sbootmgr/RAWRITE12.EXE:                        12,75 kB   94,27 kB/s  
+isolinux/sbootmgr/RAWRITENT.DOC:                         6,03 kB   44,86 kB/s  
+isolinux/sbootmgr/RAWRITENT.EXE:                        24,00 kB   82,11 kB/s  
+isolinux/sbootmgr/README.TXT:                            1,26 kB    9,27 kB/s  
+isolinux/sbootmgr/sbootmgr.dsk:                        108,00 kB  201,70 kB/s  
+ncftp ...ware/slackware-current &gt; quit
+</code></pre>
+<h3 id="1643-lftp-advanced-file-transfer-and-synchronization-utility">16.4.3 <code>lftp</code> — Advanced File Transfer and Synchronization Utility</h3>
+<p><code>lftp</code> is a powerful, highly versatile command-line file transfer client. Beyond basic FTP, <code>lftp</code> supports multiple network protocols—including HTTP, HTTPS, SFTP, FTPS, and BitTorrent—under the open-source GNU General Public License (GPL).</p>
+<p>Its defining feature is the built-in <code>mirror</code> command, which automates recursive directory downloading, upload synchronization (<code>mirror -R</code>), and bandwidth management. <code>lftp</code> also includes robust job control (allowing transfers to be queued in the background), automatic reconnects upon dropped connections, parallel multi-file fetching (<code>-P</code>), and tab completion.</p>
+<p>Interactive Directory Mirroring Example</p>
+<pre><code class="language-bash">darkstar:~# lftp ftp.osuosl.org
+lftp ftp.osuosl.org:~&gt; cd /pub/slackware/slackware-current
+cd ok, cwd=/pub/slackware/slackware-current            
+lftp ftp.osuosl.org:/pub/slackware/slackware-current&gt; mirror isolinux
+Total: 1 directory, 18 files, 1 symlink                               
+Modified: 1 file, 0 symlinks
+1291 bytes transferred in 2 seconds (796 B/s)
+lftp ftp.osuosl.org:/pub/slackware/slackware-current&gt; bye
+</code></pre>
+<h2 id="165-rsync-fast-and-versatile-remote-file-synchronization">16.5 <code>rsync</code> — Fast and Versatile Remote File Synchronization</h2>
+<p>Have you ever needed just a handful of updated files from a large remote directory, but were unsure which files were missing or out of date? Downloading the entire directory again wastes bandwidth and time, while manually checking timestamps across hundreds of files is tedious and prone to error. Likewise, if a multi-gigabyte ISO image download drops near completion, re-downloading the entire image because of a few corrupted bits is inefficient.</p>
+<p>The <code>rsync</code> (Remote Sync) utility solves these challenges. It is a blazingly fast, highly flexible file-copying tool capable of synchronizing files both locally and across remote network connections.</p>
+<p><strong>How <code>rsync</code> Works: The Delta-Transfer Algorithm</strong></p>
+<p><code>rsync</code> achieves its efficiency using a specialized <strong>delta-transfer algorithm</strong>:</p>
+<ol>
+<li><strong>Initial Inspection:</strong> <code>rsync</code> compares local and remote file lists by checking file sizes and modification timestamps. If a file has not changed in size or timestamp, it is skipped entirely.</li>
+<li><strong>Block-Level Checksums:</strong> When a file has been modified, <code>rsync</code> breaks the file into smaller chunks and calculates rolling checksums for each block.</li>
+<li><strong>Delta Transfer:</strong> Only the specific data blocks that differ between the source and destination are compressed and transmitted across the network.</li>
+</ol>
+<p>This intelligent differential sync dramatically reduces network bandwidth and transfer times—making <code>rsync</code> the gold standard for automated backups, system mirroring, and Slackware package repository updates.</p>
+<p><strong>Practical Usage Patterns</strong></p>
+<blockquote>
+<p><strong>Important Trailing Slash Trait:</strong><br>
+In <code>rsync</code>, a trailing slash on the source directory path changes its behavior:
+* <code>rsync -a /source/dir /destination/</code> creates <code>/destination/dir</code> (copies the directory itself).
+* <code>rsync -a /source/dir/ /destination/</code> copies the <em>contents</em> of <code>/source/dir</code> directly into <code>/destination/</code>.</p>
+</blockquote>
+<ol>
+<li><strong>Synchronizing Local Directories</strong>
+To archive a local folder while preserving permissions, symlinks, and timestamps:</li>
+</ol>
+<pre><code class="language-bash">darkstar:~# rsync -av /home/user/documents/ /backup/documents/
+</code></pre>
+<ol start="2">
+<li><strong>Remote Synchronization over Encrypted SSH (-e ssh)</strong>
+By default, modern rsync uses ssh as its secure remote transport protocol:</li>
+</ol>
+<pre><code class="language-bash">darkstar:~# rsync -avz -e ssh /tmp/pkg/ admin@remote.example.com:/var/spool/packages/
+</code></pre>
+<ol start="3">
+<li><strong>Mirroring Directories with Deletion (--delete)</strong>
+To keep a destination directory as an exact replica of the source—removing local files that no longer exist on the remote server—add the --delete flag:</li>
+</ol>
+<pre><code class="language-bash">darkstar:~# rsync -avz --delete rsync://mirrors.slackware.com/slackware/slackware64-current/ /pub/slackware64-current/
+</code></pre>
+<ol start="4">
+<li><strong>Resuming Interrupted Transfers with Progress Bar (-P)</strong>
+The -P flag combines --progress (displays real-time speed and ETA) and --partial (retains partially transferred files so interrupted transfers can resume seamlessly):</li>
+</ol>
+<pre><code class="language-bash">darkstar:~# rsync -avP user@remote.example.com:/iso/slackware64-15.0-install-dvd.iso .
+</code></pre>
+<p><strong>Common rsync Command Flags</strong></p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-a (archive)</td>
+<td>Recursively syncs and preserves symlinks, permissions, modification times, owner, group, and device files (equivalent to -rlptgoD).</td>
+<td>rsync -a src/ dst/</td>
+</tr>
+<tr>
+<td>-v (verbose)</td>
+<td>Increases output verbosity, listing every transferred file.</td>
+<td>rsync -av src/ dst/</td>
+</tr>
+<tr>
+<td>-z (compress)</td>
+<td>Compresses file data during network transfer to reduce bandwidth usage.</td>
+<td>rsync -avz src/ remote:/dst/</td>
+</tr>
+<tr>
+<td>-P</td>
+<td>Shows transfer progress (--progress) and keeps partial files (--partial).</td>
+<td>rsync -avP bigfile.iso remote:/dst/</td>
+</tr>
+<tr>
+<td>--delete</td>
+<td>Deletes files in the destination directory that no longer exist in the source directory.</td>
+<td>rsync -av --delete src/ dst/</td>
+</tr>
+<tr>
+<td>-n (--dry-run)</td>
+<td>Performs a trial run without making any actual filesystem modifications (essential for testing --delete).</td>
+<td>rsync -avn --delete src/ dst/</td>
+</tr>
+<tr>
+<td>-c (checksum)</td>
+<td>Forces file comparison by MD5/XXH checksum rather than relying on file size and timestamp.</td>
+<td>rsync -avc src/ dst/</td>
+</tr>
+<tr>
+<td>-u (update)</td>
+<td>Skips files that are newer on the receiving end.</td>
+<td>rsync -avu src/ dst/</td>
+</tr>
+<tr>
+<td>-e <cmd></td>
+<td>Specifies the remote shell command to use for transport (e.g., ssh -p 2222).</td>
+<td>rsync -av -e 'ssh -p 2222' src/ user@host:/dst/</td>
+</tr>
+</tbody>
+</table></section><nav class="chapter-nav" aria-label="Chapter navigation"><a href="chapter_15.html">&larr; Previous</a><a href="index.html">Main Menu</a><a href="chapter_17.html">Next &rarr;</a></nav></main>
+</body>
+</html>

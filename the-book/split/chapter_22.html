@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>22. Slackware ARM</title>
+  <style>
+    :root { --page-bg: #faf8f4; --panel-bg: #ffffff; --border: #d8d3c6; --text: #1f2933; --accent: #005a9c; --code-bg: #f3f4f6; }
+    body { margin: 0; background: var(--page-bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.7; }
+    main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .book-section, .book-menu { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem 1.5rem 2rem; }
+    .book-section img { max-width: 100%; height: auto; display: block; margin: 1rem auto; }
+    .book-section pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid var(--border); padding: 0.55rem; }
+    .chapter-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+    .chapter-nav a { color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 0.9rem; }
+    .chapter-nav a:hover { background: #eef6fb; }
+</style>
+</head>
+<body>
+  <main><section id="chapter_22" class="book-section"><h1 id="22-slackware-arm">22. Slackware ARM</h1>
+<p>Slackware ARM is the official port of Slackware Linux for 32-bit (ARM) and 64-bit (AArch64) architectures. The project was created, developed, and continues to be maintained by <strong>Stuart Winter</strong> (<code>MoZes@slackware</code>), Slackware's ARM Platform Architect and Developer. <strong>Brent Earl</strong>, a member of the Slackware Core Team, assists with research, development, testing, and hardware support across various device models.</p>
+<h2 id="221-project-goals-and-philosophy">22.1 Project Goals and Philosophy</h2>
+<p>The Slackware ARM project aligns closely with the core UNIX design principles of Slackware while adapting to the unique characteristics of the ARM ecosystem.</p>
+<h3 id="personal-and-educational-goals">Personal and Educational Goals</h3>
+<ul>
+<li><strong>Engaging Technical Challenge:</strong> Serves as a hands-on technical project that keeps developers and users intimately connected with UNIX-style operating system internals.</li>
+<li><strong>Community Collaboration:</strong> Fosters a collaborative environment for like-minded developers and enthusiasts to maintain an architecture-specific port.</li>
+<li><strong>Educational Outreach:</strong> Functions as an educational tool for learning low-level system design, supported through official documentation and community media channels.</li>
+</ul>
+<h2 id="222-technical-design-goals">22.2 Technical Design Goals</h2>
+<p>Because the ARM hardware landscape differs significantly from traditional x86 systems, Slackware ARM establishes clear technical objectives:</p>
+<ul>
+<li><strong>Consistent User Experience:</strong> Delivers an operating system environment and administrative workflow that mirrors the traditional x86/x86_64 Slackware experience as closely as possible.</li>
+<li><strong>Standard Slackware Installer:</strong> Retains the familiar <code>setup</code>-based text interface for installation.</li>
+<li><strong>Mainline Linux Kernel:</strong> Relies on official mainline kernel sources with minimal downstream patching to ensure long-term stability and upstream compatibility.</li>
+<li><strong>Selective Package Management:</strong> Includes only additional packages necessary for platform-specific hardware support, SoC initialization, or native operating system compilation.</li>
+<li><strong>Intentional Package Omissions:</strong> Excludes x86-only software (such as legacy x86 bootloaders or graphics drivers for hardware non-existent on ARM) and packages that cannot be built for the architecture.</li>
+<li><strong>Standards-Based Booting:</strong> Follows community and industry boot standards (such as U-Boot and UEFI/EDK2) across supported hardware platforms.</li>
+</ul>
+<h2 id="223-installation-overview">22.3 Installation Overview</h2>
+<p>Unlike the standardized x86 architecture where a single installation image boots almost any machine via standard BIOS or UEFI, ARM devices rely on diverse System-on-Chip (SoC) designs, custom firmware implementations, and Device Tree descriptions.</p>
+<p>Consequently, while the installation process utilizes the familiar Slackware installer interface, the initial boot setup and storage preparation depend on your specific hardware model.</p>
+<p><strong>Official Documentation &amp; Board Support:</strong>
+Before attempting an installation, consult the official Slackware ARM installation guide for device-specific instructions, firmware requirements, and supported hardware models: <a href="https://docs.slackware.com/slackwarearm:inst">https://docs.slackware.com/slackwarearm:inst</a></p></section><nav class="chapter-nav" aria-label="Chapter navigation"><a href="chapter_21.html">&larr; Previous</a><a href="index.html">Main Menu</a><a href="chapter_23.html">Next &rarr;</a></nav></main>
+</body>
+</html>
