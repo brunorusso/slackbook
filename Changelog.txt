@@ -1,3 +1,5 @@
+2026-12-02
+ - Chapter-03 update, brunorusso
 2026-11-30
  - Chapter-02 update, brunorusso
 2026-11-27
