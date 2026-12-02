@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>20. Slackware Live Edition</title>
+  <style>
+    :root { --page-bg: #faf8f4; --panel-bg: #ffffff; --border: #d8d3c6; --text: #1f2933; --accent: #005a9c; --code-bg: #f3f4f6; }
+    body { margin: 0; background: var(--page-bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.7; }
+    main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .book-section, .book-menu { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem 1.5rem 2rem; }
+    .book-section img { max-width: 100%; height: auto; display: block; margin: 1rem auto; }
+    .book-section pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid var(--border); padding: 0.55rem; }
+    .chapter-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+    .chapter-nav a { color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 0.9rem; }
+    .chapter-nav a:hover { background: #eef6fb; }
+</style>
+</head>
+<body>
+  <main><section id="chapter_20" class="book-section"><h1 id="20-slackware-live-edition">20. Slackware Live Edition</h1>
+<h2 id="201-introduction-to-slackware-live-edition">20.1 Introduction to Slackware Live Edition</h2>
+<p><strong>Slackware Live Edition</strong> is an official-equivalent, portable live operating system created and maintained by Eric Hameleers (Alien BOB). Built using the <code>liveslak</code> toolset, Slackware Live Edition runs entirely from a DVD, USB flash drive, or ISO file without modifying local hard drive partitions unless explicitly commanded to do so.</p>
+<p>Unlike many derivative distributions that heavily modify the underlying system, alter desktop themes, or strip out core server utilities, Slackware Live Edition remains 100% faithful to stock Slackware. It ships with un-patched stock kernels, standard Slackware package series, and default configuration files, providing an authentic Slackware experience in a zero-installation format.</p>
+<h3 id="primary-goals-and-design-philosophy">Primary Goals and Design Philosophy</h3>
+<p>The <code>liveslak</code> project was designed around several core principles:</p>
+<ul>
+<li><strong>Showcase Pure Slackware:</strong> Provide a pristine, unadulterated Slackware environment for evaluation, demonstration, and educational purposes without hiding kernel boot messages or forcing custom branding.</li>
+<li><strong>Track the Bleeding Edge (<code>-current</code>):</strong> Offer a safe, risk-free environment to test Slackware's development tree (<code>-current</code>) on real hardware without risking productivity loss or system breakage on primary workstation drives.</li>
+<li><strong>Deterministic, Scripted Builds:</strong> Generate ISO images completely from scratch using standard Slackware package mirrors via reproducible Bash scripts.</li>
+<li><strong>KISS Principle (Keep It Simple, Stupid):</strong> Leverage stock Linux kernel features—specifically <code>OverlayFS</code> and <code>SquashFS</code>—without requiring custom-compiled third-party kernel patches or out-of-tree file system drivers.</li>
+<li><strong>Portability with Persistence:</strong> Enable users to carry a fully configured Slackware OS in their pocket on a USB stick, retaining file changes, custom software, and encrypted user home directories across reboots.</li>
+</ul>
+<h3 id="default-user-credentials-and-system-state">Default User Credentials and System State</h3>
+<p>When booted, Slackware Live Edition configures two standard user accounts:</p>
+<ul>
+<li><strong><code>live</code></strong> (Password: <code>live</code>): The default unprivileged user account.</li>
+<li><strong><code>root</code></strong> (Password: <code>root</code>): The system administrator account.</li>
+</ul>
+<p>By default, the ISO images boot directly into <strong>runlevel 4</strong> (graphical desktop mode with display manager login), though users can easily select runlevel 3 (multi-user console mode) or single-user mode at the boot prompt.</p>
+<hr>
+<h2 id="202-core-architecture-overlayfs-and-squashfs">20.2 Core Architecture: OverlayFS and SquashFS</h2>
+<p>Slackware Live Edition achieves its flexibility through a combination of two core Linux kernel technologies: <strong>SquashFS</strong> (a read-only compressed file system) and <strong>OverlayFS</strong> (a union mount file system driver integrated into Linux kernel 4.x and newer).</p>
+<h3 id="file-system-assembly">File System Assembly</h3>
+<p>During ISO creation, Slackware packages are grouped and compressed into individual read-only SquashFS archive modules with the <code>.sxz</code> extension (SquashFS compressed with <code>xz</code> or <code>zstd</code>). When the system boots:</p>
+<ol>
+<li>The initial RAM file system (<code>initrd</code>) creates a temporary RAM-based root file system.</li>
+<li>The <code>liveslak</code> <code>init</code> script detects the boot media and loop-mounts each <code>.sxz</code> module in a specific numeric sequence.</li>
+<li><strong>OverlayFS</strong> stacks these read-only layers into a single unified directory tree.</li>
+<li>On top of the read-only stack, OverlayFS places a <strong>writable upper layer</strong>:
+   * <strong>Volatile Mode (RAM):</strong> For read-only media (DVDs) or unconfigured USBs, writes are held in a RAM disk and discarded upon reboot.
+   * <strong>Persistent Mode (USB/Disk):</strong> For configured USB drives or container files, write operations are stored permanently on disk.</li>
+</ol>
+<h3 id="module-naming-and-prefix-conventions">Module Naming and Prefix Conventions</h3>
+<p>Modules in <code>/liveslak/system/</code>, <code>/liveslak/addons/</code>, and <code>/liveslak/optional/</code> follow a strict numeric naming convention (<code>NNNN-modname-version-arch.sxz</code>) that dictates their loading order:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Prefix Range</th>
+<th style="text-align: left;">Module Purpose &amp; Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>0000</code></td>
+<td style="text-align: left;">Contains the core Slackware <code>/boot</code> directory and kernel structures.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>0005</code></td>
+<td style="text-align: left;">Console OS modules (minimal RAM-based rescue environment).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>0010</code>–<code>0019</code></td>
+<td style="text-align: left;">Modules generated from Slackware series tagfiles (<code>a</code>, <code>ap</code>, <code>d</code>, <code>l</code>, <code>n</code>, <code>x</code>, <code>xap</code>, etc.).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>0020</code>–<code>0029</code></td>
+<td style="text-align: left;">Modules generated from custom package lists (<code>pkglists/*.lst</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>0030</code>–<code>0039</code></td>
+<td style="text-align: left;">Modules generated from local package directories (<code>./local/</code> or <code>./local64/</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>0099</code></td>
+<td style="text-align: left;">Live OS configuration module (<code>0099-slackware_zzzconf-*.sxz</code>), containing user setup, hardware tweaks, and system scripts.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>0040</code>–<code>0098</code></td>
+<td style="text-align: left;">Free range reserved for user-created custom addon modules.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="203-available-iso-variants-flavors">20.3 Available ISO Variants (Flavors)</h2>
+<p>The flagship <strong>Slackware Live Edition</strong> (based on Slackware <code>-current</code>) is the most comprehensive and feature-complete ISO variant. It delivers a full Slackware system pre-packaged with a rich selection of desktop environments, window managers, and display servers out-of-the-box, allowing you to choose your preferred graphical session directly from the login manager:</p>
+<ul>
+<li><strong>KDE Plasma:</strong> The default, feature-rich desktop environment for modern workstations.</li>
+<li><strong>XFCE:</strong> A fast, highly efficient desktop environment ideal for daily use and lighter hardware.</li>
+<li><strong>WindowMaker:</strong> A classic, ultra-lightweight NeXTSTEP-like window manager for maximum speed.</li>
+<li><strong>labwc:</strong> A lightweight Wayland stacking compositor inspired by Openbox, bringing modern Wayland support out-of-the-box.</li>
+</ul>
+<p>In addition to traditional X11 display sessions, modern Slackware Live builds include native <strong>Wayland</strong> support for compatible desktop environments and compositors.</p>
+<blockquote>
+<p><strong>Official Documentation Note:</strong> For specialized builds, historical flavors, or architecture-specific ISO images, consult the official documentation page at <a href="https://docs.slackware.com/slackware:liveslak#iso_variants">https://docs.slackware.com/slackware:liveslak#iso_variants</a>.</p>
+</blockquote>
+<h2 id="204-downloading-slackware-live">20.4 Downloading Slackware Live</h2>
+<p>Official pre-built ISO images for stable Slackware releases and the <code>-current</code> development branch are hosted across several public mirrors:</p>
+<ul>
+<li><strong>Primary Repository:</strong> <code>https://download.liveslak.org/</code> (rsync: <code>rsync://liveslak.org/liveslak/</code>)</li>
+<li><strong>US Mirror:</strong> <code>https://us.liveslak.org/</code> (rsync: <code>rsync://us.liveslak.org/liveslak/</code>)</li>
+<li><strong>UK Mirror:</strong> <code>https://slackware.uk/liveslak/</code> (rsync: <code>rsync://slackware.uk/liveslak/</code>)</li>
+<li><strong>Asian Mirror:</strong> <code>http://repo.ukdw.ac.id/slackware-live/</code></li>
+</ul>
+<p>Always verify the downloaded ISO file against its provided MD5 checksum prior to writing it to boot media:</p>
+<pre><code class="language-text">darkstar:~$ md5sum -c slackware64-live-current.iso.md5
+</code></pre>
+<h2 id="205-starting-slack-live">20.5 Starting Slack Live</h2>
+<p>After downloading the ISO image and writing it to a bootable USB flash drive or DVD, boot your machine from the live media.</p>
+<p>Upon startup, the initial Slackware Live boot menu will appear, as shown below:</p>
+<p><img alt="image" src="img/slackware-live-boot-menu.png"></p>
+<p>If no key is pressed within 30 seconds, the system will automatically boot into the default desktop environment and present the graphical login manager, as shown below:</p>
+<p><img alt="image" src="img/slackware-live-login-menu.png"></p>
+<p>Once logged in, you have a fully functional Slackware Live system ready for use. The screenshot below shows a desktop session running KDE Plasma:</p>
+<p><img alt="image" src="img/slackware-live-kde-screen.png"></p>
+<p>Notice the <strong>Install Slackware</strong> icon located directly on the desktop. Double-clicking this shortcut launches the <code>setup2hd</code> utility, allowing you to permanently install Slackware onto your local hard drive or NVMe SSD directly from the live environment.</p>
+<h2 id="206-booting-and-hardware-compatibility">20.6 Booting and Hardware Compatibility</h2>
+<p>Slackware Live Edition ISOs are <strong>hybrid ISOs</strong>, meaning they can be burned directly to optical DVDs or copied verbatim to raw USB block devices using <code>dd</code> or <code>cp</code>:</p>
+<pre><code class="language-text">darkstar:~# dd if=slackware64-live-current.iso of=/dev/sdX bs=1M status=progress; sync
+</code></pre>
+<h3 id="bios-booting-syslinux">BIOS Booting (Syslinux)</h3>
+<p>On legacy BIOS systems, Syslinux handles the boot process (<code>isolinux</code> on ISOs, <code>extlinux</code> on ext4 USB partitions). Pressing <kbd>Tab</kbd> at the Syslinux boot prompt allows editing kernel parameters directly before pressing <kbd>Enter</kbd> to boot.</p>
+<h3 id="uefi-booting-grub2">UEFI Booting (GRUB2)</h3>
+<p>On modern UEFI systems, GRUB2 presents an interactive boot menu. Pressing the <kbd>e</kbd> key on a GRUB menu item opens the command line editor. Press <kbd>F10</kbd> or <kbd>Ctrl+x</kbd> to boot with modified parameters, or <kbd>Esc</kbd> to discard changes.</p>
+<h3 id="uefi-secure-boot-support">UEFI Secure Boot Support</h3>
+<p>Starting with <code>liveslak-1.5.0</code>, 64-bit Slackware Live ISOs include full support for UEFI Secure Boot. Because Slackware does not officially ship a Microsoft-signed bootloader, <code>liveslak</code> incorporates a signed 3rd-party <code>shim</code> binary (<code>/EFI/BOOT/bootx64.efi</code>, extracted from distribution packages like Fedora, Debian, or openSUSE).</p>
+<p><code>shim</code> validates GRUB and kernel binaries using an <strong>Alien BOB public SSL certificate</strong>. To boot on a Secure Boot system, you must enroll this certificate into your machine's <strong>MOK (Machine Owner Key)</strong> database:</p>
+<ol>
+<li><strong>Automatic First Boot Enrollment:</strong> On first boot, <code>shim</code> will fail validation and launch <strong>MokManager</strong> (a blue dialog screen). Select <strong>Enroll key from disk</strong>, navigate to the EFI partition's <code>/EFI/BOOT/</code> directory, select <code>liveslak.der</code>, confirm enrollment, and reboot.</li>
+<li><strong>Pre-enrollment via Linux (<code>mokutil</code>):</strong> If running an existing Linux system, pre-import the public key before booting the Live media:
+   <code>text
+   darkstar:~# mokutil --import liveslak.der</code></li>
+</ol></section><nav class="chapter-nav" aria-label="Chapter navigation"><a href="chapter_19.html">&larr; Previous</a><a href="index.html">Main Menu</a><a href="chapter_21.html">Next &rarr;</a></nav></main>
+</body>
+</html>

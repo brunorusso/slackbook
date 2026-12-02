@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>10. Filesystem Permissions</title>
+  <style>
+    :root { --page-bg: #faf8f4; --panel-bg: #ffffff; --border: #d8d3c6; --text: #1f2933; --accent: #005a9c; --code-bg: #f3f4f6; }
+    body { margin: 0; background: var(--page-bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.7; }
+    main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .book-section, .book-menu { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem 1.5rem 2rem; }
+    .book-section img { max-width: 100%; height: auto; display: block; margin: 1rem auto; }
+    .book-section pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid var(--border); padding: 0.55rem; }
+    .chapter-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+    .chapter-nav a { color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 0.9rem; }
+    .chapter-nav a:hover { background: #eef6fb; }
+</style>
+</head>
+<body>
+  <main><section id="chapter_10" class="book-section"><h1 id="10-filesystem-permissions">10. Filesystem Permissions</h1>
+<h2 id="101-permissions-overview">10.1 Permissions Overview</h2>
+<p>As we have discussed, Slackware Linux is a multi-user operating system. Because of this, its filesystems are multi-user as well. This means that every file or directory has a set of permissions that grant or deny privileges to different users. There are three basic permissions (read, write, execute) and three permission sets for every file or directory.</p>
+<p>Let's examine an example file using <code>ls -l</code>:</p>
+<pre><code class="language-bash">darkstar:~$ ls -l /bin/ls 
+-rwxr-xr-x 1 root root 163384 Oct 24 20:46 /bin/ls
+</code></pre>
+<p>Recall from Chapter 4 that ls -l displays permissions along with the user and group that own the file. In this example:</p>
+<ul>
+<li>The leading - indicates a regular file.</li>
+<li>The permission string is rwxr-xr-x.</li>
+<li>The user owner is root and the group owner is also root.</li>
+</ul>
+<p>While displayed together, the 9-character permission string is divided into three separate triplets:</p>
+<table>
+<thead>
+<tr>
+<th>Set</th>
+<th>Listing</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Owner</td>
+<td>rwx</td>
+<td>The owner "root" may read, write, and execute</td>
+</tr>
+<tr>
+<td>Group</td>
+<td>r-x</td>
+<td>The group "root" may read and execute</td>
+</tr>
+<tr>
+<td>Others</td>
+<td>r-x</td>
+<td>Everyone else may read and execute</td>
+</tr>
+</tbody>
+</table>
+<p>Permissions behave slightly differently depending on whether they apply to a file or a directory:</p>
+<ul>
+<li>Read (<code>r</code>): On a file, allows reading its contents. On a directory, allows listing its contained files (e.g., using <code>ls</code>).</li>
+<li>Write (<code>w</code>): On a file, allows modifying or truncating its contents. On a directory, allows creating, deleting, or renaming files within it.</li>
+<li>Execute (<code>x</code>): On a file, allows running it as a program or script. On a directory, allows entering the directory (e.g., using <code>cd</code>) and accessing its subdirectories or file metadata.</li>
+</ul>
+<p>Let's inspect the permissions on a user's home directory using <code>ls -ld</code>:</p>
+<pre><code class="language-bash">darkstar:~$ ls -ld /home/brusso
+drwx--x--- 114 brusso users 4096 Oct 28 11:57 /home/brusso/
+</code></pre>
+<p>Here, the leading d indicates a directory. The directory is owned by the user <code>brusso</code> and the group <code>users</code>:</p>
+<ul>
+<li>Owner (<code>brusso</code>): Granted full access (<code>rwx</code>).</li>
+<li>Group (<code>users</code>): Granted read and execute permissions (<code>r-x</code>).</li>
+<li>Others: Prohibited from accessing, listing, or entering the directory (<code>---</code>).</li>
+</ul>
+<h2 id="102-chmod-chown-and-chgrp">10.2 chmod, chown, and chgrp</h2>
+<p>Now that we understand what permissions are and how they are structured, how do we change them? And how do we assign user and group ownership? This section covers the core command-line tools used to manage filesystem security and access rights.</p>
+<p>The primary tool for modifying file ownership is <code>chown</code> (change owner). Traditionally used to change user ownership, <code>chown</code> can also modify group ownership simultaneously.</p>
+<p>Let's look at an example:</p>
+<pre><code class="language-bash">darkstar:~# ls -l /tmp/foo
+total 0
+-rw-r--r-- 1 brusso users 0 nov  2 18:51 a
+-rw-r--r-- 1 brusso users 0 nov  2 18:51 b
+darkstar:~# chown root /tmp/foo/a
+darkstar:~# ls -l /tmp/foo
+total 0
+-rw-r--r-- 1 root   users 0 nov  2 18:51 a
+-rw-r--r-- 1 brusso users 0 nov  2 18:51 b
+</code></pre>
+<p>By separating a username and group name with a colon <code>(:)</code>, chown can change both user and group ownership in a single step:</p>
+<pre><code class="language-bash">darkstar:~# chown root:root /tmp/foo/b
+darkstar:~# ls -l /tmp/foo
+total 0
+-rw-r--r-- 1 root users 0 Nov  2 18:51 a
+-rw-r--r-- 1 root root  0 Nov  2 18:51 b
+</code></pre>
+<p>If you specify a colon followed by a group name without a username, <code>chown</code> changes only the group ownership while leaving the user owner unchanged:</p>
+<pre><code class="language-bash">darkstar:~# chown :wheel /tmp/foo/a
+darkstar:~# ls -l /tmp/foo
+total 0
+-rw-r--r-- 1 root wheel 0 Nov  2 18:51 a
+-rw-r--r-- 1 root root  0 Nov  2 18:51 b
+</code></pre>
+<p>To change the ownership of a directory and all of its contents (files and subdirectories) recursively, use the <code>-R</code> flag:</p>
+<pre><code class="language-bash">darkstar:~# chown -R root:root /tmp/foo
+darkstar:~# ls -l /tmp/foo
+total 0
+-rw-r--r-- 1 root root 0 nov  2 18:51 a
+-rw-r--r-- 1 root root 0 nov  2 18:51 b
+</code></pre>
+<p>The <code>chgrp</code> (change group) utility is a dedicated tool used exclusively to change group ownership:</p>
+<pre><code class="language-bash">darkstar:~# chgrp wheel /tmp/foo/a
+darkstar:~# ls -l /tmp/foo
+total 0
+-rw-r--r-- 1 root wheel 0 nov  2 18:51 a
+-rw-r--r-- 1 root root  0 nov  2 18:51 b
+</code></pre>
+<p>While <code>chown</code> can already change group ownership, <code>chgrp</code> exists for POSIX compliance and compatibility with other UNIX variants whose legacy <code>chown</code> tools did not support group modifications.</p>
+<p><strong>Changing Permissions (chmod)</strong></p>
+<p>The command used to modify file and directory access permissions is <code>chmod</code> (change mode). Only the file's owner or the <code>root</code> superuser can change its permissions.</p>
+<p><code>chmod</code> supports two methods for defining permissions: Octal (Numeric) Mode and Symbolic (Alphabetic) Mode.</p>
+<p><strong>1. Octal (Numeric) Mode</strong></p>
+<p>In octal mode, permissions are represented by a 3-digit number. Each digit corresponds to one of the permission sets in order: <strong>Owner</strong>, <strong>Group</strong>, and <strong>Other</strong>s.</p>
+<p>Each basic permission has a specific numeric value based on powers of 2:</p>
+<table>
+<thead>
+<tr>
+<th>Permission</th>
+<th>Octal Value</th>
+<th>Bit Position</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read (r)</td>
+<td>4</td>
+<td>2^2</td>
+</tr>
+<tr>
+<td>Write (w) 2</td>
+<td>2^1</td>
+<td></td>
+</tr>
+<tr>
+<td>Execute (x)</td>
+<td>1</td>
+<td>2^0</td>
+</tr>
+</tbody>
+</table>
+<p>By adding these values together, you can specify any permission combination from <code>0</code> (no permissions) to <code>7</code> (full read, write, and execute permissions):</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Permissions</th>
+<th>String</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>None</td>
+<td>---</td>
+<td>No access</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Execute only</td>
+<td>--x</td>
+<td>Execute</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Write only</td>
+<td>-w-</td>
+<td>Write</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Write + Execute</td>
+<td>-wx</td>
+<td>Write &amp; Execute (2 + 1)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Read only</td>
+<td>r--</td>
+<td>Read</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Read + Execute</td>
+<td>r-x</td>
+<td>Read &amp; Execute (4 + 1)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Read + Write</td>
+<td>rw-</td>
+<td>Read &amp; Write (4 + 2)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Read + Write + Execute</td>
+<td>rwx</td>
+<td>Read, Write &amp; Execute (4 + 2 + 1)</td>
+</tr>
+</tbody>
+</table>
+<p>For example, to set permissions to <code>rwxr-x---</code> (User: <code>7</code>, Group: <code>5</code>, Others: <code>0</code>):</p>
+<pre><code class="language-bash">darkstar:~# ls -l /tmp/foo/a
+-rw-r--r-- 1 root root 0 Nov  2 18:51 a
+darkstar:~# chmod 750 /tmp/foo/a
+darkstar:~# ls -l /tmp/foo/a
+-rwxr-x--- 1 root root 0 Nov  2 18:51 a
+</code></pre>
+<p><strong>2. Symbolic (Alphabetic) Mode</strong></p>
+<p>Symbolic mode uses letter codes combined with mathematical operators (<code>+</code>, <code>-</code>, <code>=</code>) to modify specific permission bits without affecting others.</p>
+<p><em>Target Categories (Who):</em></p>
+<ul>
+<li><strong>u</strong> — User (Owner)</li>
+<li><strong>g</strong> — Group</li>
+<li><strong>o</strong> — Others (World)</li>
+<li><strong>a</strong> — All (u, g, and o)</li>
+</ul>
+<p><em>Operators:</em></p>
+<ul>
+<li><strong>+</strong> — Add permissions</li>
+<li><strong>-</strong> — Remove permissions</li>
+<li><strong>=</strong> — Set exact permissions (overwriting existing ones)</li>
+</ul>
+<p><em>Permission Types:</em></p>
+<ul>
+<li><strong>r</strong> — Read</li>
+<li><strong>w</strong> — Write</li>
+<li><strong>x</strong> — Execute</li>
+</ul>
+<p>Multiple symbolic actions can be combined by separating them with commas:</p>
+<pre><code class="language-bash">darkstar:/tmp/foo# ls -l
+total 0
+-rw-r--r-- 1 brusso users 0 Nov  2 18:51 a
+-rw-r--r-- 1 brusso users 0 Nov  2 18:51 b
+-rw-r--r-- 1 brusso users 0 Nov  2 18:51 c
+-rw-r--r-- 1 brusso users 0 Nov  2 18:51 d
+
+darkstar:/tmp/foo# chmod u+x a
+darkstar:/tmp/foo# chmod g+w b
+darkstar:/tmp/foo# chmod u+x,g+x,o-r c
+darkstar:/tmp/foo# chmod u=rwx,g=rx,o= d
+
+darkstar:/tmp/foo# ls -l
+-rwxr--r-- 1 brusso users 0 Nov  2 18:51 a*
+-rw-rw-r-- 1 brusso users 0 Nov  2 18:51 b
+-rwxr-x--- 1 brusso users 0 Nov  2 18:51 c*
+-rwxr-x--- 1 brusso users 0 Nov  2 18:51 d*
+</code></pre>
+<p>Both Octal and Symbolic modes are widely used. Octal mode is ideal when setting absolute permissions across all three sets at once, while Symbolic mode is perfect for selectively adding or removing a specific privilege.</p>
+<h2 id="103-suid-sgid-and-the-sticky-bit">10.3 SUID, SGID, and the "Sticky" Bit</h2>
+<p>We're not quite done with permissions just yet. There are three other "special" permissions in addition to those mentioned above: <strong>SUID</strong>, <strong>SGID</strong>, and the <strong>sticky bit</strong>. When a file or directory has one or more of these permissions set, it behaves in special ways. The SUID and SGID permissions change the way an application is executed, while the sticky bit restricts file deletion. These permissions are applied with <code>chmod</code> just like standard read, write, and execute permissions, but with a twist.</p>
+<blockquote>
+<p><strong>When Are Special Permissions Used?</strong></p>
+<p>Before diving into how these special bits are configured, it helps to understand the practical scenarios where each permission is necessary:</p>
+<ul>
+<li><strong>SUID (Set User ID):</strong> Used when a regular user needs to run an executable that requires temporary elevated privileges (usually <code>root</code>) to perform a system task. A classic example is changing one's password using <code>/usr/bin/passwd</code>, which must modify system files like <code>/etc/shadow</code> that are strictly owned by <code>root</code>.</li>
+<li><strong>SGID (Set Group ID):</strong> Used on binary executables to run a process with the group owner's permissions, or set on shared directories so that any newly created file automatically inherits the parent directory's group ownership instead of the creator's default group.</li>
+<li><strong>Sticky Bit:</strong> Set on shared directories where all users have full write access (such as <code>/tmp</code>). It restricts file deletion so that users can only remove or rename their own files, preventing them from accidentally or maliciously deleting files owned by others.</li>
+</ul>
+</blockquote>
+<p><strong>SUID and SGID in Action</strong></p>
+<p>SUID and SGID stand for "Set User ID" and "Set Group ID", respectively. When an application with one of these bits is set, the process executes with the privileges of the file's owner or group owner, regardless of which user actually launched the program.</p>
+<p>Let's look at a common SUID application, <code>/usr/bin/passwd</code>, and the system files it interacts with:</p>
+<pre><code class="language-bash">darkstar:~# ls -l /etc/passwd /etc/shadow /usr/bin/passwd
+-rw-r--r-- 1 root root     2573 out 21 20:46 /etc/passwd
+-rw-r----- 1 root shadow   1408 out 21 20:46 /etc/shadow
+-rws--x--x 1 root root   136960 set  2 05:17 /usr/bin/passwd
+</code></pre>
+<p>Notice the permissions on <code>/usr/bin/passwd</code>. Instead of an <kbd>x</kbd> in the user's execute slot, there is an <kbd>s</kbd>. This indicates that <code>passwd</code> is a SUID executable: when executed by a standard user, the process runs with <code>root</code> privileges. This elevated privilege is required because neither <code>/etc/passwd</code> nor <code>/etc/shadow</code> is writable by unprivileged users.</p>
+<p>The sticky bit restricts the ability to delete or rename files and is applied to directories. In a directory with the sticky bit set, non-root users can only delete or rename files that they personally own.</p>
+<p>Let's inspect a common system directory that utilizes the sticky bit:</p>
+<pre><code class="language-bash">darkstar:~# ls -ld /tmp 
+drwxrwxrwt 1458 root root 1269760 nov  2 19:17 /tmp
+</code></pre>
+<p>As a shared directory for temporary file storage, <code>/tmp</code> must be readable, writable, and executable by all users. Setting the sticky bit—indicated by the <kbd>t</kbd> in the world execution slot—prevents users from deleting each other's temporary files.</p>
+<p>Special Permissions Syntax Reference</p>
+<table>
+<thead>
+<tr>
+<th>Permission Type</th>
+<th>Octal Value</th>
+<th>Letter Symbol</th>
+<th>Affected Slot</th>
+<th>Primary Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SUID</td>
+<td>4</td>
+<td>s</td>
+<td>User (u)</td>
+<td>Executes process as file owner</td>
+</tr>
+<tr>
+<td>SGID</td>
+<td>2</td>
+<td>s</td>
+<td>Group (g)</td>
+<td>Executes process as group owner / inherits directory group</td>
+</tr>
+<tr>
+<td>Sticky Bit</td>
+<td>1</td>
+<td>t</td>
+<td>Others (o)</td>
+<td>Restricts file deletion to file owner</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Octal Mode (4 Digits)</strong></p>
+<p>When applying special permissions with octal numbers, pass a leading fourth digit to <code>chmod</code>:</p>
+<pre><code class="language-bash">darkstar:~# chmod 4711 /usr/bin/passwd
+darkstar:~# chmod 1777 /tmp
+</code></pre>
+<blockquote>
+<p>Note: Whenever the leading fourth octet is omitted, <code>chmod</code> defaults its value to 0.</p>
+</blockquote>
+<p><strong>Symbolic Mode</strong></p>
+<p>You can also assign special bits using symbolic notation (s and t):</p>
+<pre><code class="language-bash">darkstar:~# chmod u+s,go+x /usr/bin/passwd
+darkstar:~# chmod ug+rwx,o+rwt /tmp
+</code></pre></section><nav class="chapter-nav" aria-label="Chapter navigation"><a href="chapter_09.html">&larr; Previous</a><a href="index.html">Main Menu</a><a href="chapter_11.html">Next &rarr;</a></nav></main>
+</body>
+</html>

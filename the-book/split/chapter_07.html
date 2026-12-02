@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>7. The X Window System</title>
+  <style>
+    :root { --page-bg: #faf8f4; --panel-bg: #ffffff; --border: #d8d3c6; --text: #1f2933; --accent: #005a9c; --code-bg: #f3f4f6; }
+    body { margin: 0; background: var(--page-bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.7; }
+    main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .book-section, .book-menu { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem 1.5rem 2rem; }
+    .book-section img { max-width: 100%; height: auto; display: block; margin: 1rem auto; }
+    .book-section pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid var(--border); padding: 0.55rem; }
+    .chapter-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+    .chapter-nav a { color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 0.9rem; }
+    .chapter-nav a:hover { background: #eef6fb; }
+</style>
+</head>
+<body>
+  <main><section id="chapter_07" class="book-section"><h1 id="7-the-x-window-system">7. The X Window System</h1>
+<h2 id="71-what-is-and-isnt-x">7.1 What Is (And Isn't) X</h2>
+<p>Eons ago computer terminals came with a screen and a keyboard and not much else. Mice hadn't come into common use and everything was menu driven. Then came the Graphical User Interface (GUI) and the world was changed. Today users are accustomed to moving a mouse around a screen, clicking on icons and running tasks with fancy images and animation, but UNIX systems predated this and so GUIs were added almost as an afterthought. For many years, Linux and its UNIX brethren were primarily used without graphics of any sort, but today it is perhaps more common than not for users to prefer their Linux computers come with shiney, flashy, clickable GUIs, and all these GUIs run on <code>X</code> (7).</p>
+<p>So what is X? Is it the desktop with the icons? Is it the menus? Is it the window manager? Does it mark the spot? The answer to all these is a resounding "no". There are many parts to a GUI, but X is the most fundamental. X is that application that receives input from the mouse, keyboard, and possibly other devices. X is that application that tells the graphics card what to do. In short, X is the application that talks to your computer's hardware for graphical purposes; all other graphical applications simply talk to X.</p>
+<p>Let's stop for a moment and talk about nomenclature. X is just one of a dozen names that you may encounter. It is also called X11, xorg, the X Window System, X Window, X11R6, X Version 11, and several others. Whatever you hear it called, simply understand that the speakers are referring to X.</p>
+<h2 id="72-configuring-the-x-server">7.2 Configuring the X Server</h2>
+<p>Once upon a time, configuring X was a difficult and painful process that caused the magic smoke to come gushing out of hundreds of monitors. Today X is a lot more user friendly. In fact, most users will not need to configure X at all, Slackware will simply figure out all the proper settings on its own. There are, however, still some computers that X can't properly auto-configure and will need a little bit of work on your part.</p>
+<p>Once upon a time, the X configuration file was located at <code>/etc/X11/xorg.conf</code> , and if you create a file there, X will honor whatever settings you place within it. Fortunately, with <code>X.Org 1.6.3</code> an <code>/etc/X11/xorg.conf</code> does not even need to be present for <code>X</code> to generate a working display. If for whatever reason, you need to make configuration changes to X, try to avoid using this file; it's antiquated and inflexible. Rather, the <code>/etc/X11/xorg.conf.d/</code> directory is where you should put such tweaks. Any file you place within that directory will be read when X starts up. This allows you to split-up your configuration into more easily manageable parts. For example, here's my <code>/etc/X11/xorg.conf.d/synaptics.conf</code> file for my laptop.</p>
+<pre><code class="language-text">
+darkstar:~$ cat /etc/X11/xorg.conf.d/synaptics.conf 
+Section &quot;InputDevice&quot;
+    Identifier      &quot;Synaptics Touchpad&quot;
+    Driver          &quot;synaptics&quot;
+    Option          &quot;SendCoreEvents&quot;        &quot;true&quot;
+    Option          &quot;Device&quot;                &quot;/dev/psaux&quot;
+    Option          &quot;Protocol&quot;              &quot;auto-dev&quot;
+    Option          &quot;SHMConfig&quot;             &quot;on&quot;
+    Option          &quot;LeftEdge&quot;              &quot;100&quot;
+    Option          &quot;RightEdge&quot;             &quot;1120&quot;
+    Option          &quot;TopEdge&quot;               &quot;50&quot;
+    Option          &quot;BottomEdge&quot;            &quot;310&quot;
+    Option          &quot;FingerLow&quot;             &quot;25&quot;
+    Option          &quot;FingerHigh&quot;            &quot;30&quot;
+    Option          &quot;VertScrollDelta&quot;       &quot;20&quot;
+    Option          &quot;HorizScrollDelta&quot;      &quot;50&quot;
+    Option          &quot;MinSpeed&quot;              &quot;0.79&quot;
+    Option          &quot;MaxSpeed&quot;              &quot;0.88&quot;
+    Option          &quot;AccelFactor&quot;           &quot;0.0015&quot;
+    Option          &quot;TapButton1&quot;            &quot;1&quot;
+    Option          &quot;TapButton2&quot;            &quot;2&quot;
+    Option          &quot;TapButton3&quot;            &quot;3&quot;
+    Option          &quot;MaxTapMove&quot;            &quot;100&quot;
+    Option          &quot;HorizScrollDelta&quot;      &quot;0&quot;
+    Option          &quot;HorizEdgeScroll&quot;       &quot;0&quot;
+    Option          &quot;VertEdgeScroll&quot;        &quot;1&quot;
+    Option          &quot;VertTwoFingerScroll&quot;   &quot;0&quot;
+EndSection
+
+</code></pre>
+<p>By placing such options in individual files, you can easily manage your X configuration by sections.</p>
+<h2 id="73-choosing-a-window-manager">7.3 Choosing a Window Manager</h2>
+<p>Slackware Linux includes many different window managers and desktop environments. Window managers are the applications responsible for painting application windows on the screen, resizing these windows, and similar tasks. Desktop environments include a window manager, but also add task bars, menus, icons, and more. Slackware includes both the KDE and XFCE desktop environments and several additional window managers. Which you use is entirely your own decision, but in general, window managers tend to be faster than desktop environments and more suitable to older systems with less memory and slower processors. Desktop environments will be more comfortable for users accustomed to Microsoft Windows.</p>
+<p>The easiest way to choose a window manager is <code>xwmconfig</code> (1), included with Slackware Linux. This application allows a user to choose what window manager to run with <code>startx</code> .</p>
+<p><img alt="image" src="img/xwmconfig.png"></p>
+<h2 id="74-setting-up-a-graphical-login">7.4 Setting Up A Graphical Login</h2>
+<p>By default, when you boot your Slackware Linux system you are presented with a login prompt on a virtual terminal. This is more than adequate for most people's needs. If you need to run commandline applications, you may login and do so right away. If you want to run X, simply executing <code>startx</code> will do that for you nicely. But suppose you almost exclusively use your system for graphical duties like many laptop owners? Wouldn't it be nice for Slackware to take you straight into a GUI? Fortunately, there's an easy way to do just that.</p>
+<p>Slackware uses the System V init system which allows the administrator to boot into or change to different runlevels, which are really just different "states" the computer can be in. In fact, shutting down the computer is really only a case of changing to a runlevel which accomplishes just that. Runlevels can be rather complicated, so we won't delve into them any further than necessary.</p>
+<p>Runlevels are configured in <code>inittab</code> (5). The most common ones are runlevel 3 (Slackware's default) and runlevel 4 (GUI). In order to tell Slackware to boot to a GUI screen, simply open <code>/etc/inittab</code> with your favorite editor of choice. (You may wish to refer to one of the chapters on <code>vi</code> or <code>emacs</code> at this point.) Near the top, you'll see the relevant entries.</p>
+<pre><code class="language-text">
+#These are the default runlevels in Slackware: 
+#0 = halt 
+#1 = single user mode 
+#2 = unused (but configured the same as runlevel 3) 
+#3 = multiuser mode (default Slackware runlevel) 
+#4 = X11 with KDM/GDM/XDM (session managers) 
+#5 = unused (but configured the same as runlevel 3) 
+#6 = reboot 
+
+#Default runlevel. (Do not set to 0 or 6) 
+id:3:initdefault:
+
+</code></pre>
+<p>In this file (along with most configuration files) anything following a hash symbol # is a comment and not interpreted by init(8). Don't worry if you don't understand everything about inittab, as many veteran users don't either. The only line we are interested in is the last on above. Simply change the 3 to a 4 and reboot.</p>
+<pre><code class="language-text">
+#These are the default runlevels in Slackware: 
+#0 = halt 
+#1 = single user mode 
+#2 = unused (but configured the same as runlevel 3) 
+#3 = multiuser mode (default Slackware runlevel) 
+#4 = X11 with KDM/GDM/XDM (session managers) 
+#5 = unused (but configured the same as runlevel 3) 
+#6 = reboot 
+
+#Default runlevel. (Do not set to 0 or 6) 
+id:4:initdefault:
+
+</code></pre></section><nav class="chapter-nav" aria-label="Chapter navigation"><a href="chapter_06.html">&larr; Previous</a><a href="index.html">Main Menu</a><a href="chapter_08.html">Next &rarr;</a></nav></main>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>5. The Bourne Again Shell</title>
+  <style>
+    :root { --page-bg: #faf8f4; --panel-bg: #ffffff; --border: #d8d3c6; --text: #1f2933; --accent: #005a9c; --code-bg: #f3f4f6; }
+    body { margin: 0; background: var(--page-bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.7; }
+    main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .book-section, .book-menu { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem 1.5rem 2rem; }
+    .book-section img { max-width: 100%; height: auto; display: block; margin: 1rem auto; }
+    .book-section pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid var(--border); padding: 0.55rem; }
+    .chapter-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+    .chapter-nav a { color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 0.9rem; }
+    .chapter-nav a:hover { background: #eef6fb; }
+</style>
+</head>
+<body>
+  <main><section id="chapter_05" class="book-section"><h1 id="5-the-bourne-again-shell">5. The Bourne Again Shell</h1>
+<h2 id="51-what-is-a-shell">5.1 What Is A Shell?</h2>
+<p>What exactly is a shell? At its core, a shell is a command-line user environment. In essence, it is an application that starts when a user logs in, providing a framework to execute commands and launch programs—much like a graphical user interface (GUI) does.</p>
+<p>Slackware includes several shells in a full installation. However, this book focuses primarily on <code>bash</code> (the Bourne Again Shell). Advanced users might consider using the powerful <code>zsh</code>, while those familiar with older UNIX systems may appreciate <code>ksh</code>. The truly masochistic might choose <code>csh</code>, but new users should stick to the most popular option: <code>bash</code>.</p>
+<blockquote>
+<p><strong>In other words:</strong> The shell acts as an interactive bridge between the user and the Linux kernel.</p>
+</blockquote>
+<p>An important point to remember is that a shell is not merely a command interpreter. With a shell, it is also possible to automate tasks by writing executable scripts (called <strong>shell scripts</strong>), customize your command-line environment, and much more.</p>
+<h2 id="52-environment-variables">5.2 Environment Variables</h2>
+<p>All shells make system administration easier by keeping track of settings using <strong>environment variables</strong>. An environment variable acts like a global configuration key—a simple name used to store information that the shell and other programs can reference at any time.</p>
+<p>For example, the <code>PS1</code> variable tells <code>bash</code> how to format your command prompt, while <code>LS_OPTIONS</code> enables color output for <code>ls</code>. Other variables control application behavior directly, such as <code>LESSOPEN</code>, which tells <code>less</code> to run the <code>lesspipe.sh</code> preprocessor.</p>
+<p>Setting your own environment variables is straightforward. <code>bash</code> includes built-in commands for managing them:</p>
+<ul>
+<li><strong><code>set</code></strong> / <strong><code>export</code></strong>: Defines a new variable or promotes it so sub-shells can access it.</li>
+<li><strong><code>unset</code></strong>: Removes a variable from the environment.</li>
+</ul>
+<p>To access or read the value stored inside a variable, simply place a dollar sign (<code>$</code>) in front of its name (e.g., <code>$PS1</code> or <code>$PATH</code>). </p>
+<blockquote>
+<p><strong>Tip:</strong> Don't panic if you accidentally <code>unset</code> an important variable! You can easily restore all default environment variables by logging out of your terminal session and logging back.</p>
+</blockquote>
+<p>Let's practice by creating a variable and displaying its contents:</p>
+<pre><code class="language-bash">darkstar:~$ set FOO=bar 
+darkstar:~$ echo $FOO bar
+</code></pre>
+<p>The primary difference between setting a local variable and using <code>export</code> is that <code>export</code> makes the variable available to any sub-shells (a sub-shell is simply a child process running inside the parent shell). You can easily see this behavior when modifying the <code>PS1</code> variable, which controls the bash prompt:</p>
+<pre><code class="language-bash">darkstar:~$ set PS1='FOO ' 
+darkstar:~$ export PS1='FOO ' FOO
+</code></pre>
+<p>While bash uses many environment variables, one of the most important you will encounter is <code>PATH</code>. The <code>PATH</code> variable contains a colon-separated list of directories that the shell searches through whenever you enter a command.</p>
+<p>For example, the <code>top</code> binary is located at <code>/usr/bin/top</code>. You could execute it by typing its full absolute path (<code>/usr/bin/top</code>), but if <code>/usr/bin</code> is listed in your <code>PATH</code>, bash locates and runs it automatically.</p>
+<p>You will most likely notice this mechanism when attempting to run system administration tools as a normal user. For instance, commands like <code>ifconfig</code> reside in <code>/sbin</code>, which is usually omitted from a regular user's <code>PATH</code>:</p>
+<pre><code class="language-bash">darkstar:~$ ifconfig 
+bash: ifconfig: command not found 
+darkstar:~$ echo $PATH 
+/usr/local/bin:/usr/bin:/bin:/usr/games:/usr/libexec/kf6:/usr/libexec/kf5:/usr/lib64/qt6/bin:/usr/lib64/qt5/bin
+</code></pre>
+<p>Above, you see a typical PATH for a mortal user. You can change it on your own the same as any other environment variable. If you login as root however, you'll see that root has a different PATH.</p>
+<p>As shown above, this is a typical <code>PATH</code> for a normal user. You can modify your <code>PATH</code> just like any other environment variable. However, if you switch to the <code>root</code> user, you will notice that <code>root</code> has a different <code>PATH</code> that includes system binary directories like <code>/sbin</code> and <code>/usr/sbin</code></p>
+<pre><code class="language-bash">darkstar:~$ su - 
+Password: 
+darkstar:~# echo $PATH 
+/usr/local/sbin:/usr/sbin:/sbin:/usr/local/bin:/usr/bin:/bin:/usr/games:/usr/libexec/kf6:/usr/libexec/kf5:/usr/lib64/qt6/bin:/usr/lib64/qt5/bin
+</code></pre>
+<h2 id="53-tab-completion">5.3 Tab Completion</h2>
+<p>Still think there's too much work involved in typing out long filenames or wildcards? There is an even faster feature for daily productivity: <strong>tab completion</strong>.</p>
+<p>Tab completion enables you to type just enough of a filename, directory, or command to uniquely identify it, and then press the <kbd>TAB</kbd> key—<code>bash</code> will automatically fill in the rest for you. </p>
+<p>If the text you typed isn't enough to uniquely identify a single match, <code>bash</code> will complete as much as it can [1]. Pressing the <kbd>TAB</kbd> key a second time will display a list of all possible matches:</p>
+<pre><code class="language-bash">darkstar:~\$ cd /usr/loc&lt;TAB&gt;
+darkstar:~\$ cd /usr/local/
+
+darkstar:~\$ cd /usr/l&lt;TAB&gt;&lt;TAB&gt;
+lib/  lib64/  libexec/  local/
+</code></pre>
+<h2 id="54-wildcards">5.4 Wildcards</h2>
+<p>Wildcards are special characters that allow you to match files and directories based on patterns. If you have experience with DOS/CMD, you will recognize <code>*</code> as a wildcard that matches anything. <code>bash</code> makes extensive use of wildcards to simplify file management.</p>
+<p>The first and most common wildcard is the asterisk (<code>*</code>). It matches any sequence of characters, including an empty string. For example, <code>b*</code> matches any filename starting with the letter "b" (such as <code>b</code>, <code>ba</code>, <code>bab</code>, or <code>bcdb</code>).</p>
+<p>Slightly less common is the question mark (<code>?</code>). It matches exactly one instance of any single character. Thus, <code>b?</code> matches <code>ba</code> and <code>bb</code>, but will not match <code>b</code> or <code>bab</code>.</p>
+<pre><code class="language-bash">darkstar:~$ touch b ba bab 
+darkstar:~$ ls * 
+b ba bab 
+darkstar:~$ ls b? 
+ba
+</code></pre>
+<p>The fun doesn't stop there! bash also supports square brackets ([ ]), which allow you to specify exact sets or ranges of characters to match at a single position. Unlike shell brace expansion, characters inside brackets are not separated by commas.</p>
+<p>You can list individual characters inside the brackets (e.g., [ab]) or specify ranges of letters and numbers using a hyphen (e.g., [a-z] or [0-9]):</p>
+<pre><code class="language-bash">darkstar:~$ touch a1 a2 a3 a4 a5 a6 a7 a8 a9 10
+darkstar:~$ ls a[1-4,9] 
+a1 a2 a3 a4 a9
+</code></pre>
+<p>Because Linux and ASCII collation are case-sensitive, uppercase and lowercase letters are treated as distinct characters. In standard ASCII ordering, all uppercase letters (A–Z) come before lowercase letters (a–z). Therefore, when specifying ranges that span both uppercase and lowercase letters, you must list the character with the lower ASCII value first.</p>
+<p>For example, <code>[W-b]</code> is a valid range (matching W, X, Y, Z, a, and b), whereas <code>[w-B]</code> is invalid because w comes after B in ASCII order:</p>
+<pre><code class="language-bash">darkstar:~$ ls 1[W-b] 
+1W 1X 1Y 1Z 1a 1b 
+darkstar:~$ ls 1[w-B] 
+/bin/ls: cannot access 1[b-W]: No such file or directory
+</code></pre>
+<p>In the second example, because <code>[w-B]</code> is an invalid range (since w has a higher ASCII value than B), bash fails to expand the wildcard pattern and treats <code>1[w-B]</code> as a literal filename. Since no file with that exact name exists, ls returns an error.</p>
+<h2 id="55-input-and-output-redirection">5.5 Input and Output Redirection</h2>
+<p>One of the defining features of Linux and UNIX-like operating systems is the availability of many small, specialized applications and the ability to chain them together to build complex systems. This modularity is achieved by redirecting the output of one program to a file or another program, or by drawing input from an external file or stream.</p>
+<p>By default, every command in <code>bash</code> interacts with three standard data channels known as <strong>file descriptors</strong>:
+* <strong><code>0</code> (stdin)</strong> — Standard Input (keyboard input by default)
+* <strong><code>1</code> (stdout)</strong> — Standard Output (terminal display by default)
+* <strong><code>2</code> (stderr)</strong> — Standard Error (error messages displayed on screen)</p>
+<p><strong>Redirecting Standard Output (<code>&gt;</code> and <code>&gt;&gt;</code>)</strong></p>
+<pre><code class="language-bash">darkstar:~$ echo foo 
+foo 
+darkstar:~$ echo foo &gt; /tmp/bar 
+darkstar:~$ cat /tmp/bar 
+foo
+</code></pre>
+<p>If you want to preserve existing content and append new lines to the end of the file instead, use the <code>&gt;&gt;</code> operator:</p>
+<pre><code class="language-bash">darkstar:~$ echo foo2 &gt;&gt; /tmp/bar 
+darkstar:~$ cat /tmp/bar 
+foo 
+foo2
+</code></pre>
+<p><strong>Redirecting Standard Error (2&gt;)</strong></p>
+<p>Error messages are sent to standard error (stderr) rather than standard output (stdout). To redirect error messages to a file, specify file descriptor <code>2</code> before the redirection symbol (<code>2&gt;</code>):</p>
+<pre><code class="language-bash">darkstar:~$ rm bar 
+rm: cannot remove 'bar': No such file or directory 
+
+darkstar:~$ rm bar 2&gt; /tmp/err.log 
+darkstar:~$ cat /tmp/err.log 
+rm: cannot remove 'bar': No such file or directory
+</code></pre>
+<blockquote>
+<p>Note: Since stdout is descriptor 1, 1&gt; is functionally identical to &gt;. You can also redirect both stdout and stderr into the same file using &amp;&gt; (or 2&gt;&amp;1).</p>
+</blockquote>
+<p><strong>Redirecting Standard Input (&lt;)</strong></p>
+<p>You can instruct a program to read its input directly from a file instead of waiting for keyboard input using the <code>&lt;</code> operator:</p>
+<pre><code class="language-bash">darkstar:~$ fromdos &lt; dosfile.txt
+</code></pre>
+<p><strong>Pipelines (|)</strong></p>
+<p>Perhaps the most powerful feature of <code>bash</code> is the pipe operator (<code>|</code>). A pipeline connects the standard output of one command directly into the standard input of another, enabling you to combine utilities seamlessly:</p>
+<pre><code class="language-bash">darkstar:~$ ps auxw | grep getty
+root      1500  0.0  0.0   5616  3288 tty1     Ss+  out27   0:00 /sbin/agetty --noclear 38400 tty1 linux
+root      1501  0.0  0.0   5616  3308 tty2     Ss+  out27   0:00 /sbin/agetty 38400 tty2 linux
+root      1502  0.0  0.0   5616  3308 tty3     Ss+  out27   0:00 /sbin/agetty 38400 tty3 linux
+root      1503  0.0  0.0   5616  3380 tty4     Ss+  out27   0:00 /sbin/agetty 38400 tty4 linux
+root      1504  0.0  0.0   5616  3312 tty5     Ss+  out27   0:00 /sbin/agetty 38400 tty5 linux
+root      1505  0.0  0.0   5616  3464 tty6     Ss+  out27   0:00 /sbin/agetty 38400 tty6 linux
+</code></pre>
+<p>In this example, <code>ps aux</code> lists all running processes on the system, and the pipe passes that text output directly to <code>grep getty</code>, which filters and displays only the lines matching "getty".</p>
+<h2 id="56-task-management">5.6 Task Management</h2>
+<p><code>bash</code> provides robust task management features, allowing you to suspend, resume, and manage multiple running programs from a single terminal session. This enables you to temporarily pause a process, return to the shell prompt to perform other work, and resume the paused task later—either in the foreground or in the background.</p>
+<p>Suspending Tasks (<kbd>Ctrl</kbd>+<kbd>Z</kbd> and <code>jobs</code>)</p>
+<p>Pressing <kbd>Ctrl</kbd>+<kbd>Z</kbd> sends a signal to the active process, pausing it and returning you to the shell prompt. You can suspend multiple applications indefinitely.</p>
+<p>To view all currently suspended or backgrounded tasks, use the <code>jobs</code> built-in command:</p>
+<pre><code class="language-bash">darkstar:~$ jobs 
+[1]- Stopped vi TODO 
+[2]+ Stopped vi chapter_05.xml
+</code></pre>
+<p>In the output above:
+- The number in brackets (<code>[1]</code>, <code>[2]</code>) represents the Job ID.
+- The plus sign (<code>+</code>) indicates the current (most recently suspended) job.
+- The minus sign (<code>-</code>) indicates the previous job.</p>
+<p><strong>Foregrounding Tasks (fg)</strong></p>
+<p>To resume a suspended process in the foreground, use the <code>fg</code> command. Running <code>fg</code> without any arguments resumes the current job (marked with +). To bring a specific job back, pass its Job ID (e.g., <code>fg 1</code> or <code>fg %1</code>):</p>
+<pre><code class="language-bash">darkstar:~$ fg 
+# Resumes job [2] (&quot;vi chapter_05.xml&quot;)
+
+darkstar:~$ fg 1 
+# Resumes job [1] (&quot;vi TODO&quot;)
+
+</code></pre>
+<p><strong>Backgrounding Tasks (<code>bg</code> and <code>&amp;</code>)</strong></p>
+<p>If you want a suspended command to continue executing in the background without taking over your terminal prompt (useful for long-running scripts, downloads, or compilations), use the <code>bg</code> command:</p>
+<pre><code class="language-bash">darkstar:~\$ bg 1
+[1]+ vi TODO &amp;
+</code></pre>
+<blockquote>
+<p>Tip: You can also launch a command directly in the background from the start by appending an ampersand (<code>&amp;</code>) to the end of the command line (e.g., <code>command &amp;</code>).</p>
+</blockquote>
+<h2 id="57-terminals">5.7 Terminals</h2>
+<p>Slackware Linux and other UNIX-like operating systems allow users to interact with them in many ways, but the most common—and arguably the most useful—is the terminal. In the past, terminals were physical keyboards and monitors connected to a mainframe or server via serial cables. Today, however, most terminals are virtual; they exist purely in software, eliminating the need for expensive dedicated hardware.</p>
+<p>The most basic virtual terminals in Slackware are managed by <code>agetty</code>. By default, Slackware runs six virtual console instances (<code>tty1</code> through <code>tty6</code>), allowing local users to log in and run commands simultaneously. You can switch between these text-based consoles using the <kbd>Alt</kbd>+<kbd>F1</kbd> through <kbd>F6</kbd> key combinations (or <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F1</kbd>–<kbd>F6</kbd> if you are currently inside a graphical session). This multi-console capability is particularly useful on headless servers or for running separate tasks under different user accounts.</p>
+<p>On desktop and laptop workstations where a graphical interface (<code>X</code>) is running, users typically rely on graphical terminal emulators. Slackware includes several options, such as KDE's <code>konsole</code>, XFCE's <code>Terminal</code>, and the classic <code>xterm</code>. These can usually be launched from your desktop environment's menu (often listed under a "System" or "Utilities" submenu). Opening any of these applications creates a new terminal window that automatically starts your default shell (<code>bash</code>).</p>
+<h2 id="58-customization">5.8 Customization</h2>
+<p>By now, you should be fairly familiar with <code>bash</code>, and you may have even noticed some seemingly odd behavior. For example, when you log in at a text console, you are presented with a prompt that looks like this:</p>
+<pre><code class="language-bash">brusso@darkstar:~$
+</code></pre>
+<p>However, inside certain terminal windows, you might see a much less informative prompt:</p>
+<pre><code class="language-bash">bash-3.1$
+</code></pre>
+<p>This variation occurs because different types of shell sessions read different configuration files upon startup:</p>
+<ul>
+<li><strong>Login Shells</strong>: Executed when you log into the system (e.g., at the console prompt or via SSH). A login shell reads <code>/etc/profile</code> first for global settings, followed by the user's <code>~/.bash_profile</code>.</li>
+<li><strong>Interactive Non-Login Shells</strong>: Launched when you open a terminal window inside a graphical desktop environment. An interactive shell reads <code>~/.bashrc</code> instead.</li>
+</ul>
+<p>This distinction allows power users to fine-tune environment behavior, but it can confuse new users who want a consistent environment everywhere. To unify your settings, you can edit your <code>~/.bashrc</code> file to automatically source your login profile:</p>
+<pre><code class="language-bash">#~/.bashrc 
+. /etc/profile 
+. ~/.bash_profile
+</code></pre>
+<p>With this configuration in place, both login and interactive shells will share identical settings. From then on, you only need to edit <code>~/.bash_profile</code> for personal shell customizations and <code>/etc/profile</code> for system-wide changes.</p>
+<p><strong>Configuring the Prompt (PS1)</strong></p>
+<p>The appearance of your <code>bash</code> prompt is controlled by the <code>PS1</code> environment variable. By default, Slackware defines <code>PS1</code> as follows:</p>
+<pre><code class="language-bash">darkstar:~$ echo $PS1 
+\u@\h:\w\$
+</code></pre>
+<p>Every literal character in <code>PS1</code> is displayed as-is, while characters preceded by a backslash (<code>\</code>) are interpreted as special escape sequences:</p>
+<ul>
+<li><strong>\u</strong> — The current username</li>
+<li><strong>\h</strong> — The hostname up to the first dot</li>
+<li><strong>\H</strong> — The full hostname</li>
+<li><strong>\w</strong> — The current working directory (with $HOME abbreviated as ~)</li>
+<li><strong>\$</strong> — Displays # if the current user is root, or $ for a standard user</li>
+<li><strong>\d</strong> — The current date (e.g., "Wed Jan 14")</li>
+<li><strong>\@</strong> — The current time in 12-hour AM/PM format</li>
+<li><strong>\n</strong> — Inserts a newline</li>
+<li><strong>\j</strong> — The number of background jobs currently managed by the shell</li>
+<li><strong>\l</strong> — The basename of the shell's terminal device (e.g., 1 for tty1 or pts/0)</li>
+</ul>
+<p>Here are two examples of custom multi-line prompts and the <code>PS1</code> values used to create them:</p>
+<pre><code class="language-bash">brusso@darkstar:~$ echo $PS1 
+\u@\h:\w\$
+</code></pre>
+<p>For comprehensive guidance on creating advanced prompt layouts—including adding ANSI color codes—refer to the documentation in <code>/usr/doc/Linux-HOWTOs/Bash-Prompt-HOWTO</code>.</p>
+<h2 id="59-another-words-about-shell">5.9 Another words about Shell</h2>
+<p>The shell is far more than a simple command-line interface—it is an indispensable Swiss Army knife for system administration. Throughout this chapter, we have seen how features like environment variables, wildcards, I/O redirection, pipelines, and job control transform routine terminal operations into powerful, streamlined workflows.</p>
+<p>Beyond executing standalone commands, the shell enables you to automate complex tasks, build customized system maintenance scripts, and manage your Slackware environment with total control. Mastering <code>bash</code> is one of the most rewarding investments you can make in your Linux journey. We strongly encourage you to keep exploring, writing your own shell scripts, and discovering new ways to elevate your productivity.</p></section><nav class="chapter-nav" aria-label="Chapter navigation"><a href="chapter_04.html">&larr; Previous</a><a href="index.html">Main Menu</a><a href="chapter_06.html">Next &rarr;</a></nav></main>
+</body>
+</html>

@@ -53,9 +53,42 @@ class BuildBookTest(unittest.TestCase):
     def test_cli_flags_parse_html_and_pdf_modes(self):
         html_args = build_book.parse_args(["--html"])
         pdf_args = build_book.parse_args(["--pdf"])
+        split_args = build_book.parse_args(["--split-html"])
+        epub_args = build_book.parse_args(["--epub"])
 
         self.assertEqual(html_args.output_format, "html")
         self.assertEqual(pdf_args.output_format, "pdf")
+        self.assertEqual(split_args.output_format, "split-html")
+        self.assertEqual(epub_args.output_format, "epub")
+
+    def test_generate_split_html_has_menu_and_chapter_navigation(self):
+        repo_root = Path(build_book.__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as tmpdir:
+            output_dir = Path(tmpdir) / "split"
+            pages = build_book.generate_split_html(repo_root / "src-book", output_dir)
+
+            self.assertGreater(len(pages), 1)
+            self.assertTrue((output_dir / "index.html").exists())
+            chapter_html = (output_dir / "chapter_01.html").read_text(encoding="utf-8")
+            self.assertIn("Previous", chapter_html)
+            self.assertIn("Next", chapter_html)
+            self.assertIn("Main Menu", chapter_html)
+
+    def test_export_epub_creates_valid_container_files(self):
+        import zipfile
+
+        repo_root = Path(build_book.__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as tmpdir:
+            epub_path = Path(tmpdir) / "book.epub"
+            build_book.export_epub(repo_root / "src-book", epub_path)
+
+            self.assertTrue(epub_path.exists())
+            with zipfile.ZipFile(epub_path) as epub:
+                names = set(epub.namelist())
+                self.assertIn("mimetype", names)
+                self.assertIn("META-INF/container.xml", names)
+                self.assertIn("OEBPS/content.opf", names)
+                self.assertIn("OEBPS/nav.xhtml", names)
 
 
 if __name__ == "__main__":

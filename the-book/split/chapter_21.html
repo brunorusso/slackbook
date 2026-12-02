@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>21. SlackBuilds.org and Custom Software Building</title>
+  <style>
+    :root { --page-bg: #faf8f4; --panel-bg: #ffffff; --border: #d8d3c6; --text: #1f2933; --accent: #005a9c; --code-bg: #f3f4f6; }
+    body { margin: 0; background: var(--page-bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.7; }
+    main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .book-section, .book-menu { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem 1.5rem 2rem; }
+    .book-section img { max-width: 100%; height: auto; display: block; margin: 1rem auto; }
+    .book-section pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid var(--border); padding: 0.55rem; }
+    .chapter-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+    .chapter-nav a { color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 0.9rem; }
+    .chapter-nav a:hover { background: #eef6fb; }
+</style>
+</head>
+<body>
+  <main><section id="chapter_21" class="book-section"><h1 id="21-slackbuildsorg-and-custom-software-building">21. SlackBuilds.org and Custom Software Building</h1>
+<p>While official Slackware releases include a comprehensive selection of applications, libraries, desktop environments, and server utilities, users frequently require third-party software not included in the core distribution. On many other Linux distributions, installing third-party software involves adding pre-compiled binary repositories or running automated package helpers.</p>
+<p>Slackware takes a community-driven approach. To maintain transparency, system stability, and total administrative control, the Slackware community relies on <strong>SlackBuilds.org (SBo)</strong>—the official community repository of build scripts.</p>
+<p>Instead of hosting pre-compiled binary packages, SlackBuilds.org provides audited, standardized shell scripts (<code>.SlackBuild</code>) and metadata files that automate the compilation of upstream source code into native Slackware packages (<code>.txz</code>).</p>
+<p>This chapter covers the inner mechanics of SlackBuilds.org, the structure of build script archives, manual step-by-step compilation workflows, dependency management strategies, automated build helpers like <code>sbopkg</code>, and guidelines for authoring custom SlackBuilds.</p>
+<h2 id="211-introduction-to-slackbuildsorg">21.1 Introduction to SlackBuilds.org</h2>
+<p>Founded to provide a safe, organized, and standardized repository for third-party software, <strong>SlackBuilds.org (SBo)</strong> serves as the recognized community repository for Slackware Linux.</p>
+<p>Rather than distributing pre-compiled binary files, SlackBuilds.org hosts light, plain-text build projects. Each project contains the instructions necessary to download upstream source code, compile it on your local system, and package the output into a clean, trackable <code>.txz</code> file compatible with Slackware's native <code>pkgtools</code> (<code>installpkg</code>, <code>removepkg</code>, <code>upgradepkg</code>).</p>
+<h3 id="core-design-philosophy">Core Design Philosophy</h3>
+<p>The SlackBuilds.org project adheres strictly to Slackware's core philosophy:</p>
+<ul>
+<li><strong>No Pre-Compiled Binaries:</strong> All software is built from pristine upstream source code directly on the target machine. This ensures binaries are compiled against your system's exact library versions.</li>
+<li><strong>Full Package Management Integration:</strong> Software built via SBo is registered in <code>/var/log/packages/</code>, ensuring clean uninstallation and version tracking.</li>
+<li><strong>No Unsolicited Modifications:</strong> Build scripts avoid patching upstream source code unless necessary to fix compilation errors or adhere to standard Slackware filesystem hierarchy guidelines (<code>/usr</code>, <code>/usr/lib64</code>, <code>/etc</code>).</li>
+<li><strong>Explicit Administrative Control:</strong> Dependency resolution is transparent. While scripts document prerequisites, the administrator retains complete control over what gets compiled and installed.</li>
+</ul>
+<h2 id="212-anatomizing-a-slackbuild-package-archive">21.2 Anatomizing a SlackBuild Package Archive</h2>
+<p>When you download a package project from SlackBuilds.org, you receive a compressed archive (e.g., <code>application.tar.gz</code>). Unpacking this archive reveals a directory containing a standardized set of plain-text files:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Purpose &amp; Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>appName.SlackBuild</code></strong></td>
+<td style="text-align: left;">The main executable shell script that automates unpacking, configuring, compiling, staging, and archiving the application into a <code>.txz</code> package.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>appName.info</code></strong></td>
+<td style="text-align: left;">Plain-text metadata file containing package variables, upstream download URLs, MD5 checksums, maintainer contact info, and direct dependencies.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>slack-desc</code></strong></td>
+<td style="text-align: left;">Formatted 11-line package description file required by <code>installpkg</code> and recorded in <code>/var/log/packages/</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>README</code></strong></td>
+<td style="text-align: left;">Critical documentation detailing build prerequisites, optional compile-time flags, group/user requirements, and post-installation setup instructions.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Patch/Extra files</em></td>
+<td style="text-align: left;">Optional auxiliary files such as <code>.patch</code> bug fixes, custom <code>.desktop</code> menu shortcuts, or default configuration templates.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2121-the-metadata-file-appnameinfo">21.2.1 The Metadata File (<code>appName.info</code>)</h3>
+<p>The <code>.info</code> file provides machine-readable metadata used by build helpers and system administrators. Key metadata variables include:</p>
+<ul>
+<li><strong><code>PRGNAM</code>:</strong> The official program name (must match the script directory name).</li>
+<li><strong><code>VERSION</code>:</strong> The exact version of the upstream source package.</li>
+<li><strong><code>DOWNLOAD</code> / <code>DOWNLOAD_x86_64</code>:</strong> Direct HTTP or FTP URLs pointing to the upstream source code tarball.</li>
+<li><strong><code>MD5SUM</code> / <code>MD5SUM_x86_64</code>:</strong> Cryptographic MD5 checksums used to verify the integrity of the downloaded source code before compilation begins.</li>
+<li><strong><code>REQUIRES</code>:</strong> A space-separated list of direct prerequisite SlackBuild packages that must be installed on the system before building this script.</li>
+<li><strong><code>MAINTAINER</code> &amp; <code>EMAIL</code>:</strong> Contact details of the community volunteer responsible for testing and updating the script.</li>
+</ul>
+<h3 id="2122-the-build-script-appnameslackbuild">21.2.2 The Build Script (<code>appName.SlackBuild</code>)</h3>
+<p>The <code>.SlackBuild</code> file is an executable Bourne shell script. When executed by the system administrator, it carries out the following automated build steps:</p>
+<ol>
+<li><strong>Environment Initialization:</strong> Defines compiler flags (<code>CFLAGS</code>, <code>CXXFLAGS</code>), architecture detection (<code>x86_64</code>), and directory variables (<code>TMP=/tmp/SBo</code>, <code>PKG=/tmp/SBo/package-appName</code>).</li>
+<li><strong>Directory Cleanup:</strong> Prepares a clean build folder in <code>/tmp/SBo/</code>.</li>
+<li><strong>Source Unpacking:</strong> Extracts the upstream source archive into the temporary directory and enters the source tree.</li>
+<li><strong>Permissions Standardization:</strong> Normalizes file ownerships and permissions to safe defaults.</li>
+<li><strong>Compilation (<code>configure</code> &amp; <code>make</code>):</strong> Runs the build tools (such as <code>./configure</code>, <code>cmake</code>, or <code>meson</code>) using standard Slackware paths (<code>--prefix=/usr</code>, <code>--libdir=/usr/lib64</code>, <code>--sysconfdir=/etc</code>).</li>
+<li><strong>Staging (<code>make install</code>):</strong> Installs the compiled binaries, libraries, man pages, and documentation into the temporary staging directory (<code>$PKG</code>).</li>
+<li><strong>Optimization &amp; Compression:</strong> Strips debugging symbols from binaries/libraries to reduce file size, compresses man pages with <code>gzip</code>, and places documentation files (<code>README</code>, <code>LICENSE</code>, <code>NEWS</code>) in <code>/usr/doc/appName-version/</code>.</li>
+<li><strong>Package Creation (<code>makepkg</code>):</strong> Copies <code>slack-desc</code> into <code>$PKG/install/slack-desc</code> and executes <code>makepkg</code> to generate the final <code>.txz</code> package in the target directory (defaults to <code>/tmp</code>).</li>
+</ol>
+<h3 id="2123-the-description-file-slack-desc">21.2.3 The Description File (<code>slack-desc</code>)</h3>
+<p>Slackware's package tools require a formatted 11-line description file named <code>slack-desc</code>. Each descriptive line begins with the program name followed by a colon, providing a brief summary of the application's functionality and a link to its homepage.</p>
+<p>See a example</p>
+<pre><code class="language-text"># HOW TO EDIT THIS FILE:
+# The &quot;handy ruler&quot; below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+            |-----handy-ruler------------------------------------------------------|
+TriliumNotes: TriliumNotes (organize your thoughts)
+TriliumNotes:
+TriliumNotes: Trilium is an open-source solution for note-taking and organizing a 
+TriliumNotes: personal knowledge base. Use it locally on your desktop, or sync it 
+TriliumNotes: with your self-hosted server to keep your notes everywhere you go.
+TriliumNotes:
+TriliumNotes:
+TriliumNotes: Homepage: https://triliumnotes.org/
+TriliumNotes:
+TriliumNotes:
+TriliumNotes:
+</code></pre>
+<h2 id="213-building-software-manually-with-slackbuilds">21.3 Building Software Manually with SlackBuilds</h2>
+<p>Building software manually using SlackBuilds.org scripts is straightforward and requires no third-party build tools beyond standard Slackware development package series (<code>d/</code>).</p>
+<h3 id="step-by-step-manual-build-workflow">Step-by-Step Manual Build Workflow</h3>
+<ol>
+<li><strong>Locate and Download the Script Archive:</strong> Search for the desired package on SlackBuilds.org, selecting your Slackware release version (such as <code>15.0</code> or above). Download the script archive (<code>libmd.tar.xz</code>).</li>
+<li><strong>Extract the Script Archive:</strong> Unpack the archive with <code>tar -xzvf libmd.tar.gz</code> and enter the project folder <code>cd libmd/</code>.</li>
+<li><strong>Download Upstream Source Code:</strong> Inspect <code>libmd.info</code> to find the exact download URL, then download the source tarball directly into the <code>libmd/</code> directory.</li>
+<li><strong>Inspect <code>README</code> and Prerequisites:</strong> Read the <code>README</code> file with <code>cat README</code> to check for required build options or dependencies.</li>
+<li><strong>Execute the Build Script:</strong> Ensure <code>libmd.SlackBuild</code> is executable and run <code>./foo.SlackBuild</code> as superuser. Upon successful compilation, the script outputs the location of the generated package in <code>/tmp/</code>.</li>
+<li><strong>Install the Generated Package:</strong> Install the newly created package using <code>installpkg /tmp/libmd-1.1.0-x86_64-1_SBo.txz</code>.</li>
+</ol>
+<pre><code class="language-bash">darkstar:~# tar xzvf libmd.tar.gz 
+darkstar:~# cd libmd
+darkstar:~# cat libmd.info 
+PRGNAM=&quot;libmd&quot;
+VERSION=&quot;1.1.0&quot;
+HOMEPAGE=&quot;https://www.hadrons.org/software/libmd/&quot;
+DOWNLOAD=&quot;https://archive.hadrons.org/software/libmd/libmd-1.1.0.tar.xz&quot;
+MD5SUM=&quot;b2a0650c78d92c7a9632a2a3cdd4f6a6&quot;
+DOWNLOAD_x86_64=&quot;&quot;
+MD5SUM_x86_64=&quot;&quot;
+REQUIRES=&quot;&quot;
+MAINTAINER=&quot;Matteo Bernardini&quot;
+EMAIL=&quot;ponce@slackbuilds.org&quot;
+
+darkstar:~# wget https://archive.hadrons.org/software/libmd/libmd-1.1.0.tar.xz
+--2026-11-15 21:07:08--  https://archive.hadrons.org/software/libmd/libmd-1.1.0.tar.xz
+Resolvendo archive.hadrons.org (archive.hadrons.org)... 84.121.133.206
+Conectando-se a archive.hadrons.org (archive.hadrons.org)|84.121.133.206|:443... conectado.
+A requisição HTTP foi enviada, aguardando resposta... 200 OK
+Tamanho: 271228 (265K) [application/x-xz]
+Salvando em: “libmd-1.1.0.tar.xz”
+
+libmd-1.1.0.tar.xz                              100%[====================================================================================================&gt;] 264,87K   288KB/s    em 0,9s    
+
+2026-11-15 21:07:09 (288 KB/s) - “libmd-1.1.0.tar.xz” salvo [271228/271228]
+
+darkstar:~# ./libmd.SlackBuild
+libmd-1.1.0/
+libmd-1.1.0/get-version
+libmd-1.1.0/build-aux/
+libmd-1.1.0/build-aux/missing
+libmd-1.1.0/build-aux/compile
+libmd-1.1.0/build-aux/test-driver
+libmd-1.1.0/build-aux/depcomp
+libmd-1.1.0/build-aux/ar-lib
+libmd-1.1.0/build-aux/ltmain.sh
+libmd-1.1.0/build-aux/config.guess
+libmd-1.1.0/build-aux/config.sub
+libmd-1.1.0/build-aux/install-sh
+libmd-1.1.0/README
+... some lines ...
+... some lines ...
+... some lines ...
+usr/man/man3/rmd160.3.gz
+usr/man/man3/sha1.3.gz
+usr/man/man3/sha2.3.gz
+usr/man/man7/
+usr/man/man7/libmd.7.gz
+
+Slackware package /tmp/libmd-1.1.0-x86_64-1_SBo.tgz created.
+
+darkstar:~# installpkg /tmp/libmd-1.1.0-x86_64-1_SBo.tgz 
+</code></pre>
+<h2 id="214-managing-dependencies-and-custom-build-options">21.4 Managing Dependencies and Custom Build Options</h2>
+<h3 id="2141-handling-dependency-chains">21.4.1 Handling Dependency Chains</h3>
+<p>Slackware deliberately does not resolve dependencies automatically. When a SlackBuild lists packages in its <code>REQUIRES</code> metadata, you must compile and install those prerequisites <strong>first</strong>, starting from the deepest dependency up to the main application.</p>
+<p>For example, if <code>foo</code> requires <code>libbar</code>, and <code>libbar</code> requires <code>dependency-baz</code>:</p>
+<ol>
+<li>Download, build, and install <code>dependency-baz</code>.</li>
+<li>Download, build, and install <code>libbar</code>.</li>
+<li>Download, build, and install <code>foo</code>.</li>
+</ol>
+<p>Building out of order will result in missing header or library errors during compilation.</p>
+<h3 id="2142-passing-environment-variables-and-build-flags">21.4.2 Passing Environment Variables and Build Flags</h3>
+<p>Many SlackBuild scripts accept optional environment variables to customize build features (e.g., enabling GTK3, Python support, or specific audio drivers). These optional parameters are documented in the <code>README</code> file.</p>
+<p>Pass variables directly on the command line prior to running the script:</p>
+<pre><code class="language-bash">darkstar:~/foo# ENABLE_GTK3=yes PYTHON3=yes ./foo.SlackBuild
+</code></pre>
+<h4 id="customizing-target-output-and-tag-suffixes">Customizing Target Output and Tag Suffixes</h4>
+<p>By default, SBo packages are placed in <code>/tmp</code> with a build tag suffix of <code>_SBo</code>. You can customize these defaults using environment variables:</p>
+<ul>
+<li><strong><code>OUTPUT</code>:</strong> Sets an alternate output directory (e.g., <code>OUTPUT=/usr/packages</code>).</li>
+<li><strong><code>TAG</code>:</strong> Sets a custom build tag suffix (e.g., <code>TAG=_custom</code>).</li>
+</ul>
+<pre><code class="language-bash">darkstar:~/foo# OUTPUT=/usr/packages TAG=_custom ./foo.SlackBuild
+</code></pre>
+<h2 id="215-automated-build-helpers-sbopkg">21.5 Automated Build Helpers: <code>sbopkg</code></h2>
+<p>While manual compilation offers complete transparency, managing multiple third-party packages and complex dependency chains manually can become labor-intensive.</p>
+<p><code>sbopkg</code> is the primary community-developed, terminal-based package helper for SlackBuilds.org. It automates synchronizing the SBo repository tree, downloading source tarballs, building queue files, and installing finished packages.</p>
+<h3 id="2151-installing-and-synchronizing-sbopkg">21.5.1 Installing and Synchronizing <code>sbopkg</code></h3>
+<p>Install <code>sbopkg</code> using <code>installpkg</code>, then synchronize its local index with the remote SlackBuilds.org repository:</p>
+<pre><code class="language-bash">darkstar:~# wget https://github.com/sbopkg/sbopkg/releases/download/0.38.3/sbopkg-0.38.3-noarch-1_wsr.tgz
+darkstar:~# installpkg sbopkg-0.38.3-noarch-1_ws.txz
+darkstar:~# sbopkg -r
+</code></pre>
+<blockquote>
+<p>Note: To check the latest version about sbopkg visit: https://www.sbopkg.org/index.php</p>
+</blockquote>
+<p>Running <code>sbopkg -r</code> clones or updates the SBo tree into <code>/var/lib/sbopkg/SBo/15.0/</code>.</p>
+<h3 id="2152-essential-sbopkg-commands">21.5.2 Essential <code>sbopkg</code> Commands</h3>
+<p><code>sbopkg</code> can be run interactively via an <code>ncurses</code> menu or directly from the command line:</p>
+<ul>
+<li><strong>Search for a package (<code>-s</code>):</strong> <code>sbopkg -s foo</code></li>
+<li><strong>Inspect package info and README (<code>-i</code>):</strong> <code>sbopkg -i foo</code></li>
+<li><strong>Build and install a package (<code>-b</code>):</strong> <code>sbopkg -b foo</code></li>
+<li><strong>Process a dependency queue file (<code>-k</code>):</strong> <code>sbopkg -k foo.sqf</code></li>
+</ul>
+<blockquote>
+<p><strong>Note:</strong> Even when using <code>sbopkg</code>, always review the <code>README</code> files for queued packages to check for required group/user additions or post-install steps.</p>
+</blockquote>
+<pre><code class="language-bash">darkstar:~#  sbopkg -b awstats
+
+###########################################
+       New queue process started on:
+       dom 15 nov 2026 21:14:55 -03
+###########################################
+
++++++++++++++++++++++++++++++++++++++++++++
+PRE-CHECK LOG
+Using the SBo repository for Slackware 15.0
+Queue Process:  Download and build
+
+awstats:
+  Checking GPG for awstats.tar.gz ... OK
+  Processing awstats 8.0-1
+  Using original .info file
+  Using original SlackBuild file
+  No build options selected.
+
++++++++++++++++++++++++++++++++++++++++++++
+
+Pre-check complete.
+
+Do you wish to proceed based on the search results above? Packages not
+found will be skipped during the process.
+
+(P)roceed or (Q)uit?: P
+</code></pre>
+<p>The installation process is started. After some seconds, the result:</p>
+<pre><code class="language-text">Slackware package /tmp/sbopkg.3GT9ex/sbopkg-sbooutputdir/awstats-8.0-noarch-1_SBo.tgz created.
+
+Done building package for awstats.
+Built package: awstats-8.0-noarch-1_SBo.tgz
+
++++++++++++++++++++++++++++++++++++++++++++
+SUMMARY LOG
+Using the SBo repository for Slackware 15.0
+Queue Process:  Download and build
+
+awstats:
+  MD5SUM check for awstats-8.0.tar.gz ... OK
+  Building package awstats-8.0-noarch-1_SBo.tgz ... OK
+
++++++++++++++++++++++++++++++++++++++++++++
+
+###########################################
+          Queue process complete!
+###########################################
+
+</code></pre>
+<h2 id="216-authoring-and-submitting-custom-slackbuilds">21.6 Authoring and Submitting Custom SlackBuilds</h2>
+<p>For system administrators and package maintainers who wish to submit new scripts to SlackBuilds.org or maintain local custom software, SBo enforces strict packaging guidelines to maintain repository quality.</p>
+<h3 id="2161-submission-guidelines-checklist">21.6.1 Submission Guidelines Checklist</h3>
+<p>Submissions to SlackBuilds.org must meet the following technical criteria:</p>
+<ol>
+<li><strong>Pristine Upstream Archives:</strong> Build scripts must fetch untouched upstream source tarballs (<code>.tar.gz</code>, <code>.tar.xz</code>, <code>.tgz</code>). Distributing repackaged or modified binaries is prohibited.</li>
+<li><strong>Architecture Flexibility:</strong> Scripts must support 32-bit (<code>i586</code>/<code>i686</code>) and 64-bit (<code>x86_64</code>) architectures using standard library suffix detection (<code>LIBDIRSUFFIX="64"</code>).</li>
+<li><strong>Clean Staging (<code>PKG</code>):</strong> Software must be staged inside <code>$PKG</code> (<code>/tmp/SBo/package-PRGNAM</code>) during <code>make install</code> and never directly onto the host root filesystem.</li>
+<li><strong>Standard Documentation Path:</strong> Documentation must be installed under <code>/usr/doc/$PRGNAM-$VERSION/</code>.</li>
+<li><strong>Relative Symbolic Links:</strong> Symlinks inside <code>$PKG</code> must be relative links, or generated dynamically in <code>install/doinst.sh</code> via <code>makepkg -l y -c n</code>.</li>
+<li><strong>Valid Cryptographic Hashes:</strong> Every source file listed in <code>.info</code> must include an accurate MD5 checksum.</li>
+</ol>
+<p>By leveraging SlackBuilds.org and mastering custom build script techniques, Slackware system administrators can expand their software library while maintaining a clean, fully logged, and transparent operating system.</p></section><nav class="chapter-nav" aria-label="Chapter navigation"><a href="chapter_20.html">&larr; Previous</a><a href="index.html">Main Menu</a><a href="chapter_22.html">Next &rarr;</a></nav></main>
+</body>
+</html>

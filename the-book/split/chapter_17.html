@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>17. Package Management</title>
+  <style>
+    :root { --page-bg: #faf8f4; --panel-bg: #ffffff; --border: #d8d3c6; --text: #1f2933; --accent: #005a9c; --code-bg: #f3f4f6; }
+    body { margin: 0; background: var(--page-bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.7; }
+    main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .book-section, .book-menu { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem 1.5rem 2rem; }
+    .book-section img { max-width: 100%; height: auto; display: block; margin: 1rem auto; }
+    .book-section pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid var(--border); padding: 0.55rem; }
+    .chapter-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+    .chapter-nav a { color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 0.9rem; }
+    .chapter-nav a:hover { background: #eef6fb; }
+</style>
+</head>
+<body>
+  <main><section id="chapter_17" class="book-section"><h1 id="17-package-management">17. Package Management</h1>
+<p>Package management is an essential component of any Linux distribution. Every piece of software included in Slackware, along with many third-party applications, is distributed as source code that can be compiled from scratch. However, building thousands of distinct applications and libraries manually is both tedious and time-consuming. </p>
+<p>For this reason, most users prefer installing pre-compiled software packages. In fact, during the Slackware installation process, the <code>setup</code> utility relies heavily on native package management tools to unpack and configure the core system. </p>
+<p>It is worth noting a crucial distinction that is frequently misunderstood: Slackware <strong>does</strong> have a complete package management system, but it <strong>does not</strong> include automatic dependency resolution. Rather than automatically resolving and downloading missing library dependencies, Slackware's package tools deliberately trade automated dependency tracking for simplicity, transparency, and total administrative control.</p>
+<p>This chapter explores the foundational tools and techniques used to install, upgrade, remove, and manage packages on a Slackware system.</p>
+<h2 id="171-pkgtool">17.1 pkgtool</h2>
+<p>The simplest way to perform basic package management and system maintenance tasks is to invoke <code>pkgtool</code>, a menu-driven front-end interface built on <code>ncurses</code>. </p>
+<p><code>pkgtool</code> provides an intuitive text-based interface that allows you to perform several key tasks:</p>
+<ul>
+<li><strong>Current:</strong> Install packages from the current directory.</li>
+<li><strong>Other:</strong> Install packages from a specified directory.</li>
+<li><strong>Remove:</strong> Remove packages that are currently installed on the system.</li>
+<li><strong>View:</strong> View the list of files contained inside a package.</li>
+<li><strong>Setup:</strong> Re-run Slackware installation configuration scripts.</li>
+<li><strong>Exit:</strong> Exit the utility.</li>
+</ul>
+<p><img alt="image" src="img/pkgtool.png"></p>
+<p>While <code>pkgtool</code> is ideal for quick, interactive administration, dedicated command-line utilities are better suited for advanced tasks, scripting, and batch operations.</p>
+<h2 id="172-installing-removing-and-upgrading-packages">17.2 Installing, Removing, and Upgrading Packages</h2>
+<p>While <code>pkgtool</code> scores points for interactive convenience, command-line package management utilities are far more versatile for day-to-day administration, batch tasks, and scripting. </p>
+<p>Slackware relies on five core command-line tools: <code>makepkg</code>, <code>explodepkg</code>, <code>installpkg</code>, <code>removepkg</code> and <code>upgradepkg</code>. True to Slackware's design philosophy, these tools perform explicit operations without prompting for confirmation or attempting automated dependency tracking.</p>
+<h3 id="1721-installing-packages-installpkg">17.2.1 Installing Packages (<code>installpkg</code>)</h3>
+<p>In its simplest form, <code>installpkg</code> takes one or more package filenames as arguments and unpacks them into the filesystem:</p>
+<pre><code class="language-bash">darkstar:~# installpkg rust-1.100.0-x86_64-1.txz
+Verifying package rust-1.100.0-x86_64-1.txz.
+Installing package rust-1.100.0-x86_64-1.txz [REC]:
+PACKAGE DESCRIPTION:
+# rust (a safe, concurrent, practical language)
+#
+# Rust is a curly-brace, block-structured expression language.
+# Its design is oriented toward concerns of &quot;programming in the large&quot;,
+# that is, of creating and maintaining boundaries - both abstract and
+# operational - that preserve large-system integrity, availability,
+# and concurrency.
+#
+# Homepage: https://rust-lang.org
+#
+Executing install script for rust-1.100.0-x86_64-1.txz.
+Package rust-1.100.0-x86_64-1.txz installed.
+
+</code></pre>
+<p>You can install multiple packages simultaneously using shell wildcards. For instance, to install the entire N (networking) disk series from a mounted installation directory:</p>
+<pre><code class="language-bash">darkstar:~# installpkg /mnt/cdrom/slackware64/n/*.txz
+</code></pre>
+<h4 id="17211-inspecting-installed-packages-varlogpackages">17.2.1.1 Inspecting Installed Packages (/var/log/packages)</h4>
+<p>Slackware tracks every installed package using plain-text database files located in /var/log/packages/. Listing the contents of this directory shows every installed software package along with its exact version number.</p>
+<p>To inspect the package metadata, description, and every file installed by a specific package, simply read its log entry:</p>
+<pre><code class="language-bash">darkstar:~# cat /var/log/packages/rust-1.100.0-x86_64-1
+PACKAGE NAME:     rust-1.100.0-x86_64-1
+COMPRESSED PACKAGE SIZE:     102M
+UNCOMPRESSED PACKAGE SIZE:     526M
+PACKAGE LOCATION: rust-1.100.0-x86_64-1.txz
+PACKAGE DESCRIPTION:
+rust: rust (a safe, concurrent, practical language)
+rust:
+rust: Rust is a curly-brace, block-structured expression language.
+rust: Its design is oriented toward concerns of &quot;programming in the large&quot;,
+rust: that is, of creating and maintaining boundaries - both abstract and
+rust: operational - that preserve large-system integrity, availability,
+rust: and concurrency.
+rust:
+rust: Homepage: https://rust-lang.org
+rust:
+rust:
+FILE LIST:
+./
+etc/
+etc/profile.d/
+etc/profile.d/rust_lib_src.csh.new
+etc/profile.d/rust_lib_src.sh.new
+etc/target-spec-json-schema.json
+install/
+install/doinst.sh
+install/slack-desc
+usr/
+usr/bin/
+usr/bin/cargo
+usr/bin/cargo-clippy
+usr/bin/cargo-fmt
+usr/bin/clippy-driver
+usr/bin/rust-analyzer
+usr/bin/rust-gdb
+usr/bin/rust-gdbgui
+usr/bin/rust-lldb
+usr/bin/rustc
+usr/bin/rustdoc
+... a lot of many lines...
+</code></pre>
+<p>This plain-text logging design makes package auditing extremely transparent and easy to query using standard text processing utilities like <code>grep</code> or <code>less</code>.</p>
+<h3 id="1723-removing-packages-removepkg">17.2.3 Removing Packages (removepkg)</h3>
+<p>Removing software is handled by removepkg. When invoked, removepkg checks the package database, deletes all files listed in the package log, and cleans up the package record.</p>
+<pre><code class="language-bash">darkstar:~# removepkg rust-1.100.0-x86_64-1
+Removing package: rust-1.100.0-x86_64-1
+</code></pre>
+<p>To protect system integrity during uninstallation, <code>removepkg</code> applies two safe defaults:</p>
+<ul>
+<li><strong>Shared Files</strong>: If a file is shared with another installed package, removepkg leaves it untouched.</li>
+<li><strong>Non-Empty Directories</strong>: Directories containing user-created or third-party files are preserved.</li>
+</ul>
+<p>Historical records of uninstalled software are kept in /var/log/removed_packages/ for administrative auditing.</p>
+<pre><code class="language-bash">darkstar:~# ls -l /var/log/removed_packages/rust-*
+-rw-r--r-- 1 root root  397646 nov 15 19:05 /var/log/removed_packages/rust-1.100.0-x86_64-1
+-rw-r--r-- 1 root root 2519818 nov 23  2024 /var/log/removed_packages/rust-1.58.1-x86_64-1-upgraded-2024-11-24,12:01:57
+-rw-r--r-- 1 root root 3667441 nov 24  2024 /var/log/removed_packages/rust-1.82.0-x86_64-1-upgraded-2024-12-10,21:32:51
+-rw-r--r-- 1 root root 3671233 dez 10  2024 /var/log/removed_packages/rust-1.83.0-x86_64-1-upgraded-2025-01-13,13:27:10
+-rw-r--r-- 1 root root 3708434 jan 13  2025 /var/log/removed_packages/rust-1.84.0-x86_64-1-upgraded-2025-02-03,09:26:03
+-rw-r--r-- 1 root root 3708434 fev  3  2025 /var/log/removed_packages/rust-1.84.1-x86_64-1-upgraded-2025-02-26,14:14:59
+-rw-r--r-- 1 root root 3745026 fev 26  2025 /var/log/removed_packages/rust-1.85.0-x86_64-1-upgraded-2025-04-11,10:09:21
+-rw-r--r-- 1 root root 3754540 abr 11  2025 /var/log/removed_packages/rust-1.86.0-x86_64-1-upgraded-2025-07-31,23:06:29
+-rw-r--r-- 1 root root  496866 jul 31  2025 /var/log/removed_packages/rust-1.88.0-x86_64-1-upgraded-2025-08-11,16:45:51
+-rw-r--r-- 1 root root  496866 set 19  2025 /var/log/removed_packages/rust-1.88.0-x86_64-1-upgraded-2026-05-30,08:37:12
+-rw-r--r-- 1 root root  506091 ago 11  2025 /var/log/removed_packages/rust-1.89.0-x86_64-1-upgraded-2025-09-19,21:26:16
+-rw-r--r-- 1 root root  581701 mai 30 08:37 /var/log/removed_packages/rust-1.95.0-x86_64-1-upgraded-2026-06-13,11:27:25
+-rw-r--r-- 1 root root  607730 jun 13 11:27 /var/log/removed_packages/rust-1.96.0-x86_64-1-upgraded-2026-07-16,20:03:35
+-rw-r--r-- 1 root root  731054 jul 16 20:03 /var/log/removed_packages/rust-1.97.0-x86_64-2-upgraded-2026-07-26,21:03:49
+-rw-r--r-- 1 root root  731054 jul 26 21:04 /var/log/removed_packages/rust-1.97.1-x86_64-1-upgraded-2026-08-11,10:40:20
+-rw-r--r-- 1 root root  731138 ago 11 10:40 /var/log/removed_packages/rust-1.97.1-x86_64-2-upgraded-2026-08-24,08:48:59
+-rw-r--r-- 1 root root  742267 ago 24 08:49 /var/log/removed_packages/rust-1.98.0-x86_64-1-upgraded-2026-09-06,10:52:29
+-rw-r--r-- 1 root root  742279 set  6 10:52 /var/log/removed_packages/rust-1.98.1-x86_64-1-upgraded-2026-09-13,16:51:26
+-rw-r--r-- 1 root root  742267 set 13 16:51 /var/log/removed_packages/rust-1.98.1-x86_64-2-upgraded-2026-10-03,11:05:32
+-rw-r--r-- 1 root root  728949 out  3 11:05 /var/log/removed_packages/rust-1.99.0-x86_64-1-upgraded-2026-10-07,21:49:13
+-rw-r--r-- 1 root root  728867 out  7 21:49 /var/log/removed_packages/rust-1.99.0-x86_64-2-upgraded-2026-10-25,15:41:37
+</code></pre>
+<h3 id="1724-upgrading-packages-upgradepkg">17.2.4 Upgrading Packages (upgradepkg)</h3>
+<p>To update software, use <code>upgradepkg</code>. The upgrade process performs two actions: it installs the new package version and subsequently cleans up any leftover files unique to the older release.</p>
+<pre><code class="language-bash">darkstar:~# upgradepkg mariadb-12.3.4-x86_64-1.txz 
+
++===============================================================================+
+| Upgrading mariadb-12.3.3-x86_64-1 package using ./mariadb-12.3.4-x86_64-1.txz |
++===============================================================================+
+
+Pre-installing package mariadb-12.3.4-x86_64-1...
+Removing package: mariadb-12.3.3-x86_64-1-upgraded-2026-11-15,19:15:46
+Installing package mariadb-12.3.4-x86_64-1.txz [OPT]:
+PACKAGE DESCRIPTION:
+# mariadb (Drop-in replacement for the MySQL Database Server)
+#
+# MariaDB is a backward compatible, drop-in replacement branch of the
+# MySQL(R) Database Server. It includes all major open source storage
+# engines, including the Aria storage engine.
+#
+# Homepage: http://mariadb.org/
+#
+Executing install script for mariadb-12.3.4-x86_64-1.txz.
+Package mariadb-12.3.4-x86_64-1.txz installed.
+Package mariadb-12.3.3-x86_64-1 upgraded with new package ./mariadb-12.3.4-x86_64-1.txz.
+
+</code></pre>
+<blockquote>
+<p>Note: upgradepkg does not enforce version order; it can also be used to downgrade a package to a lower version number if needed.</p>
+<p>Tip: - <strong>--dry-run</strong>: Instructs upgradepkg to display planned changes without modifying the filesystem.</p>
+</blockquote>
+<h3 id="1725-creating-custom-packages-makepkg">17.2.5 Creating Custom Packages (makepkg)</h3>
+<p>The makepkg utility generates a standard compressed Slackware .txz (or .tgz) package from a staged build directory containing software binaries, configuration files, and an install/ metadata folder (containing slack-desc and optional doinst.sh).</p>
+<pre><code class="language-bash">darkstar:/tmp/build-foo# makepkg -l y -c n /tmp/foo-1.0-x86_64-1.txz
+</code></pre>
+<p><strong>What makepkg Does Automatically:</strong></p>
+<ul>
+<li>Checks file permissions and prompts to fix world-writable files.</li>
+<li>Converts explicit symbolic links into ln -s commands in install/doinst.sh to prevent broken symlinks across build environments.</li>
+<li>Compresses the directory structure into the target .txz archive.</li>
+</ul>
+<p>Key Flags:</p>
+<ul>
+<li>-l y (--linkadd y): Automatically converts symbolic links in the build root into dynamic installation scripts inside doinst.sh.</li>
+<li>-c n (--chown n): Preserves custom ownership settings instead of prompting to set all file ownerships to root:root.</li>
+</ul>
+<h3 id="1726-extracting-package-archives-manually-explodepkg">17.2.6 Extracting Package Archives Manually (explodepkg)</h3>
+<p>Unlike <code>installpkg</code> (which extracts files directly to <code>/</code> and modifies system logs), <code>explodepkg</code> extracts the complete contents of a Slackware package into the current working directory without modifying /var/log/packages/ or executing post-install scripts.</p>
+<pre><code class="language-bash">darkstar:/tmp/sandbox# # explodepkg htop-3.5.3-x86_64-2.txz 
+Exploding package: 'htop-3.5.3-x86_64-2.txz' into current directory:
+./
+install/
+install/doinst.sh
+install/slack-desc
+usr/
+usr/bin/
+usr/bin/htop
+usr/doc/
+usr/doc/htop-3.5.3/
+usr/doc/htop-3.5.3/AUTHORS
+usr/doc/htop-3.5.3/COPYING
+usr/doc/htop-3.5.3/ChangeLog
+usr/doc/htop-3.5.3/NEWS
+usr/doc/htop-3.5.3/README.md
+usr/man/
+usr/man/man1/
+usr/man/man1/htop.1.gz
+usr/share/
+usr/share/applications/
+usr/share/applications/htop.desktop
+usr/share/icons/
+usr/share/icons/hicolor/
+usr/share/icons/hicolor/scalable/
+usr/share/icons/hicolor/scalable/apps/
+usr/share/icons/hicolor/scalable/apps/htop.svg
+usr/share/pixmaps/
+usr/share/pixmaps/htop.png
+
+An installation script was detected in ./install/doinst.sh, but
+was not executed.
+
+</code></pre>
+<p><strong>Common Use Cases:</strong></p>
+<ul>
+<li><strong>Inspecting</strong> package contents, binaries, or configuration files before performing an actual installation.</li>
+<li><strong>Auditing</strong> install/doinst.sh or install/slack-desc metadata files.</li>
+<li><strong>Extracting</strong> specific individual files without performing a full system package installation.</li>
+</ul>
+<h2 id="173-package-compression-formats">17.3 Package Compression Formats</h2>
+<p>Historically, all Slackware packages were compressed using the <code>gzip</code> utility, resulting in files with the <code>.tgz</code> extension. While <code>gzip</code> provided a solid balance between compression speed and archive size, modern Slackware releases primarily use the <code>xz</code> compression algorithm, yielding <code>.txz</code> package files with significantly higher compression ratios and smaller download footprints.</p>
+<p>Slackware package management tools natively support multiple compressed <code>tar</code> archive formats, collectively referred to as <code>.t?z</code> (or <code>.t*z</code>) files. Rather than relying on a single hardcoded compressor, <code>makepkg</code> automatically selects the appropriate compression tool based on the <strong>file extension</strong> specified in the target package filename:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Extension</th>
+<th style="text-align: left;">Compression Utility</th>
+<th style="text-align: left;">Description &amp; Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>.txz</code></strong></td>
+<td style="text-align: left;"><code>xz</code></td>
+<td style="text-align: left;"><strong>Default &amp; Official Format.</strong> Delivers the highest compression ratio and smallest file footprint for modern Slackware releases.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>.tgz</code></strong></td>
+<td style="text-align: left;"><code>gzip</code></td>
+<td style="text-align: left;"><strong>Legacy &amp; Standard Format.</strong> Fast compression speed, widely used by legacy packages and third-party build scripts (e.g., SlackBuilds.org).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>.tbz</code></strong></td>
+<td style="text-align: left;"><code>bzip2</code></td>
+<td style="text-align: left;">Supported alternative offering higher compression than <code>gzip</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>.tlz</code></strong></td>
+<td style="text-align: left;"><code>lzma</code></td>
+<td style="text-align: left;">Supported alternative using the LZMA compression algorithm.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Note:</strong> To build a package with a specific extension, the corresponding compression utility (<code>xz</code>, <code>gzip</code>, <code>bzip2</code>, or <code>lzma</code>) must be installed on your system.</p>
+</blockquote>
+<p><strong>The Standard Tar Archive Advantage</strong></p>
+<p>One of Slackware's greatest strengths is that its packages are simply standard compressed <code>tar</code> archives. Unlike complex binary package formats (such as <code>.deb</code> or <code>.rpm</code>), Slackware packages require no specialized build toolchains to create, inspect, or deconstruct. Any standard UNIX archiving utility (<code>tar</code>, <code>xz</code>, <code>gzip</code>) can extract and inspect their contents on virtually any operating system.</p>
+<p>What Makes a <code>.t?z</code> File a Slackware Package?</p>
+<p>While every Slackware package is a <code>.t?z</code> archive, <strong>not every <code>.t?z</code> file is a valid Slackware package</strong>. </p>
+<p><code>installpkg</code> will not magically install a raw upstream source tarball (such as a generic <code>application-1.0.tar.gz</code>). To be recognized and installed as a valid Slackware package, the archive must include a dedicated <code>install/</code> metadata directory at its root containing:</p>
+<ul>
+<li><strong><code>install/slack-desc</code></strong>: The mandatory plain-text package description file containing formatted header lines displayed during installation and logged in <code>/var/log/packages/</code>.</li>
+<li><strong><code>install/doinst.sh</code></strong>: An optional post-installation shell script executed automatically by <code>installpkg</code> after files are unpacked (used for creating dynamic symlinks, building system caches, or initializing default configuration files).</li>
+</ul>
+<p>If <code>installpkg</code> processes a tarball lacking this metadata structure, it will fail to register the package in the system database.</p>
+<h2 id="174-converting-foreign-binary-package-formats">17.4 Converting Foreign Binary Package Formats</h2>
+<p>One of the most ubiquitous binary package formats in the Linux ecosystem is RPM (Red Hat Package Manager). It is fairly common to find software developers who distribute pre-compiled applications solely as RPM packages alongside raw source code.</p>
+<p>When an application is only available as an RPM package, system administrators generally have three choices:</p>
+<ol>
+<li>Build your own Slackware package.</li>
+<li>Compile and install directly from source code.</li>
+<li>Convert and install from RPM.</li>
+</ol>
+<blockquote>
+<p><strong>Why Direct <code>make install</code> is Discouraged:</strong> Compiling and installing directly from source bypasses Slackware's package manager entirely. Without a log entry in <code>/var/log/packages/</code>, tracking installed files, performing upgrades, or cleanly uninstalling software becomes extremely difficult.</p>
+</blockquote>
+<h3 id="1741-rpm2tgz-and-rpm2txz">17.4.1 <code>rpm2tgz</code> and <code>rpm2txz</code></h3>
+<p>The <code>rpm2tgz</code> utility (and its modern counterpart <code>rpm2txz</code>) converts an RPM package archive directly into a native Slackware <code>.tgz</code> or <code>.txz</code> package. This allows you to install foreign software binaries while maintaining full tracking, upgrading, and uninstallation capabilities through <code>installpkg</code> and <code>removepkg</code>.</p>
+<p>To convert an RPM package, execute <code>rpm2tgz</code> (or <code>rpm2txz</code>) with the target filename:</p>
+<pre><code class="language-bash">darkstar:~# rpm2tgz foo-1.0.0-x86_64.rpm
+</code></pre>
+<p>This extracts the payload compressed inside the RPM and repacks it as <code>foo-1.0.0-x86_64.tgz</code>. Once conversion is complete, you can safely discard the original <code>.rpm</code> file and install the new package:</p>
+<pre><code class="language-bash">darkstar:~# installpkg foo-1.0.0-x86_64.tgz
+</code></pre>
+<p><strong>Important Caveats and Limitations</strong></p>
+<p>While <code>rpm2tgz</code> provides a quick bridge for running third-party software, keep the following considerations in mind:</p>
+<ul>
+<li><strong>No Automated Dependency Resolution</strong>: <code>rpm2tgz</code> does not parse or resolve RPM dependency metadata. You must verify and install any required shared libraries manually.</li>
+<li><strong>RPM Installation Scripts are Ignored</strong>: Complex RPM pre-install, post-install, or trigger scripts are not automatically translated into Slackware's <code>install/doinst.sh</code> script format.</li>
+<li><strong>Filesystem Path Differences</strong>: Certain RPM packages target non-standard directory structures or paths specific to other distributions. Inspecting converted packages with <code>explodepkg</code> before installation is recommended for complex applications.</li>
+</ul>
+<h3 id="1742-deb2tgz">17.4.2 <code>deb2tgz</code></h3>
+<p>Similar to RPM conversion tools, Slackware provides utility to convert Debian binary packages (<code>.deb</code>) into native Slackware <code>.txz</code> archives using <code>deb2tgz</code>.</p>
+<p>Debian <code>.deb</code> packages are standard <code>ar</code> archives containing control metadata and an internal compressed payload (typically <code>data.tar.gz</code>, <code>data.tar.xz</code>, or <code>data.tar.zst</code>). The <code>deb2tgz</code> utility extracts this internal payload and repacks it into a standard Slackware-compatible package.</p>
+<p>To convert a Debian package, invoke <code>deb2tgz</code> with the target filename:</p>
+<pre><code class="language-bash">darkstar:~# deb2tgz foo-1.0.0_amd64.deb
+</code></pre>
+<p>This process creates <code>foo-1.0.0_amd64.txz</code>, which can then be inspected or directly installed onto the system:</p>
+<pre><code class="language-bash">darkstar:~# installpkg foo-1.0.0_amd64.txz
+</code></pre>
+<p><strong>Technical Considerations &amp; Limitations</strong></p>
+<p>Like rpm2tgz, deb2tgz shares the exact same caveats regarding dependency resolution and maintenance scripts, along with specific Debian directory differences:</p>
+<ul>
+<li><strong>No Automated Dependency Resolution</strong>: deb2tgz does not parse or resolve Debian dependency metadata (control). You must manually verify and install any required shared libraries.</li>
+<li><strong>Ignored Maintenance Scripts</strong>: Debian maintainer scripts (preinst, postinst, prerm, postrm) are not translated into Slackware's install/doinst.sh. Any post-installation configuration must be performed manually.</li>
+<li><strong>Multiarch Library Paths</strong>: Debian and Ubuntu place 64-bit libraries into architecture-specific paths (such as /usr/lib/x86_64-linux-gnu/), whereas Slackware expects 64-bit libraries in /usr/lib64/. Inspecting the converted package with explodepkg to adjust library paths prior to installation is often recommended.</li>
+</ul>
+<h2 id="175-slackpkg-automated-package-management">17.5 <code>slackpkg</code> — Automated Package Management</h2>
+<p>While core tools like <code>installpkg</code> and <code>upgradepkg</code> operate on local package files, <code>slackpkg</code> is Slackware's official automated package management tool designed to fetch and manage packages directly over a network (via HTTP or FTP). </p>
+<p>First introduced in the <code>/extra</code> repository of Slackware 12.1 and included as part of the standard <code>ap/</code> package series since Slackware 12.2, <code>slackpkg</code> simplifies applying security patches, upgrading system components, and keeping your system synchronized with official Slackware repositories.</p>
+<h3 id="1751-mirror-configuration-etcslackpkgmirrors">17.5.1 Mirror Configuration (<code>/etc/slackpkg/mirrors</code>)</h3>
+<p>Before using <code>slackpkg</code>, you must select <strong>exactly one</strong> official Slackware network mirror. </p>
+<p>As <code>root</code>, open <code>/etc/slackpkg/mirrors</code> in a text editor and uncomment a single HTTP or FTP mirror URL that matches your system architecture and Slackware version (e.g., <code>slackware64-15.0</code> or <code>slackware64-current</code>):</p>
+<pre><code class="language-bash">darkstar:~# vi /etc/slackpkg/mirrors
+</code></pre>
+<blockquote>
+<p>Critical Rule: You must uncomment only one mirror in /etc/slackpkg/mirrors. Uncommenting multiple mirrors simultaneously will cause slackpkg to throw errors or behavior unpredictably.</p>
+</blockquote>
+<p>Once a mirror is selected, initialize and synchronize your local package index files:</p>
+<pre><code class="language-bash">darkstar:~# slackpkg update
+</code></pre>
+<p>Running <code>slackpkg update</code> downloads the latest <code>ChangeLog.txt</code> and package metadata files from the mirror into <code>/var/lib/slackpkg/</code>. It does not install or update any actual packages on your disk yet.</p>
+<h3 id="1752-day-to-day-package-management-commands">17.5.2 Day-to-Day Package Management Commands</h3>
+<p><code>slackpkg</code> streamlines common administration tasks into simple, interactive commands:</p>
+<ul>
+<li><strong>Searching for Packages or Files (search)</strong>: Search for any application, library, or specific filename across the official Slackware distribution tree:</li>
+</ul>
+<pre><code class="language-bash">darkstar:~# slackpkg search mariadb
+
+Looking for mariadb in package list. Please wait... DONE
+
+The list below shows all packages with name matching &quot;mariadb&quot;.
+
+[ installed ] - mariadb-12.3.4-x86_64-1
+
+You can search specific files using &quot;slackpkg file-search file&quot;.
+</code></pre>
+<p><code>slackpkg</code> displays a formatted list of all matching packages along with their installation status (<code>installed</code> or <code>uninstalled</code>).</p>
+<ul>
+<li><strong>Inspecting Package Metadata (info)</strong>: View package descriptions, uncompressed file sizes, and series information prior to downloading:</li>
+</ul>
+<pre><code class="language-bash">darkstar:~# slackpkg info slackpkg info mariadb
+
+PACKAGE NAME:  mariadb-12.3.4-x86_64-1.txz
+PACKAGE LOCATION:  ./slackware64/ap
+PACKAGE SIZE (compressed):  46416 K
+PACKAGE SIZE (uncompressed):  427360 K
+PACKAGE DESCRIPTION:
+mariadb: mariadb (Drop-in replacement for the MySQL Database Server)
+mariadb:
+mariadb: MariaDB is a backward compatible, drop-in replacement branch of the
+mariadb: MySQL(R) Database Server. It includes all major open source storage
+mariadb: engines, including the Aria storage engine.
+mariadb:
+mariadb: Homepage: http://mariadb.org/
+mariadb:
+
+</code></pre>
+<ul>
+<li><strong>Installing Packages (install)</strong>: Download and install uninstalled packages (or entire package series) by name or pattern:</li>
+</ul>
+<pre><code class="language-bash">darkstar:~#  slackpkg install mariadb
+Package: mariadb-12.3.4-x86_64-1.txz
+                        Linking /home/brusso/Slackware/slackware64-current/./slackware64/ap/mariadb-12.3.4-x86_64-1.txz...
+                        Linking /home/brusso/Slackware/slackware64-current/./slackware64/ap/mariadb-12.3.4-x86_64-1.txz.asc...
+        Package mariadb-12.3.4-x86_64-1.txz is already in cache - not downloading
+        Installing mariadb-12.3.4-x86_64-1...
+Verifying package mariadb-12.3.4-x86_64-1.txz.
+Installing package mariadb-12.3.4-x86_64-1.txz:
+PACKAGE DESCRIPTION:
+# mariadb (Drop-in replacement for the MySQL Database Server)
+#
+# MariaDB is a backward compatible, drop-in replacement branch of the
+# MySQL(R) Database Server. It includes all major open source storage
+# engines, including the Aria storage engine.
+#
+# Homepage: http://mariadb.org/
+#
+Executing install script for mariadb-12.3.4-x86_64-1.txz.
+Package mariadb-12.3.4-x86_64-1.txz installed.
+Searching for NEW configuration files...
+                No .new files found.
+</code></pre>
+<ul>
+<li><strong>Upgrading Installed Packages (upgrade)</strong>: Download and upgrade currently installed packages to their latest version available on the mirror:</li>
+</ul>
+<pre><code class="language-bash">darkstar:~# slackpkg upgrade libffi
+Package: libffi-3.8.1-x86_64-1.txz
+                        Linking /home/brusso/Slackware/slackware64-current/./slackware64/l/libffi-3.8.1-x86_64-1.txz...
+                        Linking /home/brusso/Slackware/slackware64-current/./slackware64/l/libffi-3.8.1-x86_64-1.txz.asc...
+        Package libffi-3.8.1-x86_64-1.txz is already in cache - not downloading
+        Upgrading libffi-3.8.1-x86_64-1...
+
++===========================================================================+
+| Upgrading libffi-3.8.0-x86_64-2 package using ./libffi-3.8.1-x86_64-1.txz |
++===========================================================================+
+
+Pre-installing package libffi-3.8.1-x86_64-1...
+Removing package: libffi-3.8.0-x86_64-2-upgraded-2026-11-15,20:01:39
+Installing package libffi-3.8.1-x86_64-1.txz:
+PACKAGE DESCRIPTION:
+# libffi (A Portable Foreign Function Interface Library)
+#
+# FFI stands for Foreign Function Interface. A foreign function 
+# interface is the popular name for the interface that allows code 
+# written in one language to call code written in another language. 
+# The libffi library really only provides the lowest, machine dependent 
+# layer of a fully featured foreign function interface. 
+#
+# Homepage: https://sourceware.org/libffi/
+#
+Executing install script for libffi-3.8.1-x86_64-1.txz.
+Package libffi-3.8.1-x86_64-1.txz installed.
+Package libffi-3.8.0-x86_64-2 upgraded with new package ./libffi-3.8.1-x86_64-1.txz.
+Searching for NEW configuration files...
+                No .new files found.
+
+
+</code></pre>
+<ul>
+<li><strong>Reinstalling Packages (reinstall)</strong>: Force the re-download and reinstallation of an already installed package (useful if system binaries or configuration files were corrupted):</li>
+</ul>
+<pre><code class="language-bash">darkstar:~# slackpkg reinstall mariadb
+
+Package: mariadb-12.3.4-x86_64-1.txz
+                        Linking /home/brusso/Slackware/slackware64-current/./slackware64/ap/mariadb-12.3.4-x86_64-1.txz...
+                        Linking /home/brusso/Slackware/slackware64-current/./slackware64/ap/mariadb-12.3.4-x86_64-1.txz.asc...
+        Package mariadb-12.3.4-x86_64-1.txz is already in cache - not downloading
+        Installing mariadb-12.3.4-x86_64-1...
+Verifying package mariadb-12.3.4-x86_64-1.txz.
+Installing package mariadb-12.3.4-x86_64-1.txz:
+PACKAGE DESCRIPTION:
+# mariadb (Drop-in replacement for the MySQL Database Server)
+#
+# MariaDB is a backward compatible, drop-in replacement branch of the
+# MySQL(R) Database Server. It includes all major open source storage
+# engines, including the Aria storage engine.
+#
+# Homepage: http://mariadb.org/
+#
+Executing install script for mariadb-12.3.4-x86_64-1.txz.
+Package mariadb-12.3.4-x86_64-1.txz installed.
+Searching for NEW configuration files...
+                No .new files found.
+
+</code></pre>
+<ul>
+<li><strong>Removing Packages (remove)</strong>: Uninstall packages matching a given name or wildcard pattern:</li>
+</ul>
+<pre><code class="language-bash">darkstar:~# slackpkg remove mariadb
+Package: mariadb-12.3.4-x86_64-1
+        Removing... 
+Removing package: mariadb-12.3.4-x86_64-1
+
+
+</code></pre>
+<ul>
+<li><strong>Downloading Without Installing (download)</strong>: Fetch .txz package files directly into /var/cache/packages/ without applying them immediately to the system:</li>
+</ul>
+<pre><code class="language-bash">darkstar:~# slackpkg download mariadb
+</code></pre>
+<h3 id="1753-system-maintenance-and-full-upgrades">17.5.3 System Maintenance and Full Upgrades</h3>
+<p>When upgrading between Slackware releases or tracking the -current development branch, slackpkg provides three essential workflow commands that must be executed in sequence:</p>
+<ul>
+<li><strong>slackpkg install-new</strong>: Scans the remote mirror for newly added packages that do not exist on your local installation and prompts to install them.</li>
+<li><strong>slackpkg upgrade-all</strong>: Upgrades every installed package on your system to match the remote mirror's package tree.</li>
+<li><strong>slackpkg clean-system</strong>: Scans your system for packages that are no longer part of the official Slackware distribution. This identifies obsolete packages removed from the upstream tree as well as custom third-party packages.</li>
+</ul>
+<p>Recommended System Upgrade Sequence:</p>
+<pre><code class="language-bash">darkstar:~# slackpkg update
+darkstar:~# slackpkg install-new
+darkstar:~# slackpkg upgrade-all
+darkstar:~# slackpkg clean-system
+</code></pre>
+<p>It's a great and easy option to do your system update!</p>
+<h3 id="1754-protecting-packages-etcslackpkgblacklist">17.5.4 Protecting Packages (/etc/slackpkg/blacklist)</h3>
+<p>To prevent specific packages—such as custom-compiled kernels, proprietary graphics drivers, or third-party applications—from being accidentally upgraded or removed during automated maintenance, you can add them to the blacklist.</p>
+<p>You can blacklist packages by editing <code>/etc/slackpkg/blacklist</code> or by running the interactive blacklist command:</p>
+<pre><code class="language-bash">darkstar:~# slackpkg blacklist
+Edit /etc/slackpkg/blacklist to add or remove packages.
+
+Packages in blacklist:
+
+mariadb
+</code></pre>
+<p>Blacklisted packages will be excluded from slackpkg upgrade, upgrade-all, and clean-system operations.</p></section><nav class="chapter-nav" aria-label="Chapter navigation"><a href="chapter_16.html">&larr; Previous</a><a href="index.html">Main Menu</a><a href="chapter_18.html">Next &rarr;</a></nav></main>
+</body>
+</html>

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>12. vi</title>
+  <style>
+    :root { --page-bg: #faf8f4; --panel-bg: #ffffff; --border: #d8d3c6; --text: #1f2933; --accent: #005a9c; --code-bg: #f3f4f6; }
+    body { margin: 0; background: var(--page-bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.7; }
+    main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .book-section, .book-menu { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem 1.5rem 2rem; }
+    .book-section img { max-width: 100%; height: auto; display: block; margin: 1rem auto; }
+    .book-section pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid var(--border); padding: 0.55rem; }
+    .chapter-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+    .chapter-nav a { color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 0.9rem; }
+    .chapter-nav a:hover { background: #eef6fb; }
+</style>
+</head>
+<body>
+  <main><section id="chapter_12" class="book-section"><h1 id="12-vi">12. vi</h1>
+<h2 id="121-what-is-vi">12.1 What is vi?</h2>
+<p>Scattered all around your computer are thousands of text files. To a new user, this may seem inconsequential, but almost everything in Slackware Linux uses a plain-text file for configuration. This allows users to make changes to the system quickly, easily, and intuitively. In Chapter 5, we looked at commands such as <code>cat</code> and <code>less</code> that can be used to read these files, but what if we want to modify them? For that, we need a text editor, and <code>vi</code> is more than up to the task.</p>
+<p>In short, <code>vi</code> is one of the oldest and most powerful text editors still widely used today. It is beloved by system administrators, programmers, hobbyists, and power users worldwide.</p>
+<p>A bit of clarification is helpful to understand what <code>vi</code> actually is on modern systems, as Slackware Linux technically does not ship with the original BSD <code>vi</code>. Instead, Slackware includes two popular <code>vi</code> "clones": <code>elvis</code> and <code>vim</code>. These clones add many modern features to <code>vi</code>, such as syntax highlighting, binary editing modes, and network support. By default, when you execute <code>vi</code> on Slackware Linux, you are launching <code>elvis</code>, so all examples in this chapter assume you are using <code>elvis</code>. If you are accustomed to another Linux distribution, you may be more familiar with <code>vim</code>. If so, you can easily change the <code>/usr/bin/vi</code> symlink to point to <code>/usr/bin/vim</code> or set up a shell alias. While <code>vim</code> is generally considered more feature-rich, <code>elvis</code> is extremely lightweight and offers more than enough functionality for most administration tasks.</p>
+<p><code>vi</code> is remarkably powerful, though it can feel somewhat unintuitive and challenging for new users at first. However, mastering <code>vi</code> is an essential skill for any system administrator, as <code>vi</code> (or one of its clones) is included on virtually every Linux distribution, BSD system, and UNIX variant in existence—it is even installed by default on macOS. Once you learn <code>vi</code>, you will be able to edit configuration files on almost any system without needing to install additional software.</p>
+<h2 id="122-the-different-modes-of-vi">12.2 The Different Modes of vi</h2>
+<p>New users are often frustrated when using <code>vi</code> for the first time. When invoked without any file arguments, <code>vi</code> displays a clean editor interface:</p>
+<p><img alt="image" src="img/vi-screen.png"></p>
+<p>At this point, a beginner will typically begin typing and expect the pressed keys to appear directly in the document. Instead, unexpected behaviors occur—the cursor jumps around, lines disappear, or the terminal beeps.</p>
+<p>The reason for this is simple: <code>vi</code> is a <strong>modal editor</strong>. Unlike traditional text editors, <code>vi</code> operates in distinct modes:</p>
+<ul>
+<li><strong>Command Mode (Normal Mode):</strong> This is the default mode when <code>vi</code> starts. In Command Mode, keystrokes are interpreted as editing commands rather than literal text. Keystrokes allow you to navigate the document, delete text, copy (yank) and paste lines, search, and perform formatting.</li>
+<li><strong>Insert Mode:</strong> In this mode, <code>vi</code> behaves like a standard text editor. Everything you type is inserted directly into the file.</li>
+<li><strong>Ex Mode (Command-line Mode):</strong> Accessed by typing <code>:</code> while in Command Mode. This mode places the cursor on the bottom line of the screen, allowing you to save files, quit, perform global replacements, or run shell commands.</li>
+</ul>
+<p>To switch from <strong>Command Mode</strong> to <strong>Insert Mode</strong>, press <kbd>i</kbd> (to insert before the cursor), <kbd>a</kbd> (to append after the cursor), or <kbd>o</kbd> (to open a new line below). To return to <strong>Command Mode</strong> at any time, press the <kbd>Esc</kbd> key.</p>
+<h2 id="123-opening-saving-and-quitting">12.3 Opening, Saving, and Quitting</h2>
+<p>Now that you understand the basic operational modes of <code>vi</code>, the first practical step is learning how to open, save, and exit files.</p>
+<p>Opening a file is straightforward—simply pass the filename as an argument when launching <code>vi</code> from the command line:</p>
+<pre><code class="language-bash">darkstar:~$ vi chapter_12.md
+</code></pre>
+<p>This opens <code>chapter_12.md</code> and loads its content into a buffer. The next image show its.</p>
+<p><img alt="image" src="img/vi-buffer.png"></p>
+<p><strong>Saving Changes (<code>:w</code> and <code>:wq</code>)</strong></p>
+<p>To save your work, you must be in <strong>Command Mode</strong>. Pressing the <kbd>:</kbd> key temporarily moves the cursor to the bottom line of the screen, entering <strong>Ex Mode</strong> (Command-line Mode). </p>
+<ul>
+<li><strong><code>:w</code></strong> — Writes (saves) the buffer contents back to the file on disk.</li>
+<li><strong><code>:wq</code></strong> — Writes the changes and quits <code>vi</code> in a single command.</li>
+</ul>
+<p>If you want to switch to editing another file without closing <code>vi</code>, use <code>:e filename</code>:</p>
+<pre><code class="language-text">:e chapter_05.md
+</code></pre>
+<p>If you have unsaved changes in your current buffer, <code>:e</code> will prevent you from switching files and display a warning. You can force <code>vi</code> to discard your unsaved changes and open the new file immediately by appending an exclamation mark: <strong><code>:e!</code></strong>. Adding <kbd>!</kbd> to most Ex Mode commands forces the action, ignoring unsaved buffer warnings.</p>
+<p><strong>Quitting <code>vi</code> (<code>:q</code> and <code>:q!</code>)</strong></p>
+<p>To close <code>vi</code> and return to your shell prompt:</p>
+<ul>
+<li><strong><code>:q</code></strong> — Quits <code>vi</code> (succeeds only if there are no unsaved changes).</li>
+<li><strong><code>:q!</code></strong> — Forces <code>vi</code> to quit immediately, abandoning all unsaved changes.</li>
+<li><strong><code>:e!</code></strong> — Reloads the original file from disk, resetting your current buffer to its last saved state.</li>
+</ul>
+<p><strong>Quick Reference: Ex Mode Commands</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>:w</code></td>
+<td style="text-align: left;">Save current changes without exiting</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>:wq</code></td>
+<td style="text-align: left;">Save changes and exit <code>vi</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>:q</code></td>
+<td style="text-align: left;">Exit <code>vi</code> (fails if there are unsaved changes)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>:q!</code></td>
+<td style="text-align: left;">Force exit <code>vi</code>, discarding all unsaved changes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>:e filename</code></td>
+<td style="text-align: left;">Open a different file in the buffer</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>:e!</code></td>
+<td style="text-align: left;">Revert current file to its last saved state</td>
+</tr>
+</tbody>
+</table>
+<h2 id="124-moving-around">12.4 Moving Around</h2>
+<p>Moving around in <code>vi</code> is often one of the most unusual adjustments for new users. <code>vi</code> does not traditionally rely on the directional arrow keys for cursor movement (although modern implementations like <code>elvis</code> and <code>vim</code> in Slackware do support them). Instead, navigation is executed using commands while in <strong>Command Mode</strong>.</p>
+<p>Historically, <code>vi</code> was created on Lear Siegler ADM-3A terminals before dedicated arrow keys were standard on keyboards. The right-hand home-row keys—<kbd>h</kbd>, <kbd>j</kbd>, <kbd>k</kbd>, and <kbd>l</kbd>—were chosen because their physical keycaps had direction arrows printed on them:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><kbd>h</kbd></td>
+<td style="text-align: left;">Move the cursor one character to the <strong>left</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>j</kbd></td>
+<td style="text-align: left;">Move the cursor one line <strong>down</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>k</kbd></td>
+<td style="text-align: left;">Move the cursor one line <strong>up</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>l</kbd></td>
+<td style="text-align: left;">Move the cursor one character to the <strong>right</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Combining Counts with Movement</strong></p>
+<p>Movement in <code>vi</code> becomes significantly more efficient when combining navigation keys with numeric prefixes. Prefixing a movement command with a number executes that action multiple times:
+* <strong><code>10j</code></strong> — Moves the cursor down 10 lines.
+* <strong><code>5w</code></strong> — Moves the cursor forward 5 words.</p>
+<p><strong>Advanced Navigation Shortcuts</strong></p>
+<p>In addition to single-character movements, <code>vi</code> provides quick shortcuts to jump across lines, words, and entire files:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><kbd>w</kbd></td>
+<td style="text-align: left;">Jump forward to the start of the next <strong>word</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>b</kbd></td>
+<td style="text-align: left;">Jump backward to the start of the previous <strong>word</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>0</kbd></td>
+<td style="text-align: left;">Jump to the very <strong>beginning of the current line</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>^</kbd></td>
+<td style="text-align: left;">Jump to the <strong>first non-blank character</strong> of the current line</td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>$</kbd></td>
+<td style="text-align: left;">Jump to the <strong>end of the current line</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>1G</kbd> (or <kbd>gg</kbd>)</td>
+<td style="text-align: left;">Jump to the <strong>first line</strong> of the file</td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>G</kbd></td>
+<td style="text-align: left;">Jump to the <strong>last line</strong> of the file</td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>Ctrl</kbd>+<kbd>f</kbd> / <kbd>Ctrl</kbd>+<kbd>b</kbd></td>
+<td style="text-align: left;">Scroll one full page <strong>down</strong> / <strong>up</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="125-editing-a-document">12.5 Editing A Document</h2>
+<p>Now that you can open, save, and navigate through documents, it is time to learn how to modify their content. Editing in <code>vi</code> revolves around switching between <strong>Command Mode</strong> and <strong>Insert Mode</strong>, as well as executing text manipulation commands.</p>
+<p><strong>Entering Insert Mode (<code>i</code>, <code>a</code>, <code>o</code>, <code>O</code>)</strong></p>
+<p>To begin typing text, you must enter <strong>Insert Mode</strong>. <code>vi</code> provides several keys to enter Insert Mode depending on where you want to place the cursor:</p>
+<ul>
+<li><kbd>i</kbd> — Insert text <strong>before</strong> the current cursor position.</li>
+<li><kbd>a</kbd> — Append text <strong>after</strong> the current cursor position.</li>
+<li><kbd>o</kbd> — Open a new line <strong>below</strong> the current line and enter Insert Mode.</li>
+<li><kbd>O</kbd> — Open a new line <strong>above</strong> the current line and enter Insert Mode.</li>
+</ul>
+<p>Once in Insert Mode, you can type normally. To finish editing and return to <strong>Command Mode</strong>, press the <kbd>Esc</kbd> key.</p>
+<p><strong>Deleting and Cutting Text (<code>x</code>, <code>dw</code>, <code>dd</code>)</strong></p>
+<p>In <code>vi</code>, deleting text also places it into an internal copy buffer (acting like a "cut" operation):</p>
+<ul>
+<li><kbd>x</kbd> — Delete the single character under the cursor.</li>
+<li><kbd>dw</kbd> — Delete from the cursor position to the end of the current <strong>word</strong>.</li>
+<li><kbd>dd</kbd> — Delete (cut) the entire current <strong>line</strong>.</li>
+</ul>
+<p>You can prefix deletion commands with a number (e.g., <code>5dd</code> deletes 5 consecutive lines).</p>
+<p><strong>Copying (Yanking) and Pasting (<code>yy</code>, <code>yw</code>, <code>p</code>, <code>P</code>)</strong></p>
+<p>Copying text in <code>vi</code> is referred to as <strong>yanking</strong>:</p>
+<ul>
+<li><kbd>yy</kbd> (or <kbd>Y</kbd>) — Yank (copy) the entire current line.</li>
+<li><kbd>yw</kbd> — Yank (copy) the current word.</li>
+<li><kbd>p</kbd> — Paste the buffer contents <strong>after</strong> the cursor (or below the current line).</li>
+<li><kbd>P</kbd> — Paste the buffer contents <strong>before</strong> the cursor (or above the current line).</li>
+</ul>
+<p>Like deletion, yanking accepts numeric multipliers (e.g., <code>3yy</code> copies 3 lines).</p>
+<p><strong>Undoing and Replacing Changes (<code>u</code>, <code>r</code>, <code>R</code>)</strong></p>
+<ul>
+<li><kbd>u</kbd> — <strong>Undo</strong> the last action.</li>
+<li><kbd>r</kbd> — Replace a <strong>single character</strong> under the cursor and return to Command Mode instantly.</li>
+<li><kbd>R</kbd> — Enter <strong>Replace Mode</strong> to overwrite text character-by-character until pressing <kbd>Esc</kbd>.</li>
+</ul>
+<p><strong>Searching and Substituting Text (<code>/</code> and <code>:%s</code>)</strong></p>
+<p>To search for a specific text string within the document, type <kbd>/</kbd> followed by the search pattern while in Command Mode:</p>
+<pre><code class="language-text">/slackware
+</code></pre>
+<p>Press <kbd>n</kbd> to jump to the next match forward, or <kbd>N</kbd> to jump to the previous match.
+To perform search-and-replace across lines, use Ex Mode commands:</p>
+<pre><code class="language-text">:s/old/new/g     # Replaces all occurrences of 'old' with 'new' on the CURRENT line
+:%s/old/new/g    # Replaces all occurrences of 'old' with 'new' across the ENTIRE file
+</code></pre>
+<h2 id="126-vi-cheat-sheet">12.6 vi Cheat Sheet</h2>
+<p>Since <code>vi</code> can be challenging to learn at first, this cheat sheet provides a quick reference for the essential commands until navigating and editing become second nature.</p>
+<p><strong>1. Navigation</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><kbd>h</kbd></td>
+<td style="text-align: left;">Move the cursor one character to the <strong>left</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>j</kbd></td>
+<td style="text-align: left;">Move the cursor one line <strong>down</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>k</kbd></td>
+<td style="text-align: left;">Move the cursor one line <strong>up</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>l</kbd></td>
+<td style="text-align: left;">Move the cursor one character to the <strong>right</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>10j</kbd></td>
+<td style="text-align: left;">Move the cursor <strong>10 lines down</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>^</kbd></td>
+<td style="text-align: left;">Move to the <strong>beginning of the current line</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>$</kbd></td>
+<td style="text-align: left;">Move to the <strong>end of the current line</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>G</kbd></td>
+<td style="text-align: left;">Jump to the <strong>last line</strong> of the file</td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>1G</kbd> (or <kbd>gg</kbd>)</td>
+<td style="text-align: left;">Jump to the <strong>first line</strong> of the file</td>
+</tr>
+</tbody>
+</table>
+<p><strong>2. Editing and Deleting</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><kbd>x</kbd></td>
+<td style="text-align: left;">Delete the character under the cursor</td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>X</kbd></td>
+<td style="text-align: left;">Delete the character before the cursor</td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>dd</kbd></td>
+<td style="text-align: left;">Delete (cut) the current line</td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>5dd</kbd></td>
+<td style="text-align: left;">Delete (cut) 5 consecutive lines</td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>dw</kbd></td>
+<td style="text-align: left;">Delete (cut) from cursor to the end of the word</td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>5dw</kbd></td>
+<td style="text-align: left;">Delete (cut) 5 consecutive words</td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>r</kbd></td>
+<td style="text-align: left;">Replace a single character under the cursor</td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>R</kbd></td>
+<td style="text-align: left;">Enter Replace Mode (overwrite text)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>u</kbd></td>
+<td style="text-align: left;">Undo the last action</td>
+</tr>
+</tbody>
+</table>
+<p><strong>3. Copying (Yanking) and Pasting</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><kbd>yy</kbd></td>
+<td style="text-align: left;">Yank (copy) the current line</td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>yw</kbd></td>
+<td style="text-align: left;">Yank (copy) the current word</td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>5yw</kbd></td>
+<td style="text-align: left;">Yank (copy) 5 consecutive words</td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>p</kbd></td>
+<td style="text-align: left;">Paste buffer contents <strong>after</strong> the cursor or below the current line</td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>P</kbd></td>
+<td style="text-align: left;">Paste buffer contents <strong>before</strong> the cursor or above the current line</td>
+</tr>
+</tbody>
+</table>
+<p><strong>4. Search and Replace</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>/pattern</code></td>
+<td style="text-align: left;">Search forward for <code>pattern</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><kbd>n</kbd> / <kbd>N</kbd></td>
+<td style="text-align: left;">Jump to the next / previous search match</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>:s/old/new/g</code></td>
+<td style="text-align: left;">Replace all occurrences of <code>old</code> with <code>new</code> on the <strong>current line</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>:%s/old/new/g</code></td>
+<td style="text-align: left;">Replace all occurrences of <code>old</code> with <code>new</code> across the <strong>entire file</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>5. File Management and Exiting</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>:w</code></td>
+<td style="text-align: left;">Save changes to the current file</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>:w filename</code></td>
+<td style="text-align: left;">Save the buffer as a new file named <code>filename</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>:q</code></td>
+<td style="text-align: left;">Quit <code>vi</code> (fails if there are unsaved changes)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>:q!</code></td>
+<td style="text-align: left;">Quit <code>vi</code> immediately, discarding unsaved changes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>:wq</code> (or <code>:x</code>)</td>
+<td style="text-align: left;">Save changes and quit <code>vi</code></td>
+</tr>
+</tbody>
+</table></section><nav class="chapter-nav" aria-label="Chapter navigation"><a href="chapter_11.html">&larr; Previous</a><a href="index.html">Main Menu</a><a href="chapter_13.html">Next &rarr;</a></nav></main>
+</body>
+</html>

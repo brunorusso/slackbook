@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>11. Working with Filesystems</title>
+  <style>
+    :root { --page-bg: #faf8f4; --panel-bg: #ffffff; --border: #d8d3c6; --text: #1f2933; --accent: #005a9c; --code-bg: #f3f4f6; }
+    body { margin: 0; background: var(--page-bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.7; }
+    main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .book-section, .book-menu { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem 1.5rem 2rem; }
+    .book-section img { max-width: 100%; height: auto; display: block; margin: 1rem auto; }
+    .book-section pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid var(--border); padding: 0.55rem; }
+    .chapter-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+    .chapter-nav a { color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 0.9rem; }
+    .chapter-nav a:hover { background: #eef6fb; }
+</style>
+</head>
+<body>
+  <main><section id="chapter_11" class="book-section"><h1 id="11-working-with-filesystems">11. Working with Filesystems</h1>
+<h2 id="111-the-filesystem-hierarchy">11.1 The Filesystem Hierarchy</h2>
+<p>Slackware Linux stores all of its files and directories under a single <code>/</code> directory, typically referred to as "root". This is in stark contrast to what you may be familiar with in Microsoft Windows. Different hard disk partitions, USB flash drives, memory cards (and even CD-ROMs and/or floppy disks, if you still use them) can all be mounted in directories under <code>/</code>, rather than relying on "drive letters" (such as <code>C:</code> or <code>D:</code>).</p>
+<p>While these devices can technically be mounted almost anywhere, Slackware provides sensible default locations:</p>
+<ul>
+<li>
+<p><strong>The <code>/mnt</code> directory:</strong> Its primary purpose is to provide a location for system administrators to mount block devices temporarily. You can mount volumes directly on <code>/mnt</code> (the traditional UNIX approach), use predefined subdirectories such as <code>/mnt/hd</code> or <code>/mnt/tmp</code>, or create custom mount points as needed.</p>
+</li>
+<li>
+<p><strong>The <code>/media</code> directory:</strong> Its purpose is to provide a standardized location across different Linux systems for users and desktop applications to mount removable media. For example, desktop environments (such as KDE) or file managers (like Konqueror) can utilize <code>/media</code> for auto-mounting devices. While Slackware traditionally defaults to using <code>/mnt</code> (e.g., <code>/mnt/cdrom</code> as the CD-ROM mount point in <code>/etc/fstab</code>), you can edit <code>/etc/fstab</code> if you prefer to strictly follow FHS (Filesystem Hierarchy Standard) recommendations.</p>
+</li>
+</ul>
+<p>Below is a breakdown of the standard directories found on virtually all Slackware Linux installations and their primary functions:</p>
+<table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>/</code></strong></td>
+<td>The root directory, under which all others exist</td>
+</tr>
+<tr>
+<td><strong><code>/bin</code></strong></td>
+<td>Minimal set of binary programs for all users</td>
+</tr>
+<tr>
+<td><strong><code>/boot</code></strong></td>
+<td>The kernel, initrd, and other requirements for booting Slackware</td>
+</tr>
+<tr>
+<td><strong><code>/dev</code></strong></td>
+<td>Collection of special files allowing direct access to hardware</td>
+</tr>
+<tr>
+<td><strong><code>/etc</code></strong></td>
+<td>System configuration files</td>
+</tr>
+<tr>
+<td><strong><code>/home</code></strong></td>
+<td>User directories where personal files and settings are stored</td>
+</tr>
+<tr>
+<td><strong><code>/lib</code></strong></td>
+<td>Core shared libraries needed to boot the system and run binaries in <code>/bin</code> and <code>/sbin</code></td>
+</tr>
+<tr>
+<td><strong><code>/lib64</code></strong></td>
+<td>Essential 64-bit system libraries (on 64-bit Slackware architectures)</td>
+</tr>
+<tr>
+<td><strong><code>/lost+found</code></strong></td>
+<td>Directory where <code>fsck</code> stores recovered file fragments after an unclean shutdown</td>
+</tr>
+<tr>
+<td><strong><code>/media</code></strong></td>
+<td>Directory for auto-mounting features in DBUS/HAL</td>
+</tr>
+<tr>
+<td><strong><code>/mnt</code></strong></td>
+<td>Places to temporarily mount removable media</td>
+</tr>
+<tr>
+<td><strong><code>/opt</code></strong></td>
+<td>Directory where some (typically proprietary) software may be installed</td>
+</tr>
+<tr>
+<td><strong><code>/proc</code></strong></td>
+<td>Kernel exported filesystem for process information</td>
+</tr>
+<tr>
+<td><strong><code>/root</code></strong></td>
+<td>The root user's home directory</td>
+</tr>
+<tr>
+<td><strong><code>/run</code></strong></td>
+<td>Volatile runtime data describing system state since the last boot (<code>tmpfs</code>)</td>
+</tr>
+<tr>
+<td><strong><code>/sbin</code></strong></td>
+<td>Minimal set of system or superuser binaries</td>
+</tr>
+<tr>
+<td><strong><code>/srv</code></strong></td>
+<td>Site-specific data such as web pages served by this system</td>
+</tr>
+<tr>
+<td><strong><code>/sys</code></strong></td>
+<td>Special kernel implimentation details</td>
+</tr>
+<tr>
+<td><strong><code>/tmp</code></strong></td>
+<td>Directory reserved for temporary files for all users</td>
+</tr>
+<tr>
+<td><strong><code>/usr</code></strong></td>
+<td>All non-essential programs, libraries, and shared files</td>
+</tr>
+<tr>
+<td><strong><code>/var</code></strong></td>
+<td>Regularly changing data such as log files</td>
+</tr>
+</tbody>
+</table>
+<h2 id="112-local-filesystem-types">11.2 Local Filesystem Types</h2>
+<p>The Linux kernel supports a wide variety of filesystems, allowing you to choose from a rich set of features tailored to your specific needs. Fortunately, the default filesystem choices in Slackware Linux are well-suited for almost any scenario, from general-purpose desktop computing to high-performance enterprise servers.</p>
+<p>The filesystem types listed below are enabled and supported during the Slackware installation process:</p>
+<h3 id="1121-ext2">11.2.1 ext2</h3>
+<p>ext2 is the oldest filesystem included in Slackware Linux for storing data on hard disks. Compared to other filesystems, ext2 is simplistic. It is faster than most others for reading and writing data, but does <strong>not include any journaling capability</strong>. This means that after a hard crash, the filesystem must be exhaustively checked to discover and (hopefully) fix any errors.</p>
+<p><code>ext2</code> is the oldest filesystem in the <code>ext</code> family included with Linux for storing data on block devices. Compared to modern filesystems, <code>ext2</code> is simplistic. While it offers fast read and write speeds due to its low metadata overhead, it does <strong>not include journaling capabilities</strong>. Consequently, after an unclean shutdown or hard system crash, the entire filesystem must undergo an exhaustive consistency check (<code>fsck</code>) to discover and repair errors. Today, <code>ext2</code> is primarily used for small boot partitions or solid-state flash media where minimizing write cycles is critical.</p>
+<h3 id="1122-ext3">11.2.2 ext3</h3>
+<p><code>ext3</code> is the direct successor to <code>ext2</code>. It was designed to replace <code>ext2</code> by adding <strong>journaling support</strong> while maintaining backwards compatibility with the existing <code>ext2</code> codebase. Journaling logs pending filesystem changes to a dedicated area before committing them to main storage, drastically reducing recovery times after a system power failure. In fact, <code>ext2</code> and <code>ext3</code> share a nearly identical on-disk structure, allowing seamless in-place conversion between the two without data loss. While highly reliable and supported by extensive recovery utilities, <code>ext3</code> requires periodic, full <code>fsck</code> checks at boot time, which can cause noticeable delays on large volumes.</p>
+<h3 id="1123-ext4">11.2.3 ext4</h3>
+<p><code>ext4</code> is the default and most widely recommended general-purpose filesystem for Slackware Linux across desktops, laptops, and a lot of enterprise servers. Building upon the foundation of <code>ext3</code>, <code>ext4</code> introduces substantial performance, capacity, and reliability improvements:</p>
+<ul>
+<li><strong>Extents:</strong> Replaces traditional block mapping with extents, improving large file performance and reducing disk fragmentation.</li>
+<li><strong>Delayed Allocation:</strong> Optimizes block allocation decisions right before writing data to disk, enhancing write speed and storage efficiency.</li>
+<li><strong>Scalability:</strong> Supports volume sizes up to 1 Exabyte (EB) and individual files up to 16 Terabytes (TB).</li>
+<li><strong>Faster Filesystem Checks:</strong> Unallocated block groups are skipped during <code>fsck</code>, making maintenance checks significantly faster than on <code>ext3</code>.</li>
+</ul>
+<p>For the vast majority of modern Slackware desktop and server installations, <code>ext4</code> provides the optimal balance of rock-solid stability and high performance.</p>
+<h3 id="1124-jfs">11.2.4 JFS</h3>
+<p><code>JFS</code> was contributed to the Linux kernel by IBM and is renowned for its low CPU usage and rapid responsiveness even under heavy server workloads. Designed for high-end enterprise systems, <code>JFS</code> handles scaling across massive storage volumes with ease. Its long history of rigorous testing makes it one of the most stable and reliable journaling filesystems available for Linux, particularly for Network-Attached Storage (NAS) appliances.</p>
+<h3 id="1125-btrfs">11.2.5 btrfs</h3>
+<p><code>Btrfs</code> is a modern <strong>Copy-on-Write (CoW)</strong> filesystem designed for advanced storage management and data integrity. Key features of <code>Btrfs</code> include:</p>
+<ul>
+<li><strong>Snapshots &amp; Subvolumes:</strong> Allows creating near-instantaneous, writable or read-only point-in-time system snapshots.</li>
+<li><strong>Data Integrity:</strong> Computes checksums for both data and metadata, enabling automatic detection and recovery from silent data corruption (<em>bit rot</em>).</li>
+<li><strong>Transparent Compression:</strong> Supports real-time data compression algorithms (such as <code>zstd</code>, <code>lzo</code>, and <code>zlib</code>) to save storage space and increase write throughput.</li>
+<li><strong>Integrated Volume Management:</strong> Supports multi-device pooling and RAID configurations directly at the filesystem level.</li>
+</ul>
+<p><code>Btrfs</code> is ideal for users who require advanced features like system rollbacks and storage pooling without relying on external logical volume managers.</p>
+<h3 id="1126-f2fs">11.2.6 f2fs</h3>
+<p><code>F2FS</code> was developed by Samsung specifically for NAND flash-based storage devices, such as Solid-State Drives (SSDs), NVMe storage, micro-SD cards, and eMMC chips. Unlike traditional filesystems designed around the geometry of spinning hard disk platters, <code>F2FS</code> uses a log-structured layout optimized for the internal characteristics of flash memory. This layout minimizes write amplification, extends drive lifespan, and delivers superior read/write performance on flash storage media.</p>
+<h3 id="1127-xfs">11.2.7 xfs</h3>
+<p>Originally developed by Silicon Graphics (SGI) for enterprise UNIX platforms, <code>XFS</code> is a mature 64-bit journaling filesystem engineered for high performance, high concurrency, and massive scalability. <code>XFS</code> excels at managing large files and colossal storage arrays, using extent-based allocation and dynamic inode allocation. While <code>XFS</code> consumes slightly more system RAM than simpler filesystems, its exceptional parallel I/O throughput makes it the premier choice for database servers, media rendering hosts, and large data repositories.</p>
+<h3 id="1128-swap">11.2.8 swap</h3>
+<p>Unlike standard filesystems designed to store files and directories, a <code>swap</code> partition (or swap file) serves as <strong>virtual memory</strong> for the Linux kernel. When physical RAM approaches full capacity, the kernel moves inactive memory pages out of RAM and writes them into swap space, preventing Out-Of-Memory (OOM) process crashes. </p>
+<p>Because accessing physical disk storage is exponentially slower than system RAM, heavy swap utilization results in system latency (<em>disk thrashing</em>). Swap should be treated as an essential safety net rather than a substitute for physical memory; if your system frequently relies on swap, adding more RAM is recommended.</p>
+<h3 id="1129-iso9660">11.2.9 iso9660</h3>
+<p><code>iso9660</code> is a standard filesystem specifically designed for optical media such as CDs and DVDs, as well as disk image files (<code>.iso</code>). Because optical media are read-only by nature, the Linux kernel includes native read support for <code>iso9660</code>, but does not support direct in-kernel writing. To master or generate <code>iso9660</code> images, user-space tools such as <code>mkisofs</code>, <code>xorriso</code>, or <code>growisofs</code> are used.</p>
+<p>In Slackware Linux, <code>iso9660</code> plays a crucial role: the official installation media (such as installer DVDs and live ISOs) use this format combined with <strong>Rock Ridge extensions</strong>, which allow POSIX file permissions, symbolic links, and long filenames to be preserved on optical media.</p>
+<h2 id="113-other-suportted-filesystems">11.3 Other suportted filesystems</h2>
+<p>In addition to the primary filesystems configured during installation, Slackware Linux supports a wide variety of additional filesystems through kernel drivers and user-space tools. Below is a breakdown of these filesystems and their primary use cases:</p>
+<ul>
+<li><strong><code>bcachefs</code></strong> — A modern Copy-on-Write (CoW) filesystem engineered for high performance, reliability, and advanced features such as multi-device caching, native encryption, data checksumming, and transparent compression.</li>
+<li><strong><code>bfs</code></strong> — The legacy Boot Filesystem used by UnixWare systems. Linux includes read-only support primarily for mounting and retrieving files from old UnixWare boot partitions.</li>
+<li><strong><code>cramfs</code></strong> — Compressed ROM Filesystem, a lightweight, read-only filesystem designed for memory-constrained embedded systems and bootable ROM images where storage space is critical.</li>
+<li><strong><code>exfat</code></strong> — Extended File Allocation Table, a proprietary filesystem created by Microsoft for high-capacity flash storage (such as SDXC cards and large USB drives). It removes the 4 GB individual file size limit of FAT32 while offering broad cross-platform compatibility.</li>
+<li><strong><code>f2fs</code></strong> — Flash-Friendly File System, developed by Samsung specifically for NAND flash memory media (SSDs, NVMe drives, SD cards, eMMC). It utilizes a log-structured architecture optimized to reduce write amplification and extend drive longevity.</li>
+<li><strong><code>fat</code></strong> — The core Linux kernel module providing underlying driver support for File Allocation Table filesystems (including FAT12, FAT16, and FAT32).</li>
+<li><strong><code>fuse.bcachefs</code></strong> — A user-space implementation of <code>bcachefs</code> operating via FUSE (Filesystem in Userspace), allowing systems lacking native in-kernel <code>bcachefs</code> driver modules to mount and access <code>bcachefs</code> volumes.</li>
+<li><strong><code>fuseblk.bcachefs</code></strong> — A block-device variant of FUSE utilized by mount helpers when accessing <code>bcachefs</code> volumes on physical block devices via user space.</li>
+<li><strong><code>minix</code></strong> — The historic filesystem created for the MINIX operating system. As the very first filesystem supported by the Linux kernel, it is retained today mainly for legacy compatibility and creating small floppy disk images.</li>
+<li><strong><code>msdos</code></strong> — The legacy MS-DOS FAT filesystem driver using strict 8.3 filename conventions, lacking support for modern long filenames.</li>
+<li><strong><code>ntfs</code></strong> — New Technology File System, the default filesystem for modern Microsoft Windows operating systems. Linux supports reading and writing NTFS partitions natively through kernel modules and user-space utilities such as <code>ntfs-3g</code>.</li>
+<li><strong><code>vfat</code></strong> — Virtual FAT, an extension to the MS-DOS FAT filesystem introduced with Microsoft Windows 95 to support long filenames (up to 255 characters). Sometimes you may need to share data between Windows and Linux computers when network transfer isn't an option, making <code>vfat</code> a reliable choice due to its universal operating system support. However, because it does not store POSIX Linux permissions, special mount options (such as <code>uid</code>, <code>gid</code>, and <code>umask</code>) must be used to allow non-root users proper access.</li>
+</ul>
+<h2 id="114-creating-and-formatting-a-filesystem">11.4 Creating and Formatting a Filesystem</h2>
+<p>Now that we have covered the different filesystems available in Slackware Linux, the next logical step is learning how to add, partition, and format a new storage drive.</p>
+<p>To demonstrate this process, we will add a new 30 GB virtual hard disk to our test machine.</p>
+<p>Before modifying any storage drive, list the existing disks and partition layouts using <code>fdisk -l</code>:</p>
+<pre><code class="language-bash">root@darkstar:~# fdisk -l
+Disk /dev/vda: 30 GiB, 32212254720 bytes, 62914560 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+Disk /dev/sda: 90 GiB, 96636764160 bytes, 188743680 sectors
+Disk model: QEMU HARDDISK
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: AEAF9752-02D6-494B-8878-6BB396807DF7
+
+Device         Start       End   Sectors  Size Type
+/dev/sda1       2048    206847    204800  100M EFI System
+/dev/sda2     206848   2303999   2097152    1G Linux filesystem
+/dev/sda3    2304000  10692607   8388608    4G Linux swap
+/dev/sda4   10692608 188741631 178049024 84.9G Linux filesystem
+root@darkstar:~#
+</code></pre>
+<p>In this output, <code>/dev/sda</code> contains the operating system, while <code>/dev/vda</code> is the newly added, unpartitioned 30 GiB drive.</p>
+<blockquote>
+<p>Warning: Disk partitioning and formatting are inherently destructive operations. Always verify that you are targeting the correct device node (such as <code>/dev/vda</code>), as executing partition or format commands on the wrong disk will cause permanent data loss!</p>
+</blockquote>
+<p>Execute <code>fdisk</code> pointing directly to the target device:</p>
+<p>Inside the interactive <code>fdisk</code> interface, execute the following sequence (pressing <kbd>Enter</kbd> after each command):</p>
+<ol>
+<li>Type <code>n</code> — Creates a new partition.</li>
+<li>Type <code>p</code> — Selects a primary partition type. (Note: On GPT disks or certain fdisk versions, it may skip this prompt and move directly to partition numbering).</li>
+<li>Type <code>1</code> — Assigns <code>1</code> as the partition number.</li>
+<li>Press <kbd>Enter</kbd> — Accepts the default starting sector (2048).</li>
+<li>Press <kbd>Enter</kbd> — Accepts the default ending sector, allocating the full 30 GiB capacity to the partition.</li>
+<li>Type <code>w</code> — Writes the new partition table to disk and exits fdisk.</li>
+</ol>
+<p>Here is the complete terminal interaction:</p>
+<pre><code class="language-bash">root@darkstar:~# fdisk /dev/vda
+
+Welcome to fdisk (util-linux 2.42.4).
+Changes will remain in memory only, until you decide to write them.
+Be careful before using the write command.
+
+Device does not contain a recognized partition table.
+Created a new DOS (MBR) disklabel with disk identifier 0x66aa0c2c.
+
+Command (m for help): n
+Partition type
+   p   primary (0 primary, 0 extended, 4 free)
+   e   extended (container for logical partitions)
+Select (default p): p
+Partition number (1-4, default 1): 1
+First sector (2048-62914559, default 2048): 
+Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-62914559, default 62914559): 
+
+Created a new partition 1 of type 'Linux' and of size 30 GiB.
+
+Command (m for help): w
+The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+</code></pre>
+<p>To verify that the new partition was created successfully, execute:</p>
+<pre><code class="language-bash">root@darkstar:~# fdisk -l
+Disk /dev/vda: 30 GiB, 32212254720 bytes, 62914560 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x66aa0c2c
+
+Device     Boot Start       End  Sectors Size Id Type
+/dev/vda1        2048  62914559 62912512  30G 83 Linux
+
+
+Disk /dev/sda: 90 GiB, 96636764160 bytes, 188743680 sectors
+Disk model: QEMU HARDDISK
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: AEAF9752-02D6-494B-8878-6BB396807DF7
+
+Device         Start       End   Sectors  Size Type
+/dev/sda1       2048    206847    204800  100M EFI System
+/dev/sda2     206848   2303999   2097152    1G Linux filesystem
+/dev/sda3    2304000  10692607   8388608    4G Linux swap
+/dev/sda4   10692608 188741631 178049024 84.9G Linux filesystem
+</code></pre>
+<p>Now that <code>/dev/vda1</code> exists, a filesystem must be written to the partition before it can store data. In Linux, filesystems are created using tools from the mkfs (make filesystem) family.</p>
+<p>To format the partition with ext4 (the standard general-purpose filesystem in Slackware):</p>
+<pre><code class="language-bash">root@darkstar:~# mkfs.ext4 /dev/vda1
+mke2fs 1.47.4 (6-Mar-2025)
+64-bit filesystem support is not enabled.  The larger fields afforded by this fe
+Discarding device blocks: done
+Creating filesystem with 7864064 4k blocks and 1966080 inodes
+Filesystem UUID: 9fc1a090-b99a-468c-9dcd-15a82503ef5f
+Superblock backups stored on blocks:
+        32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208,
+        4096000
+
+Allocating group tables: done
+Writing inode tables: done
+Creating journal (32768 blocks): done
+Writing superblocks and filesystem accounting information: done
+</code></pre>
+<blockquote>
+<p>Note: To format the partition using a different filesystem, use the corresponding tool, such as <code>mkfs.xfs /dev/vda1</code>, <code>mkfs.btrfs /dev/vda1</code>, or <code>mkfs.vfat /dev/vda1</code>.</p>
+</blockquote>
+<p>That it! The disk is done to use.</p>
+<h2 id="115-using-mount-umount-and-etcfstab">11.5 Using <code>mount</code>, <code>umount</code>, and <code>/etc/fstab</code></h2>
+<p>Now that a partition has been created and formatted (as demonstrated in the previous section with <code>/dev/vda1</code>), the filesystem must be <strong>mounted</strong> onto a directory before it can be used. </p>
+<p>In Linux, all storage devices are attached somewhere beneath the single root directory (<code>/</code>). There are no drive letters (such as <code>C:</code> or <code>D:</code>) like those found in Microsoft Windows.</p>
+<p>To attach a filesystem to the directory tree, we use the <code>mount</code> command. The target directory where the filesystem is attached is called a <strong>mount point</strong>. A standard location for temporarily mounting storage drives in Slackware is under <code>/mnt</code> (for example, <code>/mnt/hd</code>).</p>
+<p>The basic syntax for the <code>mount</code> command is:</p>
+<pre><code class="language-bash">darkstar:~# mount -t ext4 /dev/vda1 /mnt/hd
+
+</code></pre>
+<p>By default, when no specific options are declared, <code>mount</code> attaches the disk in read-write mode (<code>rw</code>) with standard system defaults. However, custom behavior can be defined using the <code>-o</code> flag.</p>
+<p>Below are some of the most common mount options:</p>
+<table>
+<thead>
+<tr>
+<th>ro</th>
+<th>read-only</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rw</code></td>
+<td>Mounts the filesystem in read-write mode (default)</td>
+</tr>
+<tr>
+<td><code>ro</code></td>
+<td>Mounts the filesystem in read-only mode (prevents any changes)</td>
+</tr>
+<tr>
+<td><code>defaults</code></td>
+<td>Applies standard default options (rw, suid, dev, exec, auto, nouser, async).</td>
+</tr>
+<tr>
+<td><code>noexec</code></td>
+<td>prevent execution of any files on the filesystem</td>
+</tr>
+<tr>
+<td><code>nosuid</code></td>
+<td>Disables Set-User-Identifier (SUID) and Set-Group-Identifier (SGID) bits for security</td>
+</tr>
+<tr>
+<td><code>uid=user</code></td>
+<td>Sets the user owner for all files (essential for non-POSIX filesystems like vfat or exfat)</td>
+</tr>
+<tr>
+<td><code>gid=group</code></td>
+<td>Sets the group owner for all files (essential for vfat, exfat, or ntfs)</td>
+</tr>
+<tr>
+<td><code>umask=mask</code></td>
+<td>Defines default permission masks for filesystems lacking native Linux permissions</td>
+</tr>
+</tbody>
+</table>
+<p>When you finish using a mounted storage device (especially removable devices like USB flash drives or optical media), you must safely unmount it before removal. This ensures that all cached data in memory is completely written (flushed) to physical storage.
+Unmounting is performed using the <code>umount</code> command, passing either the device node or the mount point directory:</p>
+<pre><code class="language-bash">darkstar:~# umount /mnt/hd
+
+</code></pre>
+<blockquote>
+<p>Troubleshooting: "Target is busy" If <code>umount</code> fails with a <code>target is busy</code> (or <code>device is busy</code>) error, a process or open terminal shell is actively using a file or directory inside that mount point. Move your terminal session out of the directory (e.g., run <code>cd /</code>), close any programs accessing files on that volume, and retry <code>umount</code>.</p>
+</blockquote>
+<p>Manually typing <code>mount</code> with full arguments every time the system boots or whenever a disk is inserted quickly becomes tedious. To automate this process, Slackware Linux relies on the <code>/etc/fstab</code> (Filesystem Table) configuration file.</p>
+<p>The <code>/etc/fstab</code> file acts as a system table listing all block devices, their assigned mount points, filesystem types, and default options.</p>
+<p>Let's inspect a typical Slackware <code>/etc/fstab</code> file using <code>cat</code>:</p>
+<pre><code class="language-bash">root@darkstar:~# cat /etc/fstab
+/dev/sda3        swap             swap        pri=1               0   0
+/dev/sda4        /                ext4        defaults            1   1
+/dev/sda2        /boot            ext4        defaults            1   2
+/dev/sda1        /boot/efi        vfat        defaults            1   0
+#/dev/cdrom      /mnt/cdrom       auto        noauto,owner,ro,comment=x-gvfs-sho
+/dev/fd0         /mnt/floppy      auto        noauto,owner        0   0
+devpts           /dev/pts         devpts      gid=5,mode=620      0   0
+proc             /proc            proc        defaults            0   0
+tmpfs            /dev/shm         tmpfs       nosuid,nodev,noexec 0   0
+</code></pre>
+<p>The <code>/etc/fstab</code> file uses 6 distinct columns:</p>
+<ol>
+<li><strong>Device Specifier</strong>: The block device node (e.g., <code>/dev/sda1</code>, <code>/dev/sda2</code>)</li>
+<li><strong>Mount Point</strong>: The target directory where the volume is attached (e.g., <code>/boot</code> or <code>/</code>).</li>
+<li><strong>Filesystem Type</strong>: The filesystem driver (e.g., <code>ext4, vfat, swap, auto</code>).</li>
+<li><strong>Mount Options</strong>: Comma-separated mount parameters (e.g., <code>defaults, noauto,owner,ro,users</code>).</li>
+<li><strong>Dump Frequency</strong>: Used by the legacy dump backup utility (<code>0</code> disables dump backups).</li>
+<li><strong>FSCK Pass Number</strong>: Determines the check sequence for fsck at boot time (<code>1</code> for root <code>/</code>, <code>2</code> for secondary local filesystems, <code>0</code> to skip).</li>
+</ol>
+<p>To ensure that the newly created partition <code>/dev/vda1</code> is automatically mounted every time Slackware Linux boots, you can add an entry for it in the <code>/etc/fstab</code> configuration file.</p>
+<p>Using a text editor like <code>vi</code> (as covered in Chapter 12), open <code>/etc/fstab</code> with <code>root</code> privileges:</p>
+<pre><code class="language-bash">root@darkstar:~# cat /etc/fstab
+/dev/sda3        swap             swap        pri=1               0   0
+/dev/sda4        /                ext4        defaults            1   1
+/dev/sda2        /boot            ext4        defaults            1   2
+/dev/sda1        /boot/efi        vfat        defaults            1   0
+/dev/vda1        /mnt/hd          ext4        defaults            0   2
+#/dev/cdrom      /mnt/cdrom       auto        noauto,owner,ro,comment=x-gvfs-sho
+/dev/fd0         /mnt/floppy      auto        noauto,owner        0   0
+devpts           /dev/pts         devpts      gid=5,mode=620      0   0
+proc             /proc            proc        defaults            0   0
+tmpfs            /dev/shm         tmpfs       nosuid,nodev,noexec 0   0
+</code></pre>
+<p>With this entry in place, <code>/dev/vda1</code> will automatically mount to <code>/mnt/hd</code> upon every system reboot (or whenever <code>mount -a</code> is executed), making storage immediately accessible without manual intervention.</p>
+<h2 id="116-network-filesystems">11.6 Network Filesystems</h2>
+<p>In addition to local filesystems, Slackware supports a number of network filesystems as both client and server. This allows you to share data between multiple computers transparently. We'll discuss the two most common: NFS and SMB.</p>
+<h3 id="1161-nfs">11.6.1 NFS</h3>
+<p>NFS (Network File System) is a widely used protocol in UNIX and Linux environments for sharing files and directories across a network. One of its primary advantages is that it preserves native POSIX Linux file permissions (ownership, groups, and access rights) seamlessly between the client and server.</p>
+<p>Before mounting a remote NFS share in Slackware Linux, the Remote Procedure Call (RPC) daemon must be running. Slackware manages RPC services through the <code>/etc/rc.d/rc.rpc</code> initialization script.</p>
+<p>To enable RPC automatically at boot and start it for your current session, make the script executable and launch it:</p>
+<pre><code class="language-bash">darkstar:~# chmod +x /etc/rc.d/rc.rpc 
+darkstar:~# /etc/rc.d/rc.rpc start
+
+</code></pre>
+<p>Mounting an NFS share is very similar to mounting a local filesystem. Instead of specifying a physical block device (such as <code>/dev/vda1</code>), you pass the remote server's hostname or IP address, followed by a colon (<code>:</code>) and the path to the remote exported directory:</p>
+<pre><code class="language-bash">darkstar:~# mount -t nfs darkstar.example.com:/home /home
+</code></pre>
+<p>In this example, the local directory <code>/home</code> acts as the mount point. All files and directories inside <code>/home</code> appear and function as if they were stored on the local hard drive, even though the data actually resides on the remote server (<code>darkstar.example.com</code>).</p>
+<blockquote>
+<p>Note: Setting up an NFS server requires configuring exported directories in <code>/etc/exports</code> and running <code>/etc/rc.d/rc.nfsd</code>. For details on server-side configuration, consult the exports(5) man page or official Slackware documentation.</p>
+</blockquote>
+<h3 id="1162-smb">11.6.2 SMB</h3>
+<p>SMB (Server Message Block) is the standard network file-sharing protocol used in Microsoft Windows environments. Connecting to SMB shares (commonly referred to as Samba shares) from a Slackware Linux client is straightforward and allows seamless connectivity across heterogeneous networks.</p>
+<blockquote>
+<p>Note: Exporting SMB shares from a Slackware server is handled by the Samba suite and configured via <code>/etc/samba/smb.conf</code>. Configuring Samba as a server service is beyond the scope of this chapter; consult the <code>smb.conf</code>(5) manual page or official documentation for server-side setup.</p>
+</blockquote>
+<p>Mounting a remote SMB share works similarly to mounting an NFS share or a local filesystem. However, SMB requires specifying network location parameters, a target share name, and valid authentication credentials (username and password):</p>
+<pre><code class="language-bash">darkstar:~# mount -t cifs //darkstar/home /home -o username=name,password=secret
+</code></pre>
+<p><strong>Why cifs instead of smbfs?</strong></p>
+<p>You might notice that the filesystem type specified is <code>cifs</code> rather than <code>smbfs</code>. In older Linux kernels, <code>smbfs</code> was used to mount Samba shares. However, <code>smbfs</code> has been deprecated and replaced by the modern CIFS (Common Internet File System) driver, which provides significantly better performance, enhanced security, and full POSIX compliance.</p>
+<p><strong>Secure Credential Management</strong></p>
+<p>Passing a clear-text password directly on the command line or storing it inside <code>/etc/fstab</code> poses a security risk. To protect sensitive credentials, you can store your login information in a restricted credentials file and reference it with the <code>credentials</code> mount option.</p>
+<p>First, create the credentials file containing your username and password:</p>
+<pre><code class="language-bash">darkstar:~# echo &quot;username=user&quot; &gt; /etc/creds-home 
+darkstar:~# echo &quot;password=secret&quot; &gt;&gt; /etc/creds-home 
+</code></pre>
+<p>Next, restrict file permissions so that only the root superuser can read it:</p>
+<pre><code class="language-bash">darkstar:~# chmod 600 /etc/creds-home
+</code></pre>
+<p>Finally, mount the SMB share using the <code>credentials</code> file option:</p>
+<pre><code class="language-bash">darkstar:~# mount -t cifs //darkstar/home -o credentials=/etc/creds-home
+</code></pre>
+<p>Using a secured credentials file prevents unauthorized local users from viewing your network passwords in process lists or system configuration files.</p></section><nav class="chapter-nav" aria-label="Chapter navigation"><a href="chapter_10.html">&larr; Previous</a><a href="index.html">Main Menu</a><a href="chapter_12.html">Next &rarr;</a></nav></main>
+</body>
+</html>

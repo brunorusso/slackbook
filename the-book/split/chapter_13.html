@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>13. Emacs</title>
+  <style>
+    :root { --page-bg: #faf8f4; --panel-bg: #ffffff; --border: #d8d3c6; --text: #1f2933; --accent: #005a9c; --code-bg: #f3f4f6; }
+    body { margin: 0; background: var(--page-bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.7; }
+    main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .book-section, .book-menu { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem 1.5rem 2rem; }
+    .book-section img { max-width: 100%; height: auto; display: block; margin: 1rem auto; }
+    .book-section pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid var(--border); padding: 0.55rem; }
+    .chapter-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+    .chapter-nav a { color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 0.9rem; }
+    .chapter-nav a:hover { background: #eef6fb; }
+</style>
+</head>
+<body>
+  <main><section id="chapter_13" class="book-section"><h1 id="13-emacs">13. Emacs</h1>
+<h2 id="131-what-is-emacs">13.1 What is Emacs?</h2>
+<p><code>vi</code> and its clones are functional, fast, and powerful text editors. However, traditional <code>vi</code> is not particularly extensible. While <code>vim</code> breaks this trend by being both lightweight and highly extensible, many users prefer an editor with even greater customization capabilities and built-in features. This is why many system administrators and programmers prefer <strong>GNU Emacs</strong>.</p>
+<p><code>Emacs</code> takes extensibility to the next level. Outside of a minimal core written in C for performance, the vast majority of <code>Emacs</code> is written in <strong>Emacs Lisp</strong> (Elisp)—a dialect of the Lisp programming language. Nearly all of <code>Emacs</code> is exposed to the user, allowing you to configure, tweak, or completely extend the editor at will.</p>
+<p>Over the decades, the community has written an incredible variety of extensions in Emacs Lisp, ranging from syntax highlighting for obscure languages to full web browsers, email clients, and terminal emulators. In fact, <code>Emacs</code> even includes a <code>vi</code> emulation mode (such as <code>viper</code> or <code>evil-mode</code>), allowing you to enjoy modal editing while leveraging the underlying power of the <code>Emacs</code> environment.</p>
+<p>Like <code>vi</code>, there are multiple implementations of <code>Emacs</code> (collectively referred to as "emacsen"). However, the most widely used variant—and the one included with Slackware Linux—is <strong>GNU Emacs</strong>. When people mention "Emacs", they are almost always referring to GNU Emacs.</p>
+<p>Unlike <code>vi</code>, <code>Emacs</code> operates more like a traditional editor by default. It is modeless, meaning most actions and keyboard shortcuts are performed using modifier keys (such as <kbd>Ctrl</kbd> and <kbd>Alt</kbd>) without needing to switch between Command and Insert modes. You can open a file and immediately begin typing without worrying about which operational mode is active.</p>
+<h2 id="132-starting-out">13.2 Starting Out</h2>
+<p><code>Emacs</code> can be started simply by running the <code>emacs</code> command in your terminal. When launched in a console without any arguments, <code>Emacs</code> displays a startup screen containing helpful documentation links and tutorial options.</p>
+<p><img alt="image" src="img/emacs-gui.png"></p>
+<p>If you are running the X Window System, <code>Emacs</code> may launch its graphical user interface (GUI) by default. If you prefer running it directly inside your terminal console, invoke it with the <code>-nw</code> (<em>no window</em>) flag:</p>
+<pre><code class="language-bash">darkstar:~$ emacs -nw
+</code></pre>
+<p><img alt="image" src="img/emacs.png"></p>
+<p>While on the startup screen, you can navigate using the keyboard arrow keys. Underlined items are links that can be activated by moving the cursor over them and pressing <kbd>Enter</kbd>.</p>
+<p><strong>Understanding Emacs Key Notation</strong></p>
+<p><code>Emacs</code> keyboard shortcuts rely heavily on modifier keys and use a specific shorthand notation throughout manuals and built-in help:</p>
+<ul>
+<li><code>C- (Control)</code>: Hold down the <kbd>Ctrl</kbd> key while pressing the specified key. For example, <kbd>C-h</kbd> means holding <kbd>Ctrl</kbd> and pressing <kbd>h</kbd>.</li>
+<li><code>M- (Meta)</code>: Hold down the <kbd>Meta</kbd> key (mapped to <kbd>Alt</kbd> on modern keyboards) or press <kbd>Esc</kbd> before the key. For example, <kbd>M-x</kbd> means holding <kbd>Alt</kbd> and pressing <kbd>x</kbd>.</li>
+<li><code>Sequential Key Combinations</code>: Sequences such as <kbd>C-x C-c</kbd> mean holding <kbd>Ctrl</kbd> and pressing <kbd>x</kbd>, then holding <kbd>Ctrl</kbd> and pressing <kbd>c</kbd>. Conveniently, <kbd>C-x C-c</kbd> is the command to save modified buffers and exit Emacs.</li>
+</ul>
+<p><strong>Opening, Editing, and Saving Files</strong></p>
+<p>You can also launch <code>Emacs</code> directly with a filename as an argument:</p>
+<pre><code class="language-bash">darkstar:~\$ emacs chapter_13.md
+</code></pre>
+<p><strong>Saving Files (C-x C-s)</strong></p>
+<p>To save your changes back to disk, press <kbd>C-x C-s</kbd>.</p>
+<p>If you are creating a new file, <code>Emacs</code> will prompt you for a filename in the minibuffer—the single text input line located at the very bottom of the screen. Type your desired filename and press <kbd>Enter</kbd>.</p>
+<p>If you make a mistake or want to cancel any active minibuffer prompt, press <kbd>C-g</kbd> to abort the current command.</p>
+<blockquote>
+<p>Note: Tab completion is available in the minibuffer for filenames and command names.</p>
+</blockquote>
+<p><strong>Managing Files and Buffers (C-x C-f, C-x b, C-x C-b)</strong></p>
+<p>In <code>Emacs</code>, open files are held in memory structures called buffers.</p>
+<ul>
+<li>Opening or Creating Files (C-x C-f): Press <kbd>C-x C-f</kbd> (find-file) to open another file within the same Emacs session. Enter the file path in the minibuffer. If the file does not exist, Emacs creates a new buffer for it, which will be written to disk when saved (<kbd>C-x C-s</kbd>).</li>
+<li>Switching Buffers (C-x b): Opening a new file does not close previously opened files. To switch back to an open buffer, press <kbd>C-x b</kbd> (switch-to-buffer), type the buffer name in the minibuffer, and press <kbd>Enter</kbd>.</li>
+<li>Listing All Buffers (C-x C-b): Press <kbd>C-x C-b</kbd> (list-buffers) to open a split window displaying all active buffers.</li>
+</ul>
+<h2 id="133-how-to-move-around">13.3 How to Move Around</h2>
+<p>Like <code>vi</code>, <code>Emacs</code> predates dedicated arrow keys on standard computer keyboards. While modern implementations of <code>Emacs</code> fully support navigation via arrow keys, using native keyboard shortcuts allows you to move through files efficiently without taking your hands off the main typing row.</p>
+<p>While <code>vi</code> movement keys (<code>h</code>, <code>j</code>, <code>k</code>, <code>l</code>) focus on ergonomic home-row positioning, <code>Emacs</code> movement keys are <strong>mnemonic</strong>—designed around the first letter of each corresponding motion:</p>
+<ul>
+<li><strong><code>f</code></strong> = <strong>F</strong>orward</li>
+<li><strong><code>b</code></strong> = <strong>B</strong>ackward</li>
+<li><strong><code>n</code></strong> = <strong>N</strong>ext line</li>
+<li><strong><code>p</code></strong> = <strong>P</strong>revious line</li>
+</ul>
+<p>Below is a reference of basic character and line movement keybindings:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>C-f</kbd></td>
+<td>Move the cursor one character to the right (<strong>f</strong>orward)</td>
+</tr>
+<tr>
+<td><kbd>C-b</kbd></td>
+<td>Move the cursor one character to the left (<strong>b</strong>ackward)</td>
+</tr>
+<tr>
+<td><kbd>C-n</kbd></td>
+<td>Move the cursor one line down (<strong>n</strong>ext)</td>
+</tr>
+<tr>
+<td><kbd>C-p</kbd></td>
+<td>Move the cursor one line up (<strong>p</strong>revious)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Repeating Movement Commands</strong></p>
+<p>Just as with <code>vi</code>, you can repeat movement actions by passing a numeric multiplier:</p>
+<ul>
+<li><strong>Using the Universal Argument (<code>C-u</code>):</strong> Type <kbd>C-u</kbd> followed by a number and the movement command. For example, <kbd>C-u 10 C-p</kbd> moves the cursor up 10 lines, and <kbd>C-u 5 C-f</kbd> moves it 5 characters forward.</li>
+<li><strong>Using Meta Digits (<code>M-</code>):</strong> Hold the <kbd>Meta</kbd> (<kbd>Alt</kbd>) key while typing the numbers. For example, <kbd>M-1 M-0 C-p</kbd> moves the cursor 10 lines up, and <kbd>M-5 C-f</kbd> moves it 5 characters to the right.</li>
+</ul>
+<h2 id="134-getting-help">13.4 Getting Help</h2>
+<p><code>Emacs</code> contains an extensive built-in help system, to the point that it is often described as a "self-documenting" editor. This is because it provides interactive mechanisms to inspect keybindings, look up function descriptions, and search manual topics directly within your editing session without needing an external browser or terminal.</p>
+<p>All help commands share the <strong><kbd>C-h</kbd></strong> prefix. Below are some of the most useful documentation functions:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>C-h t</kbd></td>
+<td>Open the interactive <strong>Emacs Tutorial</strong></td>
+</tr>
+<tr>
+<td><kbd>C-h f</kbd> <code>FUNCTION-NAME</code> <kbd>Enter</kbd></td>
+<td>Display documentation for a specific function</td>
+</tr>
+<tr>
+<td><kbd>C-h k</kbd> <code>KEY-SEQUENCE</code></td>
+<td>Describe the function bound to a key sequence (e.g., <kbd>C-h k C-x C-c</kbd>)</td>
+</tr>
+<tr>
+<td><kbd>C-h ?</kbd></td>
+<td>Display a list of all available help options</td>
+</tr>
+</tbody>
+</table>
+<p>The interactive tutorial launched by <strong><kbd>C-h t</kbd></strong> is especially recommended if you are new to <code>Emacs</code> and need hands-on practice with basic navigation and text manipulation commands.</p>
+<h2 id="135-calling-functions">13.5 Calling Functions</h2>
+<p>As noted earlier, <code>Emacs</code> exposes a vast number of internal functions for interactive use. Many common actions—such as opening or saving files—are bound directly to keyboard shortcuts. However, thousands of other functions (such as toggling display modes or navigating to specific positions) are not bound to any default key combination.</p>
+<p>To execute any interactive function by name, press <strong><kbd>M-x</kbd></strong> (<em>execute-extended-command</em>). This opens a prompt in the minibuffer at the bottom of the screen where you can type the function name and press <kbd>Enter</kbd>.</p>
+<p>For example, to move the cursor to the end of the current line using its function name, you would press:</p>
+<p><kbd>M-x</kbd> <code>end-of-line</code> <kbd>Enter</kbd></p>
+<p>The cursor immediately moves to the end of the line.</p>
+<blockquote>
+<p>Note: Tab completion is fully supported in the minibuffer when typing function names after pressing <kbd>M-x</kbd>, making it easy to search for and run commands even if you only remember part of their name.</p>
+</blockquote>
+<h2 id="136-emacs-cheat-sheet">13.6 Emacs Cheat Sheet</h2>
+<p>While <code>Emacs</code> can be simple to use once you get the hang of basic concepts, its vast scope can easily feel overwhelming. Below is a categorized reference guide covering the most essential <code>Emacs</code> commands. </p>
+<blockquote>
+<p>Note: Advanced features, detailed selection modes, and customization options are fully documented in the built-in <code>Emacs</code> manual (<kbd>C-h r</kbd>) and online tutorials.</p>
+</blockquote>
+<p><strong>Cursor Movement &amp; Navigation</strong></p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>C-f</kbd> / <kbd>C-b</kbd></td>
+<td>Move cursor forward / backward one character</td>
+</tr>
+<tr>
+<td><kbd>C-n</kbd> / <kbd>C-p</kbd></td>
+<td>Move cursor down / up one line</td>
+</tr>
+<tr>
+<td><kbd>M-f</kbd> / <kbd>M-b</kbd></td>
+<td>Move cursor forward / backward one word</td>
+</tr>
+<tr>
+<td><kbd>C-a</kbd> / <kbd>C-e</kbd></td>
+<td>Jump to the beginning / end of the current line</td>
+</tr>
+<tr>
+<td><kbd>M-x beginning-of-line</kbd></td>
+<td>Move to beginning of current line (via function call)</td>
+</tr>
+<tr>
+<td><kbd>M-x end-of-line</kbd></td>
+<td>Move to end of current line (via function call)</td>
+</tr>
+<tr>
+<td><kbd>M-&lt;</kbd> / <kbd>M-&gt;</kbd></td>
+<td>Jump to the beginning / end of the buffer</td>
+</tr>
+<tr>
+<td><kbd>M-1 M-0 C-n</kbd> (or <kbd>C-u 10 C-n</kbd>)</td>
+<td>Move down 10 lines (using numeric argument)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Editing, Selection &amp; Kill Ring (Copy / Cut / Paste)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>C-Space</kbd></td>
+<td>Set mark to start text selection (press again to toggle selection mode)</td>
+</tr>
+<tr>
+<td><kbd>C-w</kbd></td>
+<td><strong>Cut</strong> (kill) selected region and store it in the kill ring</td>
+</tr>
+<tr>
+<td><kbd>M-w</kbd></td>
+<td><strong>Copy</strong> selected region into the kill ring</td>
+</tr>
+<tr>
+<td><kbd>C-y</kbd></td>
+<td><strong>Paste</strong> (yank) the contents of the kill ring at cursor position</td>
+</tr>
+<tr>
+<td><kbd>C-k</kbd></td>
+<td>Kill text from cursor position to the end of the current line</td>
+</tr>
+<tr>
+<td><kbd>C-/</kbd></td>
+<td><strong>Undo</strong> previous action (includes stepping back through undo history)</td>
+</tr>
+<tr>
+<td><kbd>Insert</kbd></td>
+<td>Toggle between Insert mode and Overwrite mode</td>
+</tr>
+<tr>
+<td><kbd>C-g</kbd></td>
+<td><strong>Cancel</strong> current operation or active minibuffer prompt</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Incremental Search &amp; Replace</strong></p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>C-s</kbd> <code>text</code> <kbd>Enter</kbd></td>
+<td>Search <strong>forward</strong> incrementally for <code>text</code> (press <kbd>C-s</kbd> again for next match)</td>
+</tr>
+<tr>
+<td><kbd>C-r</kbd> <code>text</code> <kbd>Enter</kbd></td>
+<td>Search <strong>backward</strong> incrementally for <code>text</code> (press <kbd>C-r</kbd> again for previous match)</td>
+</tr>
+<tr>
+<td><kbd>M-%</kbd> <code>old</code> <kbd>Enter</kbd> <code>new</code> <kbd>Enter</kbd></td>
+<td>Query replace <code>old</code> with <code>new</code> (press <kbd>y</kbd> to replace, <kbd>n</kbd> to skip, <kbd>!</kbd> for all)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Help, Commands &amp; Menu Bar</strong></p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>C-h t</kbd></td>
+<td>Launch the interactive <strong>Emacs Tutorial</strong></td>
+</tr>
+<tr>
+<td><kbd>C-h f</kbd> <code>FUNCTION-NAME</code> <kbd>Enter</kbd></td>
+<td>Display documentation for a specific function</td>
+</tr>
+<tr>
+<td><kbd>C-h k</kbd> <code>KEY-SEQUENCE</code></td>
+<td>Show documentation for the function bound to a key sequence</td>
+</tr>
+<tr>
+<td><kbd>C-h ?</kbd></td>
+<td>Display all available help functions</td>
+</tr>
+<tr>
+<td><kbd>M-x</kbd> <code>FUNCTION-NAME</code> <kbd>Enter</kbd></td>
+<td>Call an interactive function by name</td>
+</tr>
+<tr>
+<td><kbd>M-`</kbd></td>
+<td>Access the top menu bar from terminal mode</td>
+</tr>
+</tbody>
+</table>
+<p><strong>File &amp; Session Management</strong></p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>C-x C-f</kbd></td>
+<td>Open (find) a file or create a new buffer</td>
+</tr>
+<tr>
+<td><kbd>C-x C-s</kbd></td>
+<td>Save current buffer to disk</td>
+</tr>
+<tr>
+<td><kbd>C-x C-w</kbd> <code>new-file.txt</code> <kbd>Enter</kbd></td>
+<td>"Save As" (write buffer contents to <code>new-file.txt</code>)</td>
+</tr>
+<tr>
+<td><kbd>C-x C-c</kbd></td>
+<td><strong>Exit Emacs</strong> (prompts to save modified buffers before quitting)</td>
+</tr>
+</tbody>
+</table></section><nav class="chapter-nav" aria-label="Chapter navigation"><a href="chapter_12.html">&larr; Previous</a><a href="index.html">Main Menu</a><a href="chapter_14.html">Next &rarr;</a></nav></main>
+</body>
+</html>

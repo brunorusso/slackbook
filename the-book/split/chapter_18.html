@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>18. Keeping Track of Updates</title>
+  <style>
+    :root { --page-bg: #faf8f4; --panel-bg: #ffffff; --border: #d8d3c6; --text: #1f2933; --accent: #005a9c; --code-bg: #f3f4f6; }
+    body { margin: 0; background: var(--page-bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.7; }
+    main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .book-section, .book-menu { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem 1.5rem 2rem; }
+    .book-section img { max-width: 100%; height: auto; display: block; margin: 1rem auto; }
+    .book-section pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid var(--border); padding: 0.55rem; }
+    .chapter-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+    .chapter-nav a { color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 0.9rem; }
+    .chapter-nav a:hover { background: #eef6fb; }
+</style>
+</head>
+<body>
+  <main><section id="chapter_18" class="book-section"><h1 id="18-keeping-track-of-updates">18. Keeping Track of Updates</h1>
+<h2 id="181-the-stable-branch">18.1 The -stable Branch</h2>
+<p>After a new version of Slackware is released, the Slackware development team releases updated packages to fix security vulnerabilities and critical bugs as needed. Therefore, it is essential to stay up to date with patches released for your specific release of Slackware, officially referred to as the <strong>-stable</strong> branch. </p>
+<p>There is also a <strong>-current</strong> branch, which serves as the active development tree for the next upcoming stable release. Because <strong>-current</strong> undergoes frequent and potentially disruptive updates, running it requires a willingness to handle system breakage and troubleshoot issues independently. For daily use and production environments, sticking with the <strong>-stable</strong> branch is strongly recommended.</p>
+<p>Since <strong>-stable</strong> package updates are released after official installation media are produced, they must be downloaded from the Internet. Numerous organizations and universities worldwide maintain public Slackware mirrors containing the full repository tree, like this example: https://mirrors.slackware.com/slackware/slackware-15.0/  (or specifically the <code>patches/</code> directory).</p>
+<p>Updates can be accessed via <strong>HTTP/HTTPS</strong>, <strong>FTP</strong>, or synchronized using <strong>rsync</strong>. To locate an official or geographically close mirror, consult the Slackware mirror list at <a href="https://www.slackware.com/getslack/">https://www.slackware.com/getslack/</a>. Choosing a mirror geographically close to your location ensures faster transfer speeds and reduces overall network latency.</p>
+<p><strong>Monitoring Updates via ChangeLog.txt</strong></p>
+<p>The most reliable way to monitor security patches and package revisions is by inspecting the <code>ChangeLog.txt</code> file maintained at the root of every updated mirror repository.</p>
+<p>You can inspect the <code>ChangeLog.txt</code> file directly from your terminal using <code>wget</code> piped into <code>less</code>:</p>
+<pre><code class="language-bash">darkstar:~$ wget -O - https://mirrors.slackware.com/slackware/slackware-15.0/ChangeLog.txt | less
+Sat Nov  7 23:41:05 UTC 2026
+patches/packages/ca-certificates-20261107-noarch-1_slack15.0.txz:  Upgraded.
+  This update provides the latest CA certificates to check for the
+  authenticity of SSL connections.
++--------------------------+
+Fri Nov  6 23:52:17 UTC 2026
+patches/packages/httpd-2.4.70-i586-1_slack15.0.txz:  Upgraded.
+  This update fixes bugs and security issues.
+  For more information, see:
+    https://downloads.apache.org/httpd/CHANGES_2.4.70
+  (* Security fix *)
+... more and more lines ..
+</code></pre>
+<h2 id="182-security-update-mailing-list">18.2 Security Update Mailing List</h2>
+<p>While the Slackware team occasionally releases updated bugfix-only packages, most system administrators are primarily interested in security advisories for vulnerabilities discovered after a <strong>-stable</strong> release.</p>
+<p>To keep users informed, the Slackware development team maintains an official mailing list that delivers advisories whenever updated packages are issued for critical security issues.</p>
+<p><strong>Subscribing to the Security List</strong></p>
+<p>To subscribe to the mailing list:</p>
+<ol>
+<li>Send an email to <code>&lt;majordomo@slackware.com&gt;</code>.</li>
+<li>In the subject line use subscribe <code>slackware-security</code> and place the following single line in the <strong>body</strong> of the message:</li>
+</ol>
+<pre><code class="language-text">subscribe slackware-security
+</code></pre>
+<h2 id="183-slackwares-roadmap">18.3 Slackware's Roadmap</h2>
+<p>By default, Slackware does not follow a fixed business roadmap or a rigid release schedule, as target release dates in software development are often pure speculation. It is impossible to predict exactly how much time is required to integrate major upstream package updates, resolve complex dependencies, and thoroughly test system stability.</p>
+<p>As new packages and components are prepared for an upcoming release, they are continuously built and uploaded into the <strong>-current</strong> development tree. If the <strong>-current</strong> tree is temporarily frozen or unlinked on repository mirrors, it typically indicates that a new stable version of Slackware has just been officially released. A new <strong>-current</strong> tree is initialized shortly after each stable release to begin the next development cycle.</p>
+<h2 id="184-development-version">18.4 Development version</h2>
+<p>As noted earlier, the active development version of Slackware is publicly accessible within the <strong>-current</strong> directory across official repository mirrors.</p>
+<p>For 64-bit x86_64 architectures, the primary development tree can be browsed at:</p>
+<ul>
+<li><strong>Slackware 64-bit <code>-current</code> Mirror:</strong> <a href="https://mirrors.slackware.com/slackware/slackware64-current/">https://mirrors.slackware.com/slackware/slackware64-current/</a></li>
+</ul>
+<p>Users and testers who wish to follow ongoing changes, inspect new package additions, or update a testing machine can sync directly against this tree using mirrors, <code>rsync</code>, or package management tools configured for the <strong>-current</strong> branch.</p>
+<h2 id="185-upgrading-slackware-versions">18.5 Upgrading Slackware Versions</h2>
+<p>Upgrading from one major release of Slackware to another is considerably more complex than simply updating individual security patches. Each new release introduces widespread changes—and while many are minor, some structural changes can cause severe system breakage if you do not prepare for them properly.</p>
+<p>Unlike many Linux distributions that rely on fully automated upgrade scripts, Slackware maintains a <strong>hands-on philosophy</strong>, putting you in full control of the upgrade process (I love it!).</p>
+<p><strong>Step-by-Step Upgrade Guidelines</strong></p>
+<p>Before attempting an operating system upgrade, follow these essential guidelines:</p>
+<ol>
+<li>
+<p><strong>Evaluate Necessity:</strong>
+   The most important (and frequently overlooked) step is deciding whether an upgrade is actually necessary. If your current installation is stable, secure, and fully meets your operational requirements, upgrading to a newer release may not be needed.</p>
+</li>
+<li>
+<p><strong>Read <code>CHANGES_AND_HINTS.TXT</code>:</strong>
+   If you decide to proceed, carefully read the <code>CHANGES_AND_HINTS.TXT</code> file located on your installation media or mirror repository. This document is actively updated during each development cycle and details key architecture changes, deprecated packages, and workarounds.</p>
+</li>
+<li>
+<p><strong>Consult <code>UPGRADE.TXT</code>:</strong>
+   Thoroughly read <code>UPGRADE.TXT</code> before executing any commands. This file outlines the official, recommended sequence of package upgrades and configuration adjustments required for a successful transition.</p>
+</li>
+<li>
+<p><strong>Create Full Backups:</strong>
+   Always back up critical configuration files and personal data before starting an upgrade. At a minimum, create backups of the <strong><code>/etc</code></strong> (system configurations) and <strong><code>/home</code></strong> (user data) directories. Having complete backups ensures you can restore your system or perform a clean installation if the upgrade encounters critical issues.</p>
+</li>
+</ol>
+<p><strong>Fresh Install vs. In-Place Upgrade</strong></p>
+<p>After reviewing <code>CHANGES_AND_HINTS.TXT</code> and <code>UPGRADE.TXT</code>, many system administrators find that backing up user data and performing a <strong>fresh installation</strong> of the new Slackware release is cleaner, faster, and far less prone to configuration conflicts than attempting a complex in-place upgrade.</p>
+<p>Because every new version of Slackware introduces unique changes, static instructions in external guides quickly become outdated. <strong>Always rely directly on the official documentation included on your Slackware installation media or repository mirror.</strong></p>
+<h2 id="186-practical-upgrade-workflow">18.6 Practical Upgrade Workflow</h2>
+<p>After evaluating the benefits and risks of upgrading to a new Slackware version, you can proceed with the upgrade process. While the exact procedures may vary slightly between releases, the general workflow follows the official <code>UPGRADE.TXT</code> guidelines:</p>
+<ol>
+<li><strong>Download the new package tree:</strong> Download all packages for the target Slackware release from an official mirror (or mount the installation DVD/ISO).</li>
+<li><strong>Follow the recommended <code>UPGRADE.TXT</code> sequence:</strong></li>
+<li><strong>Switch to single-user mode:</strong> Run <code>init 1</code> to prevent active background daemons and user sessions from interfering with library updates.</li>
+<li><strong>Remove obsolete packages:</strong> Remove packages that have been deprecated or renamed in the new release using <code>removepkg</code>.</li>
+<li><strong>Upgrade <code>glibc</code> shared libraries:</strong> Upgrade core system C libraries first (<code>glibc-solibs</code>) so that existing binaries continue to function smoothly during the upgrade process.</li>
+<li><strong>Upgrade package management tools:</strong> Update <code>pkgtools</code> (including <code>installpkg</code> and <code>upgradepkg</code>) to ensure compatibility with any new package features or compression formats.</li>
+<li><strong>Upgrade all remaining packages:</strong> Run <code>upgradepkg --install-new</code> to upgrade installed packages and install any new core packages introduced in the release.</li>
+<li><strong>Review and update configuration files:</strong> Check <code>/etc</code> for new configuration files generated with <code>.new</code> extensions and merge necessary changes into your active configuration.</li>
+<li><strong>Update the bootloader:</strong> Re-run <code>lilo</code> (or update your ELILO/GRUB configuration) to ensure the bootloader points to the newly installed kernel.</li>
+<li><strong>Reboot the system:</strong> Restart the machine to load the new kernel and updated system environment.</li>
+</ol>
+<blockquote>
+<p><strong>Warning:</strong> Specific upgrade steps can vary depending on the release. Always read the official <code>UPGRADE.TXT</code> file included with your target Slackware version before performing an upgrade.</p>
+</blockquote></section><nav class="chapter-nav" aria-label="Chapter navigation"><a href="chapter_17.html">&larr; Previous</a><a href="index.html">Main Menu</a><a href="chapter_19.html">Next &rarr;</a></nav></main>
+</body>
+</html>
