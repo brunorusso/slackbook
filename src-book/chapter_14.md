@@ -1,12 +1,52 @@
 # 14. Networking
 
-## 14.1 netconfig
 
-Computers aren't very interesting on their own. Sure, you can install games on them, but that just turns them into glorified entertainment consoles. Today, computers need to be able to talk to one another; they need to be networked. Whether you're installing a business network with hundreds or thousands of computers or just setting up a single PC for Internet access, Slackware is simple and easy. This chapter should teach you how to setup typical wired networks. Common wireless setup will be thoroughly discussed in the next section, but much of what you read here will be applicable there as well.
+## 14.1 Network Architecture & `netconfig` Overview
 
-There are many different ways to configure your computer to connect to a network or the Internet, but they fall into two main categories: static and dymanic. Static addresses are solid; they are set with the understanding that they will not be changed, at least not anytime soon. Dynamic addresses are fluid; the assumption is that the address will change at some time in the future. Typically any sort of network server requires a static address simply so other machines will know where to contact it when they need services. Dynamic addresses tend to be used for workstations, Internet clients, and any machine that doesn't require a static address for any reason. Dynamic addresses are more flexible, but present complications of their own.
+Computers are far more useful when they can communicate with one another. Whether you are building a enterprise server infrastructure with hundreds of nodes or simply configuring a workstation for internet access, network setup in Slackware Linux is designed to be simple, transparent, and direct.
 
-There are many different kinds of network protocols that you might encounter, but most people will only ever need to deal with Internet Protocol (IP). For that reason, we'll focus exclusively on IP in this book.
+This chapter covers the configuration of wired and wireless network interfaces, static and dynamic address assignments, domain name resolution, and network management services.
+
+
+**Static vs. Dynamic Addressing**
+
+Network configurations fall into two primary categories:
+
+* **Static IP Addresses:** Fixed, permanent IP addresses assigned manually to a specific interface. Static addressing is essential for servers (such as web, database, or SSH servers) so that client machines can consistently locate them across the network.
+* **Dynamic IP Addresses:** Temporary addresses assigned automatically by a central server using **DHCP (Dynamic Host Configuration Protocol)** or **SLAAC (Stateless Address Autoconfiguration)**. Dynamic addressing is the standard choice for laptops, desktop workstations, and virtual machines that move between networks or do not host network services.
+
+
+**Modern Internet Protocol: IPv4 and IPv6**
+
+While early networks relied strictly on **IPv4** (32-bit addresses such as `192.168.1.100`), modern Slackware networks fully support **IPv6** (128-bit addresses such as `fe80::1`). Slackware supports dual-stack configurations, allowing IPv4 and IPv6 to operate simultaneously on the same network interface.
+
+
+**Managing Networks in Slackware: `rc.inet1` vs. `NetworkManager`**
+
+Slackware offers two primary approaches for network management:
+
+1. **Traditional BSD-Style Scripts (`/etc/rc.d/rc.inet1`):**
+   The lightweight, script-driven approach configured via **`/etc/rc.d/rc.inet1.conf`**. Ideal for fixed servers, routers, and single-interface desktop systems where network settings rarely change.
+2. **`NetworkManager`:**
+   A modern network management daemon that automatically handles wired, Wi-Fi, VPN, and mobile broadband connections. It integrates with desktop system tray applets in KDE Plasma and XFCE, making it the ideal choice for laptops and mobile devices.
+
+
+### The `netconfig` Utility
+
+The easiest way to perform initial network setup is by running the **`netconfig`** tool as the `root` user:
+
+```text
+# netconfig
+```
+
+
+`netconfig` presents an interactive menu that guides you through setting your system Hostname, Domain Name, VLAN IDs, and choosing your network configuration method (`NetworkManager`, `DHCP`, `Static IP`, `SLAAC`, or `loopback`).
+Upon completion, `netconfig` writes your settings directly to `/etc/rc.d/rc.inet1.conf`, `/etc/HOSTNAME`, and `/etc/resolv.conf`.
+
+
+
+>>STOP HERE
+
 
 ## 14.2 Manual Configuration
 
