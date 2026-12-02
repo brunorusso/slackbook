@@ -24,21 +24,21 @@ ASSET_DIRECTORIES = ("img", "ps-imgs")
 
 
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Gera o livro em HTML ou PDF.")
+    parser = argparse.ArgumentParser(description="Builds the book in HTML or PDF format.")
     group = parser.add_mutually_exclusive_group()
     group.add_argument(
         "--html",
         dest="output_format",
         action="store_const",
         const="html",
-        help="Gera o livro em formato HTML (padrão).",
+        help="Build the book in HTML format (default).",
     )
     group.add_argument(
         "--pdf",
         dest="output_format",
         action="store_const",
         const="pdf",
-        help="Gera o livro em formato PDF usando papel A4.",
+        help="Build the book in PDF format using A4 paper.",
     )
     parser.set_defaults(output_format="html")
     return parser.parse_args(argv)
@@ -88,7 +88,7 @@ def _make_anchor(title: str, used: dict[str, int]) -> str:
 
 def read_main_markdown_order(main_file: Path) -> list[Path]:
     if not main_file.exists():
-        raise FileNotFoundError(f"Arquivo principal não encontrado: {main_file}")
+        raise FileNotFoundError(f"Main Markdown file not found: {main_file}")
 
     text = main_file.read_text(encoding="utf-8")
     targets = re.findall(r"\[[^\]]+\]\(([^)]+)\)", text)
@@ -164,11 +164,11 @@ def build_toc(files: Iterable[Path]) -> str:
         roots.append(root)
 
     if not roots:
-        return "<nav class=\"book-toc\"><h2>Índice</h2><p>Nenhum capítulo encontrado.</p></nav>"
+        return "<nav class=\"book-toc\"><h2>Table of Contents</h2><p>No chapters found.</p></nav>"
 
     toc_html = [
         "<nav class=\"book-toc\">",
-        "<h2>Índice</h2>",
+        "<h2>Table of Contents</h2>",
         _render_toc_items(roots),
         "</nav>",
     ]
@@ -213,7 +213,7 @@ def generate_book_html(src_dir: Path = SRC_BOOK_DIR) -> str:
     title = "SlackBook"
 
     return f'''<!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -329,7 +329,7 @@ def generate_book_html(src_dir: Path = SRC_BOOK_DIR) -> str:
 def export_pdf(html_content: str, output_path: Path = OUTPUT_PDF_FILE) -> Path:
     if HTML is None:
         raise RuntimeError(
-            "A geração de PDF requer a biblioteca 'weasyprint'. Instale com: pip install weasyprint"
+            "PDF generation requires the 'weasyprint' library. Install it with: pip install weasyprint"
         )
 
     HTML(string=html_content, base_url=str(OUTPUT_DIR)).write_pdf(target=str(output_path))
@@ -343,11 +343,11 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     html_content = generate_book_html(SRC_BOOK_DIR)
     OUTPUT_FILE.write_text(html_content, encoding="utf-8")
-    print(f"Livro gerado em: {OUTPUT_FILE}")
+    print(f"Book generated at: {OUTPUT_FILE}")
 
     if args.output_format == "pdf":
         pdf_path = export_pdf(html_content, OUTPUT_PDF_FILE)
-        print(f"Livro PDF gerado em: {pdf_path}")
+        print(f"PDF book generated at: {pdf_path}")
 
 
 if __name__ == "__main__":
