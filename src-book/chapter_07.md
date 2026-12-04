@@ -78,7 +78,7 @@ The standard tool for selecting your default graphical environment in Slackware 
 When executed from a user shell prompt, `xwmconfig` opens an interactive menu listing all window managers and desktop environments currently installed on your system:
 
 ```text
-\$ xwmconfig
+darkstar:~# xwmconfig
 ```
 
 
