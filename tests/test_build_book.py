@@ -90,6 +90,30 @@ class BuildBookTest(unittest.TestCase):
                 self.assertIn("OEBPS/content.opf", names)
                 self.assertIn("OEBPS/nav.xhtml", names)
 
+    def test_headings_ignore_fenced_code_blocks(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            chapter = Path(tmpdir) / "chapter_test.md"
+            chapter.write_text(
+                "# Real Chapter\n"
+                "```text\n"
+                "# Fake Text Heading\n"
+                "## Fake Text Subheading\n"
+                "```\n"
+                "~~~bash\n"
+                "# Fake Bash Heading\n"
+                "~~~\n"
+                "## Real Subheading\n",
+                encoding="utf-8",
+            )
+
+            toc = build_book.build_toc([chapter])
+            self.assertIn("Real Chapter", toc)
+            self.assertIn("Real Subheading", toc)
+            self.assertNotIn("Fake Text Heading", toc)
+            self.assertNotIn("Fake Text Subheading", toc)
+            self.assertNotIn("Fake Bash Heading", toc)
+            self.assertEqual(build_book._get_page_title(chapter), "Real Chapter")
+
 
 if __name__ == "__main__":
     unittest.main()
