@@ -2,99 +2,140 @@
 
 ## 7.1 What Is (And Isn't) X
 
-Eons ago computer terminals came with a screen and a keyboard and not much else. Mice hadn't come into common use and everything was menu driven. Then came the Graphical User Interface (GUI) and the world was changed. Today users are accustomed to moving a mouse around a screen, clicking on icons and running tasks with fancy images and animation, but UNIX systems predated this and so GUIs were added almost as an afterthought. For many years, Linux and its UNIX brethren were primarily used without graphics of any sort, but today it is perhaps more common than not for users to prefer their Linux computers come with shiney, flashy, clickable GUIs, and all these GUIs run on `X` (7).
 
-So what is X? Is it the desktop with the icons? Is it the menus? Is it the window manager? Does it mark the spot? The answer to all these is a resounding "no". There are many parts to a GUI, but X is the most fundamental. X is that application that receives input from the mouse, keyboard, and possibly other devices. X is that application that tells the graphics card what to do. In short, X is the application that talks to your computer's hardware for graphical purposes; all other graphical applications simply talk to X.
+Eons ago, computer terminals came with a screen, a keyboard, and not much else. Mice had not come into common use and everything was driven by text menus. Then came the Graphical User Interface (GUI), and the computing world was changed forever. Today, users are accustomed to moving a cursor across a screen, clicking on icons, and launching applications with rich animations. However, UNIX systems predated graphical desktops by years, so GUIs were added to the operating system as a modular layer. 
 
-Let's stop for a moment and talk about nomenclature. X is just one of a dozen names that you may encounter. It is also called X11, xorg, the X Window System, X Window, X11R6, X Version 11, and several others. Whatever you hear it called, simply understand that the speakers are referring to X.
+For many years, Linux and its UNIX predecessors were primarily operated purely from command-line terminals. Today, it is far more common for users to prefer their desktop computers equipped with a modern, responsive GUI—and historically, all of these Linux GUIs run on top of **`X`**.
+
+So what is X? Is it the desktop with the wallpaper and icons? Is it the application menu? Is it the window manager? Does it mark the spot? The answer to all of these is a resounding "no". While there are many components to a graphical environment, X is the most fundamental protocol and display server. 
+
+X is the system application that receives input events from your mouse, keyboard, touchscreen, and peripheral devices. It is the application that communicates directly with your graphics hardware (via kernel mode setting) to render pixels on your display. In short, X provides the graphical layer between your hardware and your software: all graphical applications simply talk to `X`, and `X` talks to your hardware.
+
+
+**Nomenclature & The Modern Display Landscape**
+
+X is known by several names across documentation and system utilities: **X11**, **Xorg**, **X Window System**, **X11R6**, and **X Version 11**. Whatever name you encounter, understand that they all refer to the standard X11 display server architecture.
+
+> **Modern Context: X11 and Wayland**  
+> While X11 (via the **X.Org Server**) remains a mature and fully supported foundation in Slackware Linux, modern Linux desktop environments (such as KDE Plasma) also offer support for **Wayland**. 
+> **Wayland** is a modern display server protocol designed to simplify window composition and direct rendering. However, X11 remains the default fallback and primary display server for legacy compatibility across Slackware installations.
+
+
 
 ## 7.2 Configuring the X Server
 
-Once upon a time, configuring X was a difficult and painful process that caused the magic smoke to come gushing out of hundreds of monitors. Today X is a lot more user friendly. In fact, most users will not need to configure X at all, Slackware will simply figure out all the proper settings on its own. There are, however, still some computers that X can't properly auto-configure and will need a little bit of work on your part.
+Once upon a time, configuring X was a difficult and tedious process that often required manual calculation of monitor horizontal and vertical sync rates. Today, X is substantially more user-friendly. Thanks to **Kernel Mode Setting (KMS)** and modern hardware auto-detection, most users will not need to create or edit an X configuration file at all—Slackware automatically detects your GPU, monitors, keyboard, and pointing devices upon startup.
 
-Once upon a time, the X configuration file was located at `/etc/X11/xorg.conf` , and if you create a file there, X will honor whatever settings you place within it. Fortunately, with `X.Org 1.6.3` an `/etc/X11/xorg.conf` does not even need to be present for `X` to generate a working display. If for whatever reason, you need to make configuration changes to X, try to avoid using this file; it's antiquated and inflexible. Rather, the `/etc/X11/xorg.conf.d/` directory is where you should put such tweaks. Any file you place within that directory will be read when X starts up. This allows you to split-up your configuration into more easily manageable parts. For example, here's my `/etc/X11/xorg.conf.d/synaptics.conf` file for my laptop.
+However, if your system requires custom tweaks (such as setting custom monitor layouts, enabling touchpad options, or configuring graphics drivers), X.Org provides a modular configuration system.
+
+
+**Configuration Hierarchy: `/usr/share` vs `/etc`**
+
+Modern X.Org split its configuration into drop-in snippet files rather than using a single, monolithic `/etc/X11/xorg.conf` file:
+
+* **`/usr/share/X11/xorg.conf.d/`**: Contains vendor and distribution default configuration files shipped by Slackware packages (such as `40-libinput.conf`). These files should not be edited directly, as system updates may overwrite them.
+* **`/etc/X11/xorg.conf.d/`**: The dedicated directory for administrator customizations and overrides. Any file with a `.conf` extension placed here will take precedence over system defaults.
+* **`/etc/X11/xorg.conf`**: The legacy monolithic configuration file. While still supported if present, its use is discouraged in favor of modular snippets in `/etc/X11/xorg.conf.d/`.
+
+
+**Modern Input Device Configuration (`libinput`)**
+
+Slackware standardizes on **`libinput`** as the unified driver for touchpads, mice, keyboards, and touchscreens, replacing older legacy drivers like `synaptics` and `evdev`.
+
+For example, to enable tap-to-click and two-finger natural scrolling on a laptop touchpad, you can create a custom snippet at `/etc/X11/xorg.conf.d/30-touchpad.conf`:
 
 ```text
-
-darkstar:~$ cat /etc/X11/xorg.conf.d/synaptics.conf 
-Section "InputDevice"
-    Identifier      "Synaptics Touchpad"
-    Driver          "synaptics"
-    Option          "SendCoreEvents"        "true"
-    Option          "Device"                "/dev/psaux"
-    Option          "Protocol"              "auto-dev"
-    Option          "SHMConfig"             "on"
-    Option          "LeftEdge"              "100"
-    Option          "RightEdge"             "1120"
-    Option          "TopEdge"               "50"
-    Option          "BottomEdge"            "310"
-    Option          "FingerLow"             "25"
-    Option          "FingerHigh"            "30"
-    Option          "VertScrollDelta"       "20"
-    Option          "HorizScrollDelta"      "50"
-    Option          "MinSpeed"              "0.79"
-    Option          "MaxSpeed"              "0.88"
-    Option          "AccelFactor"           "0.0015"
-    Option          "TapButton1"            "1"
-    Option          "TapButton2"            "2"
-    Option          "TapButton3"            "3"
-    Option          "MaxTapMove"            "100"
-    Option          "HorizScrollDelta"      "0"
-    Option          "HorizEdgeScroll"       "0"
-    Option          "VertEdgeScroll"        "1"
-    Option          "VertTwoFingerScroll"   "0"
+Section "InputClass"
+    Identifier "Touchpad Overrides"
+    MatchIsTouchpad "on"
+    Driver "libinput"
+    Option "Tapping" "on"
+    Option "NaturalScrolling" "true"
+    Option "ScrollMethod" "twofinger"
 EndSection
-
 ```
 
-By placing such options in individual files, you can easily manage your X configuration by sections.
+By keeping settings separated into distinct `.conf` files within `/etc/X11/xorg.conf.d/`, managing and troubleshooting your X display configuration becomes clean and modular.
 
-## 7.3 Choosing a Window Manager
+## 7.3 Choosing a Window Manager & Desktop Environment
 
-Slackware Linux includes many different window managers and desktop environments. Window managers are the applications responsible for painting application windows on the screen, resizing these windows, and similar tasks. Desktop environments include a window manager, but also add task bars, menus, icons, and more. Slackware includes both the KDE and XFCE desktop environments and several additional window managers. Which you use is entirely your own decision, but in general, window managers tend to be faster than desktop environments and more suitable to older systems with less memory and slower processors. Desktop environments will be more comfortable for users accustomed to Microsoft Windows.
+Slackware Linux includes a diverse selection of window managers and full-featured desktop environments. 
 
-The easiest way to choose a window manager is `xwmconfig` (1), included with Slackware Linux. This application allows a user to choose what window manager to run with `startx` .
+* **Window Managers (WMs):** Applications responsible for drawing window frames, handling window placement, resizing, and managing virtual desktops (such as **Fluxbox**, **Blackbox**, **WindowMaker**,  **FVWM2**,  **TWM**, and **MWM**). Window managers are lightweight, highly responsive, and ideal for resource-constrained systems or minimalists who prioritize speed.
+* **Desktop Environments (DEs):** Comprehensive graphical suites that include a window manager alongside integrated taskbars, desktop icons, file managers, control panels, and applets. Slackware officially ships with two primary desktop environments:
+  * **KDE Plasma:** A modern, feature-rich desktop environment offering extensive customization and advanced visual capabilities.
+  * **XFCE:** A fast, lightweight desktop environment that balances low memory usage with a traditional, intuitive desktop layout.
+
+  
+Which environment you choose is entirely up to your personal preference and hardware capabilities.
+
+Selecting Your Desktop Session with `xwmconfig`
+
+The standard tool for selecting your default graphical environment in Slackware is **`xwmconfig`**.
 
 ![image](img/xwmconfig.png)
 
-## 7.4 Setting Up A Graphical Login
-
-By default, when you boot your Slackware Linux system you are presented with a login prompt on a virtual terminal. This is more than adequate for most people's needs. If you need to run commandline applications, you may login and do so right away. If you want to run X, simply executing `startx` will do that for you nicely. But suppose you almost exclusively use your system for graphical duties like many laptop owners? Wouldn't it be nice for Slackware to take you straight into a GUI? Fortunately, there's an easy way to do just that.
-
-Slackware uses the System V init system which allows the administrator to boot into or change to different runlevels, which are really just different "states" the computer can be in. In fact, shutting down the computer is really only a case of changing to a runlevel which accomplishes just that. Runlevels can be rather complicated, so we won't delve into them any further than necessary.
-
-Runlevels are configured in `inittab` (5). The most common ones are runlevel 3 (Slackware's default) and runlevel 4 (GUI). In order to tell Slackware to boot to a GUI screen, simply open `/etc/inittab` with your favorite editor of choice. (You may wish to refer to one of the chapters on `vi` or `emacs` at this point.) Near the top, you'll see the relevant entries.
+When executed from a user shell prompt, `xwmconfig` opens an interactive menu listing all window managers and desktop environments currently installed on your system:
 
 ```text
+darkstar:~# xwmconfig
+```
 
-#These are the default runlevels in Slackware: 
-#0 = halt 
-#1 = single user mode 
-#2 = unused (but configured the same as runlevel 3) 
-#3 = multiuser mode (default Slackware runlevel) 
-#4 = X11 with KDM/GDM/XDM (session managers) 
-#5 = unused (but configured the same as runlevel 3) 
-#6 = reboot 
 
-#Default runlevel. (Do not set to 0 or 6) 
+**How `xwmconfig` Works Under the Hood**
+
+When you select an environment in `xwmconfig`, the utility updates or creates a symbolic link named `~/.xinitrc` in your home directory, pointing to the corresponding startup script located in `/etc/X11/xinit/`:
+
+- /etc/X11/xinit/xinitrc.blackbox
+- /etc/X11/xinit/xinitrc.fvwm2
+- /etc/X11/xinit/xinitrc.mwm
+- /etc/X11/xinit/xinitrc.wmaker
+- /etc/X11/xinit/xinitrc.fluxbox
+- /etc/X11/xinit/xinitrc.kde 
+- /etc/X11/xinit/xinitrc.twm
+- /etc/X11/xinit/xinitrc.xfce
+
+When you launch X from a text console using the `startx` command, X executes your `~/.xinitrc` file to load your chosen desktop environment.
+
+
+## 7.4 Setting Up a Graphical Login (Runlevel 4)
+
+By default, when you boot your Slackware Linux system, you are presented with a text-mode console login prompt on a virtual terminal (`tty1`). This text-first approach is lightweight, reliable, and more than adequate for servers or users who prefer launching graphical sessions manually using `startx`.
+
+However, if your computer is primarily used as a desktop or workstation, you may prefer Slackware to boot directly into a graphical login screen. Fortunately, configuring Slackware for a graphical login is straightforward.
+
+
+**Understanding SysV Init Runlevels**
+
+Slackware uses the traditional **System V (SysV) init** system. The init daemon controls system startup and operating states known as **runlevels**:
+
+* **Runlevel 0:** Halt (shuts down the system).
+* **Runlevel 1:** Single-user mode (administrative maintenance).
+* **Runlevel 2:** unused (but configured the same as runlevel 3).
+* **Runlevel 3 (Slackware Default):** Multi-user console mode with networking.
+* **Runlevel 4:** Multi-user mode with a graphical Display Manager (**X11/Wayland** with **SDDM/KDM/GDM/XDM** - session managers).
+* **Runlevel 5:** unused (but configured the same as runlevel 3).
+* **Runlevel 6:** Reboot.
+
+
+**Configuring `/etc/inittab`**
+
+To set Slackware to boot directly into a graphical desktop, edit the primary init configuration file, **`/etc/inittab`**, as the `root` user using your preferred text editor (such as `vim` or `nano`).
+
+Near the top of `/etc/inittab`, locate the default runlevel entry:
+
+```text
+# Default runlevel. (Do not set to 0 or 6)
 id:3:initdefault:
-
 ```
 
-In this file (along with most configuration files) anything following a hash symbol # is a comment and not interpreted by init(8). Don't worry if you don't understand everything about inittab, as many veteran users don't either. The only line we are interested in is the last on above. Simply change the 3 to a 4 and reboot.
+To switch to a graphical login, change the runlevel number from 3 to 4:
 
 ```text
-
-#These are the default runlevels in Slackware: 
-#0 = halt 
-#1 = single user mode 
-#2 = unused (but configured the same as runlevel 3) 
-#3 = multiuser mode (default Slackware runlevel) 
-#4 = X11 with KDM/GDM/XDM (session managers) 
-#5 = unused (but configured the same as runlevel 3) 
-#6 = reboot 
-
-#Default runlevel. (Do not set to 0 or 6) 
+# Default runlevel. (Do not set to 0 or 6)
 id:4:initdefault:
-
 ```
+
+Save the file and exit the editor. Upon your next reboot, Slackware will automatically execute `/etc/rc.d/rc.4` and present a graphical login manager.
+
+
