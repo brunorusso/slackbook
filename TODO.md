@@ -14,7 +14,7 @@
  - [X] Updated chapter 4. Basic Shell Commands
  - [X] Updated chapter 5. The Bourne Again Shell
  - [X] Updated chapter 6. Process Control
- - [ ] Update chapter 7. The X Window System -  X windows has any updates like wayland. add: kde/xfce - (in progress)
+ - [X] Update chapter 7. The X Window System -  X windows has any updates like wayland. add: kde/xfce
  - [X] Need Update chapter 8. Printing - need improve
  - [X] Need Update chapter 9. Users and Groups
  - [X] Updated chapter 10. Filesystem Permissions

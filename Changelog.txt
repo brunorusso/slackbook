@@ -1,3 +1,5 @@
+2026-12-03
+ - Chapter-07 update, brunorusso
 2026-12-02
  - Chapter-03 update, brunorusso
  - testing new formats of book: split HTML Pages and epub
