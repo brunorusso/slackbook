@@ -148,19 +148,38 @@ def _render_toc_items(nodes: list[dict[str, object]]) -> str:
     return "".join(html)
 
 
+def _iter_markdown_headings(text: str) -> Iterable[tuple[int, str]]:
+    """Yield Markdown headings outside fenced or inline code blocks."""
+    fence_char: str | None = None
+    fence_length = 0
+
+    for line in text.splitlines():
+        if fence_char is not None:
+            closing = re.match(r"^\s{0,3}(" + re.escape(fence_char) + r"{3,})\s*$", line)
+            if closing and len(closing.group(1)) >= fence_length:
+                fence_char = None
+                fence_length = 0
+            continue
+
+        opening = re.match(r"^\s{0,3}(`{3,}|~{3,})(.*)$", line)
+        if opening:
+            fence_char = opening.group(1)[0]
+            fence_length = len(opening.group(1))
+            continue
+
+        match = re.match(r"^(#{1,6})\s+(.*)$", line.strip())
+        if match:
+            level = len(match.group(1))
+            title = _clean_heading(match.group(2).strip())
+            if title:
+                yield level, title
+
+
 def build_toc(files: Iterable[Path]) -> str:
     roots: list[dict[str, object]] = []
     for file_path in files:
         text = strip_front_matter(file_path.read_text(encoding="utf-8"))
-        headings: list[tuple[int, str]] = []
-        for line in text.splitlines():
-            match = re.match(r"^(#{1,6})\s+(.*)$", line.strip())
-            if not match:
-                continue
-            level = len(match.group(1))
-            title = _clean_heading(match.group(2).strip())
-            if title:
-                headings.append((level, title))
+        headings: list[tuple[int, str]] = list(_iter_markdown_headings(text))
 
         if not headings:
             continue
@@ -215,10 +234,9 @@ def render_markdown_file(file_path: Path) -> str:
 
 def _get_page_title(file_path: Path) -> str:
     text = strip_front_matter(file_path.read_text(encoding="utf-8"))
-    for line in text.splitlines():
-        match = re.match(r"^#{1,6}\s+(.*)$", line.strip())
-        if match:
-            return _clean_heading(match.group(1).strip())
+    headings = _iter_markdown_headings(text)
+    for _, title in headings:
+        return title
     return file_path.stem.replace("_", " ").title()
 
 
