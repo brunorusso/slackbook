@@ -1,8 +1,14 @@
 # 15. Wireless Networking
 
-## 15.1 iwconfig
+Wireless networking is somewhat more complicated than traditional wired networking because radio waves are non-physical and shared across overlapping access points. Connecting to a wireless network requires identifying access points, negotiating security handshakes, and dynamically adapting to signal quality.
 
-Wireless networking is somewhat more complicated than traditional wired networking, and requires additional tools for setup. Slackware includes a diverse collection of wireless networking tools to allow you to configure your wireless network interface card (WNIC) at the most basic level. We won't cover everything here, but should give you a solid foundation to get up and running quickly. The first tool we are going to look at is `iwconfig` (8). When run without any argument, `iwconfig` displays the current wireless information on any and all NICs on your computer.
+Slackware includes tools for low-level wireless inspection (`iwconfig` and `iw`), security authentication daemons (`wpa_supplicant`), and full-featured connection managers (`NetworkManager`).
+
+
+## 15.1 Inspecting Wireless Interfaces (`iwconfig` and `iw`)
+
+The traditional tool historically used to inspect wireless interface parameters in Slackware is **`iwconfig`**. When executed without arguments, `iwconfig` displays the status of all wireless network interface cards (WNICs) installed on your system.
+
 
 ```text
 
@@ -11,22 +17,27 @@ lo        no wireless extensions.
 
 eth0      no wireless extensions.
 
-wmaster0  no wireless extensions.
-
-wlan0     IEEE 802.11abgn  ESSID:"nest"  
-          Mode:Managed  Frequency:2.432 GHz  Access Point:
-00:13:10:EA:4E:BD   
-          Bit Rate=54 Mb/s   Tx-Power=17 dBm   
-          Retry min limit:7   RTS thr:off   Fragment thr=2352 B   
+wlan0     IEEE 802.11  ESSID:"Sala"  
+          Mode:Managed  Frequency:2.462 GHz  Access Point: C0:C9:E3:F4:7B:9C   
+          Bit Rate=130 Mb/s   Tx-Power=30 dBm   
+          Retry short limit:7   RTS thr:off   Fragment thr:off
           Encryption key:off
-          Power Management:off
-          Link Quality=100/100  Signal level:-42 dBm  
+          Power Management:on
+          Link Quality=63/70  Signal level=-47 dBm  
           Rx invalid nwid:0  Rx invalid crypt:0  Rx invalid frag:0
-          Tx excessive retries:0  Invalid misc:0   Missed beacon:0
-
-tun0      no wireless extensions.
+          Tx excessive retries:0  Invalid misc:1   Missed beacon:0
 
 ```
+
+**Key Parameters Displayed by iwconfig**:
+
+- **ESSID (Extended Service Set Identifier)**: The public name of the wireless network (e.g., "Sala").
+- **Mode**: The operating mode of the card. Most clients operate in Managed mode (connecting to a central Access Point or router).
+- **Frequency / Channel**: The specific radio frequency (e.g., 2.462 GHz corresponding to Channel 6) used for transmission.
+- **Link Quality & Signal Level**: Indicates current radio signal strength and link stability.
+
+
+
 
 Unlike wired networks, wireless networks are "fuzzy". Their borders are hard to define, and multiple networks may overlap one another. In order to avoid confusion, each wireless network has (hopefully) unique identifiers. The two most basic identifiers are the Extended Service Set Identifier (ESSID) and the channel or frequency for radio transmission. The ESSID is simply a name that identifies the wireless network in question; you may have heard it referred to as the "network name" or something similar.
 
