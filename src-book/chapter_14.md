@@ -337,70 +337,87 @@ nameserver 1.1.1.1
 - **search**: Defines default domain search suffixes. If you attempt to connect to a single hostname like server1, the system automatically appends .example.com (server1.example.com) when performing DNS lookups.
 
 
+## 14.5 Automated Network Configuration (DHCP)
+
+Manually configuring IP addresses, subnet masks, gateways, and DNS servers is an important skill, but repeating this process for dozens of devices or mobile laptops is impractical. This is why **DHCP (Dynamic Host Configuration Protocol)** was created. 
+
+DHCP automates network setup by allowing a client system to request and receive a unique IP address, subnet mask, default gateway, and DNS servers from a central DHCP server (such as a wireless router or dedicated network appliance).
+
+Slackware Linux includes two primary command-line DHCP client utilities: **`dhcpcd`** and **`dhclient`**.
 
 
-## 14.5 dhcpcd
+1. **The Standard Slackware DHCP Client: `dhcpcd`**
 
-That's a lot of hard work! I don't want to do this time and again for dozens or even hundreds of machines. You're absolutely right, and that's why smarter people than you and me created DHCP. DHCP stands for Dynamic Host Control Protocol and is a method for automatically configuring computers with unique IP addresses, netmasks, gateways, and DNS servers. Most of the time, you'll want to use DHCP. The majority of wireless routers, DSL or cable modems, even firewalls all have DHCP servers to can make your life much easier. Slackware includes two main tools for connecting to an exising DHCP server and can even act as a DHCP server for other computers. For now though, we're just going to look at DHCP clients.
+**`dhcpcd`** (DHCP Client Daemon) is the primary and traditional DHCP client used by Slackware's boot scripts [2, 4]. Assuming your Ethernet cable is plugged in or your Wi-Fi interface is associated with an access point, you can request a dynamic IP address on demand as `root`:
 
-First on our list is `dhcpcd` (8), part of the ISC DHCP utilities. Assuming your computer is physically connected to your network, and that you have an operating DHCP server on that network, you can configure your NIC in one shot.
-
-```text
-
-darkstar:~/ dhcpcd eth0
-
+```bash
+darkstar:~# dhcpcd eth0
 ```
 
-If everything went according to plan, your NIC should be properly configured, and you should be able to communicate with other computers on your network, and with the Internet at large. If for some reason, `dhcpcd` fails, you may want to try `dhclient` (8). `dhclient` is an alternative to `dhcpcd` and works in basically the same way.
 
-```text
+If the request succeeds, dhcpcd configures the interface, sets the kernel routing table gateway, and updates `/etc/resolv.conf` with the DNS servers provided by your network.
 
-darkstar:~/ dhclient eth0
+
+**Common dhcpcd Management Flags:**
+
+
+- Request or refresh an IP address:
+
+```bash
+darkstar:~# dhcpcd eth0
+```
+
+
+- Renew an existing DHCP lease:
+
+```bash
+darkstar:~# dhcpcd -n eth0
+```
+
+
+- Release the assigned IP address and bring down the interface daemon:
+
+```bash
+darkstar:~# dhcpcd -k eth0
+```
+
+
+- Display active lease information:
+
+```bash
+darkstar:~# dhcpcd -U eth0
+```
+
+2. **Alternative DHCP Client: dhclient**
+
+Slackware also includes dhclient (from the ISC DHCP suite) as an alternative DHCP client:
+
+```
+darkstar:~# dhclient eth0
 Listening on LPF/eth0/00:1c:b3:ba:ad:4c
 Sending on   LPF/eth0/00:1c:b3:ba:ad:4c
 Sending on   Socket/fallback
 DHCPREQUEST on eth0 to 255.255.255.255 port 67
 DHCPACK from 192.168.1.254
 bound to 192.168.1.198 -- renewal in 8547 seconds.
-
 ```
 
-Why does Slackware include two DHCP clients? Sometimes a particular DHCP server may be broken and not respond well to either `dhcpcd` or `dhclient` . In those cases, you can fall back to the other DHCP client in hopes of getting a valid response from the server. Traditionally, Slackware uses `dhcpcd` , and this works in the vast majority of cases, but it may become necessary at some point for you to use `dhclient` instead. Both are excellent DHCP clients, so use whichever you prefer.
+**Why Slackware Includes Two DHCP Clients**
 
-## 14.3 Automatic Configuration with rc.inet1.conf
+Slackware includes both dhcpcd and dhclient to ensure maximum network compatibility. Occasionally, certain router firewalls or non-standard DHCP servers may fail to respond properly to one client implementation. If dhcpcd fails to obtain an IP lease on a particular network, dhclient serves as a reliable fallback.
 
-Manually configuring interfaces is an important skill to have, but it can become tedious. No one wants to manually setup their Internet connection every time the system boots. More importantly, you may not always have physical access to the machine when it boots. Slackware makes it easy to automatically configure ethernet (and wireless) cards at system startup with `/etc/rc.d/rc.inet1.conf` . For now, we're going to focus on traditional wired ethernet networking; the next chapter will discuss various wireless options.
 
-`rc.inet1.conf` is an incredibly powerful configuration file, capable of configuring most of your network cards automatically when Slackware is started. The file is filled with useful comments, but there is also a man page that more thoroughly discusses its use. To begin, we're going to look at some of the options used on one of my personal machines.
+
+3. **Persistent DHCP Configuration (/etc/rc.d/rc.inet1.conf)**
+
+To ensure your system automatically requests a DHCP lease upon every system boot, configure the USE_DHCP array variable inside /etc/rc.d/rc.inet1.conf:
 
 ```text
-
-#Config information for eth0:
-IPADDR[0]="192.168.1.250"
-NETMASK[=]"255.255.255.0"
-USE_DHCP[0]=""
-DHCP_HOSTNAME[0]=""
-#Some lines ommitted.
-GATEWAY="192.168.1.254"
-
+# Configuration for eth0 using DHCP:
+IPADDR=""
+NETMASK=""
+USE_DHCP="yes"
+DHCP_HOSTNAME=""
 ```
 
-This represents most of the information necessary to configure a static IP address on a single ethernet controller. `netconfig` will usually fill in these values for a single ethernet device for you. If you have multiple network cards in your machine and need all of them activated automatically at boot time, then you'll need to edit or add additional entries into this file in the same manner as above. First, let me go over some of the basics.
-
-As you may have already guessed, IPADDR[n] is the Internet Protocol Address for the n network interface card. Typically, n corrosponds to `eth0` , `eth1` , and so on, but this isn't always the case. You can specify these values to pertain to a different network controller with the IFNAME[n] variable, but we will reserve that for , as it more commonly pertains to wireless network controllers.
-
-Likewise, NETMASK[n] is the subnet mask to use for the network controller. If these lines are left empty, then static IP addresses will not be automatically assigned to this network controller. The USE_DHCP[n] variable tells Slackware (naturally) to use DHCP to configure the interface. DHCP_HOSTNAME[n] is rarely used, but some DHCP servers may require it. In that case, it must be set to a valid hostname. Finally, we come to the GATEWAY variable. It is actually set lower in the file than it appears in my example, and it controls the default gateway to use. You may be wondering why there is no GATEWAY[n] variable. The answer to that lies in how Internet Protocol works. I won't go into an in-depth discussion on that subject, but suffice it to say that there is only ever one default route that a computer can use no matter how many interfaces are attached to it.
-
-If you need to use static IP addressing, you will have to obtain a unique static IP address and the subnet mask for the interface, as well as the default gateway address, and enter those here. There is no place to enter DNS information in `rc.inet1.conf` , so DNS servers will have to be manually placed into `resolv.conf` as discussed in . Of course, if you use `netconfig` , this will be handled for you by that program. Now let's take a look at another interface on my computer.
-
-```text
-
-#Config information for eth1:
-IPADDR[1]=""
-NETMASK[1]=""
-USE_DHCP[1]="yes"
-DHCP_HOSTNAME[1]=""
-
-```
-
-Here I am telling Slackware to configure eth1 using DHCP. I do not need to set the IPADDR[1] or NETMASK[1] variables when using DHCP (in fact, if they are set, they will be ignored). Slackware will happily contact a DHCP server as soon as the machine begins to boot.
+When USE_DHCP="yes" is set, Slackware's startup initialization script (/etc/rc.d/rc.inet1) automatically launches dhcpcd for that interface during system boot.
