@@ -139,3 +139,84 @@ id:4:initdefault:
 Save the file and exit the editor. Upon your next reboot, Slackware will automatically execute `/etc/rc.d/rc.4` and present a graphical login manager.
 
 
+## 7.5 Desktop Environments Overview
+
+Slackware Linux officially ships with two primary desktop environments, allowing users to choose between a feature-rich, modern desktop or a lightweight, highly efficient interface.
+
+
+### 7.5.1 KDE Plasma
+
+**KDE Plasma** is the flaghip, full-featured desktop environment included with Slackware. It provides a polished, modern interface reminiscent of traditional desktop layouts, combined with extensive customization options, desktop widgets, and integrated core applications (such as Dolphin for file management and Konsole for terminal access).
+
+![image](img/kde.png)
+
+> **Best Suited For:** Workstations and laptops with modern hardware where full visual polish, advanced window management, and rich customization are preferred.
+
+
+### 7.5.2 XFCE
+
+**XFCE** is a lightweight, fast, and highly reliable desktop environment. It follows a classic desktop structure with a traditional panel, application menu, and desktop icons, while consuming significantly less system memory and CPU resources than heavier environments.
+
+![image](img/xfce-desktop.png)
+
+> **Best Suited For:** Older systems, resource-constrained environments, or users who prefer a clean, fast, and no-nonsense graphical interface.
+
+
+### 7.5.3 Fluxbox
+
+**Fluxbox** is an ultra-fast, minimalist window manager based on Blackbox. It provides tabbed window management, pop-up root menus, configurable keybindings, and lightweight dockapps while consuming minimal RAM.
+
+![image](img/fluxbox.png)
+
+> **Best Suited For:** Power users and minimalists seeking lightning-fast window navigation, keyboard shortcuts, and tabbed grouping.
+
+
+
+### 7.5.4 Window Maker
+
+**Window Maker** is an emulation of the classic NeXTSTEP graphical user interface. It features a iconic dock on the right side of the screen, floating appicons, dockapps (system monitors), and a right-click root menu.
+
+![image](img/window-maker.png)
+
+> **Best Suited For:** Enthusiasts of retro UNIX/NeXTSTEP aesthetics who want a lightweight, dock-centric workspace.
+
+
+
+### 7.5.5 Blackbox
+
+**Blackbox** is a fast, lightweight window manager designed for simplicity and compliance with X standards [1]. It contains no taskbars or heavy icons by default, relying almost entirely on a right-click desktop menu.
+
+![image](img/blackbox.png)
+
+> **Best Suited For:** Low-spec hardware or systems where maximum memory efficiency and clean workspace minimalism are critical.
+
+
+
+### 7.5.6 FVWM2
+
+**FVWM2** (F Virtual Window Manager) is a highly flexible, classic virtual window manager known for its legendary customizability, minimal memory footprint, and multi-desktop pager.
+
+![image](img/fvwm.png)
+
+> **Best Suited For:** Users who enjoy writing custom configuration files to tailor every pixel and keybinding of their window manager.
+
+
+
+### 7.5.7 Motif Window Manager (MWM)
+
+**MWM** is the standard window manager based on the historic Motif Toolkit. It represents the classic UNIX workstation aesthetic of the 1980s and 1990s with heavy bevel lines and distinct title bar buttons.
+
+
+![image](img/mwm.png)
+
+> **Best Suited For:** Nostalgic UNIX system administration and legacy application compatibility testing.
+
+
+### 7.5.8 Tab Window Manager (TWM)
+
+**TWM** is the original, basic fallback window manager included directly with X.Org [1, 3]. It provides simple window borders, manual window placement, and a basic title bar.
+
+
+![image](img/twm.png)
+
+> **Best Suited For:** Emergency graphical fallback when no other window manager or desktop environment is available.
