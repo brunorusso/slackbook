@@ -31,7 +31,7 @@ Slackware offers two primary approaches for network management:
    A modern network management daemon that automatically handles wired, Wi-Fi, VPN, and mobile broadband connections. It integrates with desktop system tray applets in KDE Plasma and XFCE, making it the ideal choice for laptops and mobile devices.
 
 
-### The `netconfig` Utility
+**The `netconfig` Utility**
 
 The easiest way to perform initial network setup is by running the **`netconfig`** tool as the `root` user:
 
