@@ -186,7 +186,6 @@ Slackware Linux officially ships with two primary desktop environments, allowing
 
 **Blackbox** is a fast, lightweight window manager designed for simplicity and compliance with X standards [1]. It contains no taskbars or heavy icons by default, relying almost entirely on a right-click desktop menu.
 
-> Falta
 ![image](img/blackbox.png)
 
 > **Best Suited For:** Low-spec hardware or systems where maximum memory efficiency and clean workspace minimalism are critical.
@@ -207,7 +206,6 @@ Slackware Linux officially ships with two primary desktop environments, allowing
 
 **MWM** is the standard window manager based on the historic Motif Toolkit. It represents the classic UNIX workstation aesthetic of the 1980s and 1990s with heavy bevel lines and distinct title bar buttons.
 
-> Falta
 
 ![image](img/mwm.png)
 
@@ -218,7 +216,6 @@ Slackware Linux officially ships with two primary desktop environments, allowing
 
 **TWM** is the original, basic fallback window manager included directly with X.Org [1, 3]. It provides simple window borders, manual window placement, and a basic title bar.
 
-> Falta
 
 ![image](img/twm.png)
 
