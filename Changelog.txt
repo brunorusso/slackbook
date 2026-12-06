@@ -1,3 +1,7 @@
+2026-12-06
+ - Chapter-14 update, brunorusso
+ - Chapter-15 update, brunorusso
+ - Chapter-07 update: Add informations about X Windows, brunorusso
 2026-12-03
  - Chapter-07 update, brunorusso
 2026-12-02
