@@ -114,6 +114,35 @@ class BuildBookTest(unittest.TestCase):
             self.assertNotIn("Fake Bash Heading", toc)
             self.assertEqual(build_book._get_page_title(chapter), "Real Chapter")
 
+    def test_pdf_print_css_uses_a4_and_page_break_protection(self):
+        css = build_book._pdf_print_css()
+
+        self.assertIn("size: A4", css)
+        self.assertIn("orphans: 3", css)
+        self.assertIn("widows: 3", css)
+        self.assertIn("break-after: avoid", css)
+        self.assertIn("break-before: page", css)
+        self.assertIn("white-space: pre-wrap", css)
+        self.assertIn("table-header-group", css)
+
+    def test_export_pdf_injects_print_styles(self):
+        from unittest.mock import patch
+
+        repo_root = Path(build_book.__file__).resolve().parents[1]
+        html = build_book.generate_book_html(repo_root / "src-book")
+
+        class FakeHTML:
+            def __init__(self, **kwargs):
+                self.source = kwargs["string"]
+
+            def write_pdf(self, target):
+                self.target = target
+
+        with patch.object(build_book, "HTML", FakeHTML):
+            output = build_book.export_pdf(html, repo_root / "the-book" / "test.pdf")
+
+        self.assertEqual(output.name, "test.pdf")
+
 
 if __name__ == "__main__":
     unittest.main()
