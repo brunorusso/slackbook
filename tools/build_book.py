@@ -389,11 +389,118 @@ def export_epub(src_dir: Path, output_path: Path) -> Path:
     return output_path
 
 
+def _pdf_print_css() -> str:
+    return """
+    @page {
+      size: A4;
+      margin: 18mm 16mm 20mm;
+    }
+    @media print {
+      html, body {
+        width: 100%;
+        background: #ffffff;
+        orphans: 3;
+        widows: 3;
+        hyphens: none;
+      }
+      main {
+        max-width: none;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      .book-toc {
+        break-after: page;
+        page-break-after: always;
+        border: 0;
+        margin: 0;
+        padding: 0;
+      }
+      .book-section {
+        break-inside: auto;
+        page-break-inside: auto;
+        border: 0;
+        border-radius: 0;
+        margin: 0;
+        padding: 0;
+        background: #ffffff;
+      }
+      .book-section:not(#cover) {
+        break-before: page;
+        page-break-before: always;
+      }
+      .book-section pre {
+        overflow: visible;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+      .book-section table {
+        table-layout: fixed;
+        width: 100%;
+        overflow-wrap: anywhere;
+      }
+      .book-section h1,
+      .book-section h2,
+      .book-section h3,
+      .book-section h4,
+      .book-section h5,
+      .book-section h6 {
+        break-after: avoid;
+        page-break-after: avoid;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .book-section p,
+      .book-section li,
+      .book-section blockquote,
+      .book-section dt,
+      .book-section dd {
+        orphans: 3;
+        widows: 3;
+        overflow-wrap: break-word;
+        word-break: normal;
+      }
+      .book-section blockquote,
+      .book-section figure,
+      .book-section pre,
+      .book-section table,
+      .book-section img {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .book-section tr,
+      .book-section thead,
+      .book-section tfoot {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .book-section thead {
+        display: table-header-group;
+      }
+      .book-section tfoot {
+        display: table-footer-group;
+      }
+      a {
+        text-decoration: none;
+      }
+    }
+"""
+
+
 def export_pdf(html_content: str, output_path: Path = OUTPUT_PDF_FILE) -> Path:
     if HTML is None:
         raise RuntimeError(
             "PDF generation requires the 'weasyprint' library. Install it with: pip install weasyprint"
         )
+
+    print_css = _pdf_print_css()
+    if "</head>" in html_content:
+        html_content = html_content.replace(
+            "</head>", f'<style media="print">{print_css}</style></head>', 1
+        )
+    else:
+        html_content = f'<html><head><style media="print">{print_css}</style></head><body>{html_content}</body></html>'
 
     HTML(string=html_content, base_url=str(OUTPUT_DIR)).write_pdf(target=str(output_path))
     return output_path
