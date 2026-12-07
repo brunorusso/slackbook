@@ -32,7 +32,8 @@
  - [X] Added chapter 22. Install on ARM archtecture
  - [X] Added chapter 23. Slackware docker image
  - [X] Added chapter 24. Configuring and Enabling Core Server Services
- - [ ] New chapter about: bluetooth ??
+ - [ ] New chapter about: bluetooth
+ - [ ] New chapter about: sound
 
 
 # Instructions
