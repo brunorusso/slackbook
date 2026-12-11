@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>25. Sound System</title>
+  <style>
+    :root { --page-bg: #faf8f4; --panel-bg: #ffffff; --border: #d8d3c6; --text: #1f2933; --accent: #005a9c; --code-bg: #f3f4f6; }
+    body { margin: 0; background: var(--page-bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.7; }
+    main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .book-section, .book-menu { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem 1.5rem 2rem; }
+    .book-section img { max-width: 100%; height: auto; display: block; margin: 1rem auto; }
+    .book-section pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid var(--border); padding: 0.55rem; }
+    .chapter-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+    .chapter-nav a { color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 0.9rem; }
+    .chapter-nav a:hover { background: #eef6fb; }
+</style>
+</head>
+<body>
+  <main><section id="chapter_25" class="book-section"><h1 id="25-sound-system">25. Sound System</h1>
+<p>Configuring and managing sound on a Linux system has evolved significantly over the years. Modern Linux distributions handle audio through a layered architecture: low-level kernel drivers interface directly with the physical sound hardware, while user-space sound servers manage stream mixing, per-application volume levels, and dynamic device switching.</p>
+<p>Slackware Linux provides a clean, robust audio infrastructure. It includes the foundational <strong>ALSA (Advanced Linux Sound Architecture)</strong> drivers and utilities, the widely used <strong>PulseAudio</strong> sound server, and the modern <strong>PipeWire</strong> multimedia processing graph framework. Whether operating in a headless terminal session or running a full desktop environment like KDE Plasma or XFCE, Slackware gives you complete control over your sound subsystem.</p>
+<h2 id="251-audio-architecture-alsa-pulseaudio-and-pipewire">25.1 Audio Architecture: ALSA, PulseAudio, and PipeWire</h2>
+<p>To effectively manage sound in Slackware, it is helpful to understand how the audio subsystem layers interact with one another. Audio processing flows from application software down through user-space sound servers to the kernel drivers and physical sound hardware.</p>
+<p><strong>Subsystem Layer Overview</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Layer</th>
+<th style="text-align: left;">Component / Package</th>
+<th style="text-align: left;">Primary Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Applications</strong></td>
+<td style="text-align: left;">Media Players, Web Browsers, Games</td>
+<td style="text-align: left;">Generate audio streams and send playback requests.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sound Server</strong></td>
+<td style="text-align: left;"><code>pipewire</code> / <code>pulseaudio</code></td>
+<td style="text-align: left;">Mixes multiple streams, manages per-application volume, routes streams across devices.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ALSA Library</strong></td>
+<td style="text-align: left;"><code>alsa-lib</code> (<code>libasound.so</code>)</td>
+<td style="text-align: left;">User-space API providing a standardized interface for sound hardware.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Kernel Subsystem</strong></td>
+<td style="text-align: left;">Linux Kernel ALSA Drivers (<code>/dev/snd/*</code>)</td>
+<td style="text-align: left;">Interfaces directly with physical sound card chipsets and hardware registers.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Hardware</strong></td>
+<td style="text-align: left;">PCI/USB/HDMI Audio Devices</td>
+<td style="text-align: left;">Physical DACs, speakers, and microphone hardware.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2511-advanced-linux-sound-architecture-alsa">25.1.1 Advanced Linux Sound Architecture (ALSA)</h3>
+<p>At the foundation of Linux audio is <strong>ALSA</strong>. ALSA is integrated directly into the Linux kernel and provides hardware drivers for sound cards, audio interfaces, and onboard chipsets. </p>
+<p>Key components of ALSA include:</p>
+<ul>
+<li><strong>Kernel Drivers</strong>: Provide raw device communications with sound hardware.</li>
+<li><strong>Device Nodes (<code>/dev/snd/*</code>)</strong>: Standard UNIX character device interfaces created by kernel udev rules (e.g., <code>/dev/snd/pcmC0D0p</code> for PCM playback on Card 0, Device 0).</li>
+<li><strong>User-Space Library (<code>alsa-lib</code>)</strong>: Provides a unified API (<code>libasound.so</code>) so applications can transmit audio data without interacting with raw kernel ioctls directly.</li>
+<li><strong>Utilities (<code>alsa-utils</code>)</strong>: Command-line tools such as <code>alsamixer</code>, <code>amixer</code>, <code>alsactl</code>, and <code>aplay</code>.</li>
+</ul>
+<h3 id="2512-pulseaudio">25.1.2 PulseAudio</h3>
+<p>While ALSA manages hardware drivers efficiently, classic ALSA applications traditionally locked hardware devices exclusively to a single application stream. <strong>PulseAudio</strong> acts as a user-space sound server sitting on top of ALSA.</p>
+<p>PulseAudio introduces several key capabilities:
+* <strong>Multi-Application Mixing</strong>: Blends audio from multiple applications simultaneously into a single ALSA output.
+* <strong>Per-Application Volume Control</strong>: Allows adjusting the volume level of a web browser independently from a media player or video game.
+* <strong>Dynamic Device Switching</strong>: Seamlessly reroutes playing audio from laptop speakers to USB headsets or HDMI monitors upon connection.
+* <strong>Network Transparency</strong>: Enables streaming audio playback across local network connections to remote PulseAudio servers.</p>
+<h3 id="2513-pipewire-wireplumber">25.1.3 PipeWire &amp; WirePlumber</h3>
+<p>Slackware 15.0+ includes <strong>PipeWire</strong>, a next-generation multimedia processing framework, along with <strong>WirePlumber</strong> as its session and policy manager.</p>
+<p>PipeWire aims to unify Linux audio processing by offering:
+* <strong>Ultra-Low Latency</strong>: Designed for professional audio engineering, matching the performance of JACK.
+* <strong>PulseAudio &amp; JACK Emulation</strong>: Drop-in compatibility wrappers (<code>pipewire-pulse</code> and <code>pipewire-jack</code>) that allow existing applications to run transparently on top of PipeWire without modification.
+* <strong>Unified Audio and Video Graph</strong>: Manages both audio streams and video streams (such as Wayland screen sharing and camera captures) under a single secure graph model.</p>
+<h2 id="252-user-permissions-and-the-audio-group">25.2 User Permissions and the <code>audio</code> Group</h2>
+<p>Access to sound hardware in Linux is governed by standard file permissions on character device nodes in <code>/dev/snd/</code>. </p>
+<pre><code class="language-bash">darkstar:~# ls -l /dev/snd/
+total 0
+drwxr-xr-x  2 root root       80 dez  5 05:19 by-path
+crw-rw----+ 1 root audio 116,  4 dez  5 08:19 controlC0
+crw-rw----+ 1 root audio 116,  8 dez  5 08:19 controlC1
+crw-rw----+ 1 root audio 116,  3 dez  5 08:19 hwC0D0
+crw-rw----+ 1 root audio 116,  7 dez  5 08:19 hwC1D0
+crw-rw----+ 1 root audio 116,  2 dez  5 08:19 pcmC0D3p
+crw-rw----+ 1 root audio 116,  6 dez  5 08:19 pcmC1D0c
+crw-rw----+ 1 root audio 116,  5 dez  6 21:07 pcmC1D0p
+crw-rw----+ 1 root audio 116,  1 dez  5 05:19 seq
+crw-rw----+ 1 root audio 116, 33 dez  5 08:19 timer
+</code></pre>
+<p>All sound device nodes belong to the <strong><code>audio</code></strong> system group. If a user account does not have read/write access to these devices, sound applications will fail to initialize audio hardware or produce output.</p>
+<h3 id="2521-granting-user-audio-access">25.2.1 Granting User Audio Access</h3>
+<p>When creating new user accounts with Slackware's standard <code>adduser</code> command, the user is automatically prompted to join standard supplementary groups, including <code>audio</code>.</p>
+<p>To manually grant sound permissions to an existing user account, execute as <code>root</code>:</p>
+<pre><code class="language-bash">darkstar:~# usermod -aG audio username
+</code></pre>
+<blockquote>
+<p><strong>Note:</strong> Permissions take effect upon the user's next login session. You can verify active group memberships at any time by running <code>groups</code>.</p>
+</blockquote>
+<h2 id="253-command-line-audio-management-initialization">25.3 Command-Line Audio Management &amp; Initialization</h2>
+<p>Slackware provides comprehensive command-line utilities to inspect channels, adjust master volume levels, and save audio configurations permanently across system reboots.</p>
+<h3 id="2531-alsamixer-interactive-console-mixer">25.3.1 <code>alsamixer</code> (Interactive Console Mixer)</h3>
+<p>The primary tool for managing low-level ALSA sound levels is <strong><code>alsamixer</code></strong>, an interactive ncurses console application.</p>
+<p>Launch <code>alsamixer</code> from any terminal prompt:</p>
+<pre><code class="language-bash">darkstar:~# alsamixer
+</code></pre>
+<h4 id="key-alsamixer-navigation-and-controls">Key <code>alsamixer</code> Navigation and Controls:</h4>
+<ul>
+<li><strong>Left / Right Arrow Keys</strong>: Select an audio channel (e.g., Master, Headphone, Speaker, PCM).</li>
+<li><strong>Up / Down Arrow Keys</strong>: Increase or decrease volume levels for the selected channel.</li>
+<li><strong><code>M</code> Key</strong>: Toggle Mute/Unmute for the selected channel (<code>OO</code> indicates unmuted; <code>MM</code> indicates muted).</li>
+<li><strong><code>F6</code> Key</strong>: Select a different physical sound card if your system has multiple audio devices.</li>
+<li><strong><code>F3</code> / <code>F4</code> / <code>F5</code> Keys</strong>: Switch view modes between Playback, Capture, and All channels.</li>
+<li><strong><code>Esc</code> Key</strong>: Exit <code>alsamixer</code>.</li>
+</ul>
+<p><img alt="image" src="img/alsa-mixer.png"></p>
+<h3 id="2532-amixer-non-interactive-command-line-controls">25.3.2 <code>amixer</code> (Non-Interactive Command-Line Controls)</h3>
+<p>For shell scripts or fast terminal shortcuts without launching a graphical UI, use <strong><code>amixer</code></strong>:</p>
+<ul>
+<li><strong>Set Master volume to 80%:</strong>
+  <code>bash
+  darkstar:~# amixer set Master 80%</code></li>
+<li><strong>Mute or Unmute the Master channel:</strong>
+  <code>bash
+  darkstar:~# amixer set Master mute
+  darkstar:~# amixer set Master unmute</code></li>
+<li><strong>Increase Master volume by 5%:</strong>
+  <code>bash
+  darkstar:~# amixer set Master 5%+</code></li>
+</ul>
+<h3 id="2533-persistent-alsa-state-alsactl-and-etcrcdrcalsa">25.3.3 Persistent ALSA State: <code>alsactl</code> and <code>/etc/rc.d/rc.alsa</code></h3>
+<p>Modifications made in <code>alsamixer</code> or <code>amixer</code> take effect immediately in kernel memory. However, to ensure that volume levels and channel states persist across reboots, Slackware uses <strong><code>alsactl</code></strong> and the startup script <strong><code>/etc/rc.d/rc.alsa</code></strong>.</p>
+<ul>
+<li>
+<p><strong>Save active mixer states to disk:</strong>
+  <code>bash
+  darkstar:~# alsactl store</code>
+  This saves channel states to <code>/var/lib/alsa/asound.state</code>.</p>
+</li>
+<li>
+<p><strong>Restore mixer states from disk:</strong>
+  <code>bash
+  darkstar:~# alsactl restore</code></p>
+</li>
+</ul>
+<p>During system boot and shutdown, <code>/etc/rc.d/rc.alsa</code> automatically runs <code>alsactl restore</code> and <code>alsactl store</code> respectively, provided the script is set to executable (<code>chmod +x /etc/rc.d/rc.alsa</code>).</p>
+<h3 id="2534-command-line-sound-server-control-pamixer-and-wpctl">25.3.4 Command-Line Sound Server Control: <code>pamixer</code> and <code>wpctl</code></h3>
+<p>When running PulseAudio or PipeWire, command-line volume controls can also be executed via sound server tools:</p>
+<ul>
+<li><strong>Using <code>pamixer</code> (PulseAudio CLI Mixer):</strong>
+  <code>bash
+  darkstar:~# pamixer --get-volume
+  darkstar:~# pamixer --set-volume 75
+  darkstar:~# pamixer --toggle-mute</code></li>
+<li><strong>Using <code>wpctl</code> (WirePlumber Control):</strong>
+  <code>bash
+  darkstar:~# wpctl status
+  darkstar:~# wpctl set-volume @DEFAULT_AUDIO_SINK@ 75%</code></li>
+</ul>
+<h2 id="254-desktop-volume-control-graphical-tools">25.4 Desktop Volume Control &amp; Graphical Tools</h2>
+<p>Slackware's desktop environments provide rich graphical front-ends to manage sound output, audio inputs, and per-application volume sliders seamlessly.</p>
+<h3 id="pavucontrol-pulseaudio-volume-control"><code>pavucontrol</code> (PulseAudio Volume Control)</h3>
+<p>The definitive GTK graphical mixer for PulseAudio and PipeWire is <strong><code>pavucontrol</code></strong>.</p>
+<p>Launch <code>pavucontrol</code> from your application menu or shell prompt:</p>
+<pre><code class="language-bash">darkstar:~$ pavucontrol
+</code></pre>
+<p><code>pavucontrol</code> divides audio management into five intuitive tabs:
+1. <strong>Playback</strong>: Shows active applications producing sound. You can drag volume sliders for individual applications independently.
+2. <strong>Recording</strong>: Displays applications capturing audio from microphones or line inputs.
+3. <strong>Output Devices</strong>: Manages physical speakers, headphones, and HDMI audio outputs, allowing you to set master output levels and select default devices.
+4. <strong>Input Devices</strong>: Controls microphone gain levels and input sources.
+5. <strong>Configuration</strong>: Configures hardware sound card profiles (e.g., Stereo Duplex, 5.1 Surround, or Digital Passthrough via S/PDIF).</p>
+<h3 id="2541-desktop-environment-integration">25.4.1 Desktop Environment Integration</h3>
+<p>Both flagship desktop environments included in Slackware feature native system tray integrations:</p>
+<ul>
+<li><strong>KDE Plasma (<code>plasma-pa</code>)</strong>: Integrated into the Plasma system tray notification area. Clicking the speaker icon reveals volume sliders for active playback streams, output device selectors, and quick-mute toggles.</li>
+<li><strong>XFCE (<code>xfce4-pulseaudio-plugin</code>)</strong>: A lightweight panel plugin providing an interactive sound menu, multimedia keyboard key bindings (Volume Up, Volume Down, Mute), and one-click launching of <code>pavucontrol</code>.</li>
+</ul></section><nav class="chapter-nav" aria-label="Chapter navigation"><a href="chapter_24.html">&larr; Previous</a><a href="index.html">Main Menu</a><a href="chapter_26.html">Next &rarr;</a></nav></main>
+</body>
+</html>

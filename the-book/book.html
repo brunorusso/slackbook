@@ -160,7 +160,7 @@ aware of the trademark claim, the designations are followed by the
 <li>Select your USB drive or optical media from the boot menu.</li>
 </ol>
 <blockquote>
-<p><strong>UEFI vs. Legacy BIOS Note:</strong> Modern systems support both UEFI and Legacy (CSM) boot modes. Slackware fully supports both. Ensure you select the boot mode that matches your intended disk layout (UEFI for GPT disks, or Legacy for traditional MBR disks).</p>
+<p><strong>Note: UEFI vs. Legacy BIOS</strong> Modern systems support both UEFI and Legacy (CSM) boot modes. Slackware fully supports both. Ensure you select the boot mode that matches your intended disk layout (UEFI for GPT disks, or Legacy for traditional MBR disks).</p>
 </blockquote>
 <p><strong>The Bootloader Prompt &amp; Kernel Options</strong></p>
 <p>Once the installation media loads, you will be presented with the Slackware bootloader screen (ISOLINUX for Legacy BIOS or GRUB for UEFI systems):</p>
@@ -268,7 +268,7 @@ The layouts described above represent recommended baselines for standard install
 <pre><code class="language-bash">root@darkstar:/# cgdisk /dev/nvme0n1
 </code></pre>
 <blockquote>
-<p>Note on Initial Warning Screen:
+<p><strong>Note on Initial Warning Screen:</strong>
 If the disk is brand new or contains a legacy MBR partition table, cgdisk will display an informational screen explaining that it will create or convert to a GUID Partition Table (GPT). Simply press Enter (or any key) to dismiss the message and enter the main interactive menu.</p>
 </blockquote>
 <p><img alt="image" src="img/07-cgdisk_warning.png"></p>
@@ -339,7 +339,7 @@ root@darkstar:/#
 <p>Selecting the appropriate keymap ensures that special characters, accent marks, and symbols match your physical keyboard layout during the rest of the installation and inside the installed system.</p>
 <p><img alt="image" src="img/04-installation-select-keyboard-layout.png"></p>
 <blockquote>
-<p><strong>Tip: Testing Your Keymap</strong><br>
+<p><strong>Tip: Testing Your Keymap</strong>
 After choosing a layout from the list, the installer allows you to type test characters into an interactive prompt. Take a moment to test symbols like <code>/</code>, <code>-</code>, <code>~</code>, and accent keys before accepting the selection.</p>
 </blockquote>
 <h3 id="243-addswap">2.4.3 Addswap</h3>
@@ -366,7 +366,7 @@ Unless you are installing on very old physical media, performing a quick format 
 </ul>
 <p><img alt="image" src="img/15-installation-format-finish.png"></p>
 <blockquote>
-<p><strong>Note on UEFI / EFI System Partitions:</strong><br>
+<p><strong>Note on UEFI / EFI System Partitions:</strong>
 If you are installing in UEFI mode, after setting up your root partition, the installer will detect your EFI System Partition (e.g., <code>/dev/nvme0n1p1</code> formatted as FAT32) and prompt you to mount it at <code>/boot/efi</code>.</p>
 </blockquote>
 <p><img alt="image" src="img/16-installation-filesystem-boot-disk.png"></p>
@@ -408,7 +408,7 @@ If you are installing in UEFI mode, after setting up your root partition, the in
 </ol>
 <blockquote>
 <p><strong>Note on Network Performance:</strong> Installing directly from an internet mirror over FTP/HTTP can be significantly slower than using local media or a local network share, as hundreds of individual package files must be retrieved across your internet connection.</p>
-<p><strong>Network Installation Note:</strong>
+<p><strong>Note Network Installation:</strong>
 If you select any of the network options (NFS, FTP/HTTP, or Samba), the <code>setup</code> utility will temporarily suspend media selection to walk you through configuring your network card and IP parameters first.</p>
 </blockquote>
 <p>In my case the better option is number <strong><em>1  Install from a Slackware CD or DVD</em></strong>. Use the better option to you.</p>
@@ -438,7 +438,7 @@ If you select any of the network options (NFS, FTP/HTTP, or Samba), the <code>se
 <li><strong><code>Y</code> (Games):</strong> Classic BSD console games and utilities.</li>
 </ul>
 <blockquote>
-<p>Note: In my case I will install all series</p>
+<p><strong>Note:</strong> In my case I will install all series</p>
 </blockquote>
 <h3 id="247-install">2.4.7 Install</h3>
 <p>The <strong>INSTALL</strong> step is where the package installation process actually takes place. At this stage, Slackware prompts you to select a <strong>prompt mode</strong>, which determines how interactively the installer selects and unpacks software packages.</p>
@@ -548,7 +548,7 @@ If you choose to skip network configuration, Slackware automatically assigns you
 <li><strong><code>&lt;Yes&gt;</code>:</strong> Select this if your network switch requires an explicit <strong>VLAN ID</strong> (802.1Q tagging) on the network interface. If selected, the next screen will prompt you to enter your assigned 12-bit VLAN ID number.</li>
 </ul>
 <blockquote>
-<p>Note: In my installation VLAN it's not necessary</p>
+<p><strong>Note:</strong> In my installation VLAN it's not necessary</p>
 </blockquote>
 <ol start="2">
 <li>Selecting the IP Address Method</li>
