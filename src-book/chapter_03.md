@@ -30,37 +30,9 @@ Because the Generic kernel does not contain built-in storage or filesystem drive
 
 The `initrd` image contains the precise kernel modules required to initialize your storage hardware (e.g., `nvme`, `ahci`, `sd_mod`), load filesystem drivers (e.g., `ext4`, `xfs`), mount the real root partition, and hand off execution to `/sbin/init`.
 
-```text
-  +-------------------+
-  |    UEFI / BIOS    |
-  +---------+---------+
-            |
-            v
-  +-------------------+
-  | Bootloader (ELILO/|
-  |   GRUB / LILO)    |
-  +---------+---------+
-            |
-            +-----------------------+
-            |                       |
-            v                       v
-  +-------------------+   +-------------------+
-  | /boot/vmlinuz-    |   | /boot/initrd.gz   |
-  |      generic      |   | (Storage Modules) |
-  +---------+---------+   +---------+---------+
-            |                       |
-            +-----------+-----------+
-                        |
-                        v
-          +---------------------------+
-          | Mount Root Filesystem (/) |
-          +-------------+-------------+
-                        |
-                        v
-          +---------------------------+
-          | Execute /sbin/init (sysv) |
-          +---------------------------+
-```
+
+![image](img/initrd-boot-diagram.png)
+
 
 **Automatic Initrd Generation during Setup (`geninitrd`)**
 
@@ -91,7 +63,7 @@ done
 ```
 
 
-> **Automated Initrd Updates during Kernel Upgrades:**
+> **Note - Automated Initrd Updates during Kernel Upgrades:**
 > One major quality-of-life improvement in modern Slackware management is that this process runs automatically during kernel updates. When upgrading kernel packages (e.g., via slackpkg upgrade-all or upgradepkg), package post-installation scripts automatically execute geninitrd. It detects the newly installed kernel version, builds the matching /boot/initrd-<version>.img, updates the primary /boot/initrd.gz symbolic link, removes orphaned initrd files, and invokes bootloader updates (such as update-grub or ELILO file synchronization). As a result, routine system updates remain seamless without requiring manual initrd reconstruction.
 
 
@@ -100,26 +72,8 @@ done
 
 Slackware supports three main bootloaders depending on your motherboard architecture (UEFI vs. Legacy BIOS) and user preference: **ELILO**, **LILO**, and **GRUB**.
 
-```text
-                           +-------------------+
-                           |  Firmware Type    |
-                           +---------+---------+
-                                     |
-                    +----------------+----------------+
-                    |                                 |
-                    v                                 v
-          +-------------------+             +-------------------+
-          |     UEFI Mode     |             |  Legacy BIOS Mode |
-          +---------+---------+             +---------+---------+
-                    |                                 |
-           +--------+--------+               +--------+--------+
-           |                 |               |                 |
-           v                 v               v                 v
-     +-----------+     +-----------+   +-----------+     +-----------+
-     |   ELILO   |     |   GRUB2   |   |   LILO    |     |   GRUB2   |
-     | (Default) |     |  (Option) |   | (Default) |     |  (Option) |
-     +-----------+     +-----------+   +-----------+     +-----------+
-```
+![image](lilo-elilo-grub-diagram.png)
+
 
 > **Note on Bootloader Selection & Safety Warning:**
 > The default bootloader configured during setup (ELILO for UEFI or LILO for Legacy BIOS) is stable, highly reliable, and fully sufficient for standard system operations. While switching or customizing bootloaders offers additional options for menu visual customization and complex setups, there is generally no practical necessity to alter the default selection.
