@@ -49,7 +49,7 @@ To boot from your installation media:
 2. Restart the computer and access the system's **Boot Menu** by pressing the vendor-specific function key during post-screen power-on (typically **F12**, **F11**, **F8**, **F2**, or **Del**).
 3. Select your USB drive or optical media from the boot menu.
 
-> **UEFI vs. Legacy BIOS Note:** Modern systems support both UEFI and Legacy (CSM) boot modes. Slackware fully supports both. Ensure you select the boot mode that matches your intended disk layout (UEFI for GPT disks, or Legacy for traditional MBR disks).
+> **Note: UEFI vs. Legacy BIOS** Modern systems support both UEFI and Legacy (CSM) boot modes. Slackware fully supports both. Ensure you select the boot mode that matches your intended disk layout (UEFI for GPT disks, or Legacy for traditional MBR disks).
 
 
 **The Bootloader Prompt & Kernel Options**
@@ -180,7 +180,7 @@ To partition your target NVMe drive, launch `cgdisk` specifying the device path:
 root@darkstar:/# cgdisk /dev/nvme0n1
 ```
 
-> Note on Initial Warning Screen:
+> **Note on Initial Warning Screen:**
 > If the disk is brand new or contains a legacy MBR partition table, cgdisk will display an informational screen explaining that it will create or convert to a GUID Partition Table (GPT). Simply press Enter (or any key) to dismiss the message and enter the main interactive menu.
 
 ![image](img/07-cgdisk_warning.png)
@@ -269,7 +269,7 @@ Selecting the appropriate keymap ensures that special characters, accent marks, 
 
 ![image](img/04-installation-select-keyboard-layout.png)
 
-> **Tip: Testing Your Keymap**  
+> **Tip: Testing Your Keymap**
 > After choosing a layout from the list, the installer allows you to type test characters into an interactive prompt. Take a moment to test symbols like `/`, `-`, `~`, and accent keys before accepting the selection.
 
 
@@ -317,7 +317,7 @@ Once selected, you will be prompted to choose whether to format the partition an
 ![image](img/15-installation-format-finish.png)
 
 
-> **Note on UEFI / EFI System Partitions:**  
+> **Note on UEFI / EFI System Partitions:**
 > If you are installing in UEFI mode, after setting up your root partition, the installer will detect your EFI System Partition (e.g., `/dev/nvme0n1p1` formatted as FAT32) and prompt you to mount it at `/boot/efi`.
 
 ![image](img/16-installation-filesystem-boot-disk.png)
@@ -361,7 +361,7 @@ When you select **SOURCE**, the installer presents the following options:
 > **Note on Network Performance:** Installing directly from an internet mirror over FTP/HTTP can be significantly slower than using local media or a local network share, as hundreds of individual package files must be retrieved across your internet connection.
 
 
-> **Network Installation Note:**
+> **Note Network Installation:**
 > If you select any of the network options (NFS, FTP/HTTP, or Samba), the `setup` utility will temporarily suspend media selection to walk you through configuring your network card and IP parameters first.
 
 
@@ -399,7 +399,7 @@ While floppy disks are long obsolete, Slackware maintains this modular package s
 * **`XFCE` (XFCE Desktop):** The lightweight XFCE desktop environment.
 * **`Y` (Games):** Classic BSD console games and utilities.
 
-> Note: In my case I will install all series
+> **Note:** In my case I will install all series
 
 
 
@@ -556,7 +556,7 @@ The first prompt asks whether your network interface requires **VLAN (Virtual Lo
 * **`<No>` (Default):** Select this for standard home, office, or virtual machine networks where network traffic is untagged. 
 * **`<Yes>`:** Select this if your network switch requires an explicit **VLAN ID** (802.1Q tagging) on the network interface. If selected, the next screen will prompt you to enter your assigned 12-bit VLAN ID number.
 
-> Note: In my installation VLAN it's not necessary
+> **Note:** In my installation VLAN it's not necessary
 
 
 2. Selecting the IP Address Method
