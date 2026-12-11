@@ -794,7 +794,7 @@ If the user is going to access this computer only remotely, additional UNIX grou
 
 Continuing the user creation:
 
-![image](img/49-adduser_part1.png)
+![image](img/49-adduser_part2.png)
 
 > Security Tip:
 > For detailed instructions on managing user permissions, password policies, and group memberships, see Chapter 9 ("Users and Groups").
