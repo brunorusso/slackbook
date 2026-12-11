@@ -72,7 +72,7 @@ done
 
 Slackware supports three main bootloaders depending on your motherboard architecture (UEFI vs. Legacy BIOS) and user preference: **ELILO**, **LILO**, and **GRUB**.
 
-![image](lilo-elilo-grub-diagram.png)
+![image](img/lilo-elilo-grub-diagram.png)
 
 
 > **Note on Bootloader Selection & Safety Warning:**
