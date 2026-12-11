@@ -785,5 +785,16 @@ To set up a standard user account:
 1. Log in at the terminal prompt as **`root`** using the password created at the end of the installation process.
 2. Run the interactive **`adduser`** command:
 
+![image](img/48-adduser_part1.png)
+
+Let's pause briefly here. 
+When you get to the prompt to configure addional UNIX groups and your user must be able to use local peripherals such as printers, scanners, DVD drives etc, press the _UP arrow_ at this point. This will pre-fill the input buffer with the appropriate groups before you press _ENTER_.
+
+If the user is going to access this computer only remotely, additional UNIX groups are usually not needed.
+
+Continuing the user creation:
+
+![image](img/49-adduser_part1.png)
+
 > Security Tip:
 > For detailed instructions on managing user permissions, password policies, and group memberships, see Chapter 9 ("Users and Groups").
