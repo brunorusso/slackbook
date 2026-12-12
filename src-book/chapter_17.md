@@ -190,7 +190,7 @@ Package mariadb-12.3.3-x86_64-1 upgraded with new package ./mariadb-12.3.4-x86_6
 
 ```
 
-> Note: upgradepkg does not enforce version order; it can also be used to downgrade a package to a lower version number if needed.
+> **Note**: upgradepkg does not enforce version order; it can also be used to downgrade a package to a lower version number if needed.
 
 > Tip: - **--dry-run**: Instructs upgradepkg to display planned changes without modifying the filesystem.
 
@@ -382,7 +382,7 @@ As `root`, open `/etc/slackpkg/mirrors` in a text editor and uncomment a single 
 darkstar:~# vi /etc/slackpkg/mirrors
 ```
 
-> Critical Rule: You must uncomment only one mirror in /etc/slackpkg/mirrors. Uncommenting multiple mirrors simultaneously will cause slackpkg to throw errors or behavior unpredictably.
+> **Critical Rule**: You must uncomment only one mirror in /etc/slackpkg/mirrors. Uncommenting multiple mirrors simultaneously will cause slackpkg to throw errors or behavior unpredictably.
 
 Once a mirror is selected, initialize and synchronize your local package index files:
 
