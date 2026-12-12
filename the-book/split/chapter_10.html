@@ -60,9 +60,9 @@
 </table>
 <p>Permissions behave slightly differently depending on whether they apply to a file or a directory:</p>
 <ul>
-<li>Read (<code>r</code>): On a file, allows reading its contents. On a directory, allows listing its contained files (e.g., using <code>ls</code>).</li>
-<li>Write (<code>w</code>): On a file, allows modifying or truncating its contents. On a directory, allows creating, deleting, or renaming files within it.</li>
-<li>Execute (<code>x</code>): On a file, allows running it as a program or script. On a directory, allows entering the directory (e.g., using <code>cd</code>) and accessing its subdirectories or file metadata.</li>
+<li><strong>Read (<code>r</code>)</strong>: On a file, allows reading its contents. On a directory, allows listing its contained files (e.g., using <code>ls</code>).</li>
+<li><strong>Write (<code>w</code>)</strong>: On a file, allows modifying or truncating its contents. On a directory, allows creating, deleting, or renaming files within it.</li>
+<li><strong>Execute (<code>x</code>)</strong>: On a file, allows running it as a program or script. On a directory, allows entering the directory (e.g., using <code>cd</code>) and accessing its subdirectories or file metadata.</li>
 </ul>
 <p>Let's inspect the permissions on a user's home directory using <code>ls -ld</code>:</p>
 <pre><code class="language-bash">darkstar:~$ ls -ld /home/brusso
@@ -70,9 +70,9 @@ drwx--x--- 114 brusso users 4096 Oct 28 11:57 /home/brusso/
 </code></pre>
 <p>Here, the leading d indicates a directory. The directory is owned by the user <code>brusso</code> and the group <code>users</code>:</p>
 <ul>
-<li>Owner (<code>brusso</code>): Granted full access (<code>rwx</code>).</li>
-<li>Group (<code>users</code>): Granted read and execute permissions (<code>r-x</code>).</li>
-<li>Others: Prohibited from accessing, listing, or entering the directory (<code>---</code>).</li>
+<li><strong>Owner (<code>brusso</code>)</strong>: Granted full access (<code>rwx</code>).</li>
+<li><strong>Group (<code>users</code>)</strong>: Granted read and execute permissions (<code>r-x</code>).</li>
+<li><strong>Others</strong>: Prohibited from accessing, listing, or entering the directory (<code>---</code>).</li>
 </ul>
 <h2 id="102-chmod-chown-and-chgrp">10.2 chmod, chown, and chgrp</h2>
 <p>Now that we understand what permissions are and how they are structured, how do we change them? And how do we assign user and group ownership? This section covers the core command-line tools used to manage filesystem security and access rights.</p>

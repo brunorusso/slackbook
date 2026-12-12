@@ -3376,7 +3376,7 @@ To perform search-and-replace across lines, use Ex Mode commands:</p>
 <p>If you are creating a new file, <code>Emacs</code> will prompt you for a filename in the minibuffer—the single text input line located at the very bottom of the screen. Type your desired filename and press <kbd>Enter</kbd>.</p>
 <p>If you make a mistake or want to cancel any active minibuffer prompt, press <kbd>C-g</kbd> to abort the current command.</p>
 <blockquote>
-<p>Note: Tab completion is available in the minibuffer for filenames and command names.</p>
+<p><strong>Note:</strong> Tab completion is available in the minibuffer for filenames and command names.</p>
 </blockquote>
 <p><strong>Managing Files and Buffers (C-x C-f, C-x b, C-x C-b)</strong></p>
 <p>In <code>Emacs</code>, open files are held in memory structures called buffers.</p>
@@ -3464,12 +3464,12 @@ To perform search-and-replace across lines, use Ex Mode commands:</p>
 <p><kbd>M-x</kbd> <code>end-of-line</code> <kbd>Enter</kbd></p>
 <p>The cursor immediately moves to the end of the line.</p>
 <blockquote>
-<p>Note: Tab completion is fully supported in the minibuffer when typing function names after pressing <kbd>M-x</kbd>, making it easy to search for and run commands even if you only remember part of their name.</p>
+<p><strong>Note:</strong> Tab completion is fully supported in the minibuffer when typing function names after pressing <kbd>M-x</kbd>, making it easy to search for and run commands even if you only remember part of their name.</p>
 </blockquote>
 <h2 id="136-emacs-cheat-sheet">13.6 Emacs Cheat Sheet</h2>
 <p>While <code>Emacs</code> can be simple to use once you get the hang of basic concepts, its vast scope can easily feel overwhelming. Below is a categorized reference guide covering the most essential <code>Emacs</code> commands. </p>
 <blockquote>
-<p>Note: Advanced features, detailed selection modes, and customization options are fully documented in the built-in <code>Emacs</code> manual (<kbd>C-h r</kbd>) and online tutorials.</p>
+<p><strong>Note:</strong> Advanced features, detailed selection modes, and customization options are fully documented in the built-in <code>Emacs</code> manual (<kbd>C-h r</kbd>) and online tutorials.</p>
 </blockquote>
 <p><strong>Cursor Movement &amp; Navigation</strong></p>
 <table>
@@ -4149,7 +4149,7 @@ traceroute to www.slackware.com (2.19.10.216), 30 hops max, 60 byte packets
 </tbody>
 </table>
 <blockquote>
-<p>*<em>Handling Asterisks (</em> * <em>)**: If a hop displays asterisks (</em> * *) instead of latency times, it indicates that the intermediate router dropped the probe or was configured to suppress ICMP Time Exceeded responses. This does not necessarily mean a network failure unless all subsequent hops also fail to respond.</p>
+<p><strong>Handling Asterisks</strong> (* * <em>): If a hop displays asterisks (</em> * *) instead of latency times, it indicates that the intermediate router dropped the probe or was configured to suppress ICMP Time Exceeded responses. This does not necessarily mean a network failure unless all subsequent hops also fail to respond.</p>
 </blockquote>
 <h3 id="1613-telnet-testing-raw-tcp-connections">16.1.3 <code>telnet</code> — Testing Raw TCP Connections</h3>
 <p>Historically, <code>telnet</code> was the standard utility for accessing remote UNIX shells over a network. <code>telnet</code> establishes an unencrypted text connection between two host computers and hands direct control of the terminal session to the user. However, because <code>telnet</code> transmits all data—including usernames and passwords—in cleartext over the network, using it for remote shell administration has been superseded by <code>ssh</code>.</p>
@@ -5565,7 +5565,7 @@ Package mariadb-12.3.3-x86_64-1 upgraded with new package ./mariadb-12.3.4-x86_6
 
 </code></pre>
 <blockquote>
-<p>Note: upgradepkg does not enforce version order; it can also be used to downgrade a package to a lower version number if needed.</p>
+<p><strong>Note</strong>: upgradepkg does not enforce version order; it can also be used to downgrade a package to a lower version number if needed.</p>
 <p>Tip: - <strong>--dry-run</strong>: Instructs upgradepkg to display planned changes without modifying the filesystem.</p>
 </blockquote>
 <h3 id="1725-creating-custom-packages-makepkg">17.2.5 Creating Custom Packages (makepkg)</h3>
@@ -5723,7 +5723,7 @@ was not executed.
 <pre><code class="language-bash">darkstar:~# vi /etc/slackpkg/mirrors
 </code></pre>
 <blockquote>
-<p>Critical Rule: You must uncomment only one mirror in /etc/slackpkg/mirrors. Uncommenting multiple mirrors simultaneously will cause slackpkg to throw errors or behavior unpredictably.</p>
+<p><strong>Critical Rule</strong>: You must uncomment only one mirror in /etc/slackpkg/mirrors. Uncommenting multiple mirrors simultaneously will cause slackpkg to throw errors or behavior unpredictably.</p>
 </blockquote>
 <p>Once a mirror is selected, initialize and synchronize your local package index files:</p>
 <pre><code class="language-bash">darkstar:~# slackpkg update
@@ -6096,7 +6096,7 @@ drwxr-xr-x 26 root root 4096 Oct 30 11:49 linux-7.2.14/
 <li><strong>Installation Media &amp; Mirrors:</strong> Stock configurations can also be found on the Slackware installation media or repository mirrors within the <code>kernels/</code> directory.</li>
 </ul>
 <blockquote>
-<p>Note: In this example <code>7.2.14</code> is a version of kernel that I have Installed in my computer. This number can change.</p>
+<p><strong>Note</strong>: In this example <code>7.2.14</code> is a version of kernel that I have Installed in my computer. This number can change.</p>
 </blockquote>
 <p><strong>Setting Up .config from /boot</strong></p>
 <p>The most difficult part of compiling a kernel is the configuration process. The entire configuration is stored in a hidden file named <code>.config</code> located at the root of the kernel source directory. While <code>.config</code> is a plain-text file, manually editing it with a text editor is strongly discouraged.</p>
@@ -6104,7 +6104,7 @@ drwxr-xr-x 26 root root 4096 Oct 30 11:49 linux-7.2.14/
 <pre><code class="language-bash">darkstar:~# cp /boot/config /usr/src/linux/.config
 </code></pre>
 <blockquote>
-<p>Note: On systems with multiple versioned configuration files in <code>/boot</code>, copy the specific file matching your active kernel, such as <code>cp /boot/config-generic-7.2.14 /usr/src/linux/.config</code>.</p>
+<p><strong>Note</strong>: On systems with multiple versioned configuration files in <code>/boot</code>, copy the specific file matching your active kernel, such as <code>cp /boot/config-generic-7.2.14 /usr/src/linux/.config</code>.</p>
 </blockquote>
 <p>Alternatively, if your running kernel was compiled with <code>/proc/config.gz support</code>, you can extract the active configuration using <code>zcat</code>:</p>
 <pre><code class="language-bash">darkstar:~# zcat /proc/config.gz &gt; /usr/src/linux/.config
@@ -6123,7 +6123,7 @@ drwxr-xr-x 26 root root 4096 Oct 30 11:49 linux-7.2.14/
 <pre><code class="language-bash">darkstar:/usr/src/linux# make -j$(nproc)
 </code></pre>
 <blockquote>
-<p>Note: The <code>-j$(nproc)</code> flag tells make to compile using all available CPU cores in parallel, significantly reducing build times.</p>
+<p><strong>Note</strong>: The <code>-j$(nproc)</code> flag tells make to compile using all available CPU cores in parallel, significantly reducing build times.</p>
 </blockquote>
 <p>After compilation completes without errors, install the kernel modules into <code>/lib/modules/</code> and copy the newly generated kernel binary, symbol map, and configuration file into <code>/boot</code>:</p>
 <pre><code class="language-bash">darkstar:/usr/src/linux# make modules_install
@@ -6161,7 +6161,7 @@ image = /boot/vmlinuz-7.2.14-custom
     read-only
 </code></pre>
 <blockquote>
-<p>Important: Whenever you modify <code>/etc/lilo.conf</code>, you must execute the lilo command as root to write the changes to the boot sector map:</p>
+<p><strong>Important</strong>: Whenever you modify <code>/etc/lilo.conf</code>, you must execute the lilo command as root to write the changes to the boot sector map:</p>
 </blockquote>
 <pre><code class="language-bash">darkstar:~# lilo
 </code></pre>
@@ -6177,7 +6177,7 @@ darkstar:~# cp /boot/initrd-custom.gz /boot/efi/EFI/Slackware/initrd-custom.gz
 <li><strong>Step 2</strong>: Edit /boot/efi/EFI/Slackware/elilo.conf</li>
 </ul>
 <blockquote>
-<p>Note: File paths inside elilo.conf are relative to the directory where elilo.conf resides on the ESP.</p>
+<p><strong>Note</strong>: File paths inside elilo.conf are relative to the directory where elilo.conf resides on the ESP.</p>
 </blockquote>
 <pre><code class="language-bash">darkstar:~# vi /boot/efi/EFI/Slackware/elilo.conf
 
@@ -6200,7 +6200,7 @@ image=vmlinuz-custom
     append=&quot;root=/dev/sda4 vga=normal ro&quot;
 </code></pre>
 <blockquote>
-<p>Note for ELILO: Unlike LILO, ELILO does not require running an updater binary after saving changes. The UEFI firmware reads <code>elilo.conf</code> directly from the EFI FAT partition during system startup.</p>
+<p><strong>Note for ELILO</strong>: Unlike LILO, ELILO does not require running an updater binary after saving changes. The UEFI firmware reads <code>elilo.conf</code> directly from the EFI FAT partition during system startup.</p>
 </blockquote>
 <p>After rebooting your system, select your custom kernel from the boot menu, as shown in the image below:</p>
 <p><img alt="image" src="img/boot-choice-custom-kernel.png"></p></section><section id="chapter_20" class="book-section"><h1 id="20-slackware-live-edition">20. Slackware Live Edition</h1>
@@ -6223,7 +6223,6 @@ image=vmlinuz-custom
 <li><strong><code>root</code></strong> (Password: <code>root</code>): The system administrator account.</li>
 </ul>
 <p>By default, the ISO images boot directly into <strong>runlevel 4</strong> (graphical desktop mode with display manager login), though users can easily select runlevel 3 (multi-user console mode) or single-user mode at the boot prompt.</p>
-<hr>
 <h2 id="202-core-architecture-overlayfs-and-squashfs">20.2 Core Architecture: OverlayFS and SquashFS</h2>
 <p>Slackware Live Edition achieves its flexibility through a combination of two core Linux kernel technologies: <strong>SquashFS</strong> (a read-only compressed file system) and <strong>OverlayFS</strong> (a union mount file system driver integrated into Linux kernel 4.x and newer).</p>
 <h3 id="file-system-assembly">File System Assembly</h3>
@@ -6276,7 +6275,6 @@ image=vmlinuz-custom
 </tr>
 </tbody>
 </table>
-<hr>
 <h2 id="203-available-iso-variants-flavors">20.3 Available ISO Variants (Flavors)</h2>
 <p>The flagship <strong>Slackware Live Edition</strong> (based on Slackware <code>-current</code>) is the most comprehensive and feature-complete ISO variant. It delivers a full Slackware system pre-packaged with a rich selection of desktop environments, window managers, and display servers out-of-the-box, allowing you to choose your preferred graphical session directly from the login manager:</p>
 <ul>
