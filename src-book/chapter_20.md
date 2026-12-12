@@ -25,7 +25,6 @@ When booted, Slackware Live Edition configures two standard user accounts:
 
 By default, the ISO images boot directly into **runlevel 4** (graphical desktop mode with display manager login), though users can easily select runlevel 3 (multi-user console mode) or single-user mode at the boot prompt.
 
----
 
 ## 20.2 Core Architecture: OverlayFS and SquashFS
 
@@ -56,7 +55,6 @@ Modules in `/liveslak/system/`, `/liveslak/addons/`, and `/liveslak/optional/` f
 | `0099` | Live OS configuration module (`0099-slackware_zzzconf-*.sxz`), containing user setup, hardware tweaks, and system scripts. |
 | `0040`–`0098` | Free range reserved for user-created custom addon modules. |
 
----
 
 ## 20.3 Available ISO Variants (Flavors)
 
