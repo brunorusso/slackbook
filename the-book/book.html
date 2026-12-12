@@ -2742,7 +2742,7 @@ root@darkstar:~#
 </code></pre>
 <p>In this output, <code>/dev/sda</code> contains the operating system, while <code>/dev/vda</code> is the newly added, unpartitioned 30 GiB drive.</p>
 <blockquote>
-<p>Warning: Disk partitioning and formatting are inherently destructive operations. Always verify that you are targeting the correct device node (such as <code>/dev/vda</code>), as executing partition or format commands on the wrong disk will cause permanent data loss!</p>
+<p><strong>Warning</strong>: Disk partitioning and formatting are inherently destructive operations. Always verify that you are targeting the correct device node (such as <code>/dev/vda</code>), as executing partition or format commands on the wrong disk will cause permanent data loss!</p>
 </blockquote>
 <p>Execute <code>fdisk</code> pointing directly to the target device:</p>
 <p>Inside the interactive <code>fdisk</code> interface, execute the following sequence (pressing <kbd>Enter</kbd> after each command):</p>
@@ -2825,7 +2825,7 @@ Creating journal (32768 blocks): done
 Writing superblocks and filesystem accounting information: done
 </code></pre>
 <blockquote>
-<p>Note: To format the partition using a different filesystem, use the corresponding tool, such as <code>mkfs.xfs /dev/vda1</code>, <code>mkfs.btrfs /dev/vda1</code>, or <code>mkfs.vfat /dev/vda1</code>.</p>
+<p><strong>Note</strong>: To format the partition using a different filesystem, use the corresponding tool, such as <code>mkfs.xfs /dev/vda1</code>, <code>mkfs.btrfs /dev/vda1</code>, or <code>mkfs.vfat /dev/vda1</code>.</p>
 </blockquote>
 <p>That it! The disk is done to use.</p>
 <h2 id="115-using-mount-umount-and-etcfstab">11.5 Using <code>mount</code>, <code>umount</code>, and <code>/etc/fstab</code></h2>
@@ -2886,7 +2886,7 @@ Unmounting is performed using the <code>umount</code> command, passing either th
 
 </code></pre>
 <blockquote>
-<p>Troubleshooting: "Target is busy" If <code>umount</code> fails with a <code>target is busy</code> (or <code>device is busy</code>) error, a process or open terminal shell is actively using a file or directory inside that mount point. Move your terminal session out of the directory (e.g., run <code>cd /</code>), close any programs accessing files on that volume, and retry <code>umount</code>.</p>
+<p><strong>Troubleshooting</strong>: "Target is busy" If <code>umount</code> fails with a <code>target is busy</code> (or <code>device is busy</code>) error, a process or open terminal shell is actively using a file or directory inside that mount point. Move your terminal session out of the directory (e.g., run <code>cd /</code>), close any programs accessing files on that volume, and retry <code>umount</code>.</p>
 </blockquote>
 <p>Manually typing <code>mount</code> with full arguments every time the system boots or whenever a disk is inserted quickly becomes tedious. To automate this process, Slackware Linux relies on the <code>/etc/fstab</code> (Filesystem Table) configuration file.</p>
 <p>The <code>/etc/fstab</code> file acts as a system table listing all block devices, their assigned mount points, filesystem types, and default options.</p>
@@ -2941,7 +2941,7 @@ darkstar:~# /etc/rc.d/rc.rpc start
 </code></pre>
 <p>In this example, the local directory <code>/home</code> acts as the mount point. All files and directories inside <code>/home</code> appear and function as if they were stored on the local hard drive, even though the data actually resides on the remote server (<code>darkstar.example.com</code>).</p>
 <blockquote>
-<p>Note: Setting up an NFS server requires configuring exported directories in <code>/etc/exports</code> and running <code>/etc/rc.d/rc.nfsd</code>. For details on server-side configuration, consult the exports(5) man page or official Slackware documentation.</p>
+<p><strong>Note</strong>: Setting up an NFS server requires configuring exported directories in <code>/etc/exports</code> and running <code>/etc/rc.d/rc.nfsd</code>. For details on server-side configuration, consult the exports(5) man page or official Slackware documentation.</p>
 </blockquote>
 <h3 id="1162-smb">11.6.2 SMB</h3>
 <p>SMB (Server Message Block) is the standard network file-sharing protocol used in Microsoft Windows environments. Connecting to SMB shares (commonly referred to as Samba shares) from a Slackware Linux client is straightforward and allows seamless connectivity across heterogeneous networks.</p>
