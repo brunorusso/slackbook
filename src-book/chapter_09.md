@@ -112,9 +112,9 @@ Account setup complete.
 
 Group membership in Slackware controls access to hardware devices and system services. Every user has a primary group (by default, `users`), but accounts can belong to multiple secondary groups to inherit additional system permissions:
 
-- audio: Grants access to sound cards and audio hardware.
-- video: Grants access to GPU acceleration and display devices.
-- cdrom / floppy / plugdev: Enables mounting and managing removable storage devices (USB drives, optical discs) without requiring root privileges.
+- **audio**: Grants access to sound cards and audio hardware.
+- **video**: Grants access to GPU acceleration and display devices.
+- **cdrom / floppy / plugdev**: Enables mounting and managing removable storage devices (USB drives, optical discs) without requiring root privileges.
 
 During the `adduser` prompt, pressing the Up Arrow key automatically inserts Slackware's recommended default groups for interactive desktop users.
 
@@ -131,10 +131,11 @@ darkstar:~# useradd -d /home/alan -s /bin/bash -g users -G cdrom,floppy,plugdev 
 ```
 
 In this example:
-* -d /home/alan: Sets a custom path for the home directory.
-* -s /bin/bash: Assigns /bin/bash as the default login shell.
-* -g users: Sets the primary group to users.
-* -G audio,cdrom,...: Specifies a comma-separated list of secondary groups.
+
+- **-d /home/alan**: Sets a custom path for the home directory.
+- **-s /bin/bash**: Assigns /bin/bash as the default login shell.
+- **-g users**: Sets the primary group to users.
+- **-G cdrom,floppy,plugdev**: Specifies a comma-separated list of secondary groups.
 
 
 >Note: useradd creates the user account but does not set a password. You must run passwd username immediately afterward to enable password authentication for the new account.
@@ -161,9 +162,9 @@ darkstar:~# userdel -r alan
 darkstar:~# groupdel slackers
 ```
 
-* `userdel alan`: Removes the user account entry from /etc/passwd and /etc/shadow, but leaves the user's home directory (/home/alan) intact on disk.
-* `userdel -r alan`: Removes both the user account and recursively deletes their home directory and mail spool.
-* `groupdel slackers`: Removes the specified group entry from /etc/group.
+- **`userdel alan`**: Removes the user account entry from /etc/passwd and /etc/shadow, but leaves the user's home directory (/home/alan) intact on disk.
+- **`userdel -r alan`**: Removes both the user account and recursively deletes their home directory and mail spool.
+- **`groupdel slackers`**: Removes the specified group entry from /etc/group.
 
 
 
@@ -218,14 +219,16 @@ darkstar:~# usermod -a -G lp alan
 darkstar:~# usermod -G lp alan
 ```
 
-* `usermod -a -G lp alan`: The `-a` (append) option ensures that `alan` is added to the `lp` group while preserving all current secondary group memberships (such as `audio`, `video`, `plugdev`).
-* `usermod -G lp alan`: Omitting the `-a` flag replaces all of `alan's` secondary group memberships with only `lp`, revoking access to all previously assigned groups.
+- **`usermod -a -G lp alan`**: The `-a` (append) option ensures that `alan` is added to the `lp` group while preserving all current secondary group memberships (such as `audio`, `video`, `plugdev`).
+- **`usermod -G lp alan`**: Omitting the `-a` flag replaces all of `alan's` secondary group memberships with only `lp`, revoking access to all previously assigned groups.
+
 
 **Common usermod Operations:**
-* `-d /new/home -m`: Updates the home directory path and moves existing files to the new location.
-* `-s /bin/zsh`: Changes the user's default login shell.
-* `-l newname`: Renames the user account login name.
-* `-e YYYY-MM-DD`: Sets an explicit expiration date for the account.
+
+- **`-d /new/home -m`**: Updates the home directory path and moves existing files to the new location.
+- **`-s /bin/zsh`**: Changes the user's default login shell.
+- **`-l newname`**: Renames the user account login name.
+- **`-e YYYY-MM-DD`**: Sets an explicit expiration date for the account.
 
 
 
@@ -269,6 +272,7 @@ alan:x:1002:100:Alan Hicks,Slackware Book:/home/alan:/bin/zsh
 
 
 From left to right, the fields represent:
+
 1. **Username (alan)**: The unique login name for the account.
 2. **Password Placeholder (x)**: Historical password field. The literal `x` indicates that the encrypted password string is safely stored in `/etc/shadow`.
 3. **User ID / UID (1000)**: The numerical identifier assigned to the user by the kernel.
