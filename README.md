@@ -5,7 +5,12 @@ This project has two main goals:
 1. Convert the official Slackbook documentation from DocBook XML format to Markdown syntax.
 2. Update and modernize the content for current Slackware releases.
 
-The new version is available on [book.html](book.html).
+The new version is available on:
+- [book.html](the-book/book.html).
+- [book.pdf](the-book/book.pdf).
+- [book.epub](the-book/book.epub).
+- [book.html split](the-book/split/index.html).
+
 
 ## To-Do List
 
