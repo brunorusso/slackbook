@@ -1434,9 +1434,11 @@ PID TTY         TIME     CMD
 ... many more lines omitted ...
 
 </code></pre>
-<p><strong>Note</strong></p>
-<p>The above example uses the standard <code>ps</code> syntax, but much more information can be discovered if we use BSD syntax. In order to do so, we must use the <code>aux</code> argument.</p>
-<p>This is distinct from the <code>-aux</code> argument, but in most cases the two arguments are equivalent. This is a decades-old relic. For more information, see the man page for <code>ps</code>.</p>
+<blockquote>
+<p><strong>Note</strong>
+The above example uses the standard <code>ps</code> syntax, but much more information can be discovered if we use BSD syntax. In order to do so, we must use the <code>aux</code> argument.
+This is distinct from the <code>-aux</code> argument, but in most cases the two arguments are equivalent. This is a decades-old relic. For more information, see the man page for <code>ps</code>.</p>
+</blockquote>
 <pre><code class="language-text">
 darkstar:~$ ps aux 
 USER    PID     %CPU    %MEM    VSZ     RSS TTY STAT START TIME COMMAND 
@@ -1629,7 +1631,7 @@ job 2 at Wed Oct 29 22:35:00 2026
 1       Wed Oct 28 10:45:00 2026 a brusso
 </code></pre>
 <blockquote>
-<p>Note: An alternative to <code>at -l</code> is the standalone <code>atq</code> command.</p>
+<p><strong>Note:</strong> An alternative to <code>at -l</code> is the standalone <code>atq</code> command.</p>
 </blockquote>
 <p>To remove a scheduled job, pass its job number using the -r option (or use the equivalent atrm command):</p>
 <pre><code class="language-bash">darkstar:~$ at -r 1
