@@ -54,7 +54,7 @@ If you are creating a new file, `Emacs` will prompt you for a filename in the mi
 
 If you make a mistake or want to cancel any active minibuffer prompt, press <kbd>C-g</kbd> to abort the current command.
 
-> Note: Tab completion is available in the minibuffer for filenames and command names.
+> **Note:** Tab completion is available in the minibuffer for filenames and command names.
 
 
 **Managing Files and Buffers (C-x C-f, C-x b, C-x C-b)**
@@ -127,14 +127,14 @@ For example, to move the cursor to the end of the current line using its functio
 
 The cursor immediately moves to the end of the line.
 
-> Note: Tab completion is fully supported in the minibuffer when typing function names after pressing <kbd>M-x</kbd>, making it easy to search for and run commands even if you only remember part of their name.
+> **Note:** Tab completion is fully supported in the minibuffer when typing function names after pressing <kbd>M-x</kbd>, making it easy to search for and run commands even if you only remember part of their name.
 
 
 ## 13.6 Emacs Cheat Sheet
 
 While `Emacs` can be simple to use once you get the hang of basic concepts, its vast scope can easily feel overwhelming. Below is a categorized reference guide covering the most essential `Emacs` commands. 
 
-> Note: Advanced features, detailed selection modes, and customization options are fully documented in the built-in `Emacs` manual (<kbd>C-h r</kbd>) and online tutorials.
+> **Note:** Advanced features, detailed selection modes, and customization options are fully documented in the built-in `Emacs` manual (<kbd>C-h r</kbd>) and online tutorials.
 
 **Cursor Movement & Navigation**
 
