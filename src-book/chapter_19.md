@@ -160,7 +160,7 @@ The best starting points for a solid base `.config` are the stock configurations
 * **Running Kernel (`/proc` filesystem):** If supported by your active kernel, the exact running configuration can be extracted from `/proc/config.gz`.
 * **Installation Media & Mirrors:** Stock configurations can also be found on the Slackware installation media or repository mirrors within the `kernels/` directory.
 
-> Note: In this example `7.2.14` is a version of kernel that I have Installed in my computer. This number can change.
+> **Note**: In this example `7.2.14` is a version of kernel that I have Installed in my computer. This number can change.
 
 
 **Setting Up .config from /boot**
@@ -173,7 +173,7 @@ Unless you are an experienced kernel developer, you should always start with a k
 darkstar:~# cp /boot/config /usr/src/linux/.config
 ```
 
-> Note: On systems with multiple versioned configuration files in `/boot`, copy the specific file matching your active kernel, such as `cp /boot/config-generic-7.2.14 /usr/src/linux/.config`.
+> **Note**: On systems with multiple versioned configuration files in `/boot`, copy the specific file matching your active kernel, such as `cp /boot/config-generic-7.2.14 /usr/src/linux/.config`.
 
 
 Alternatively, if your running kernel was compiled with `/proc/config.gz support`, you can extract the active configuration using `zcat`:
@@ -207,7 +207,7 @@ Once configuration is complete, compile the compressed kernel image (bzImage) an
 darkstar:/usr/src/linux# make -j$(nproc)
 ```
 
-> Note: The `-j$(nproc)` flag tells make to compile using all available CPU cores in parallel, significantly reducing build times.
+> **Note**: The `-j$(nproc)` flag tells make to compile using all available CPU cores in parallel, significantly reducing build times.
 
 
 After compilation completes without errors, install the kernel modules into `/lib/modules/` and copy the newly generated kernel binary, symbol map, and configuration file into `/boot`:
@@ -263,7 +263,7 @@ image = /boot/vmlinuz-7.2.14-custom
     read-only
 ```
 
-> Important: Whenever you modify `/etc/lilo.conf`, you must execute the lilo command as root to write the changes to the boot sector map:
+> **Important**: Whenever you modify `/etc/lilo.conf`, you must execute the lilo command as root to write the changes to the boot sector map:
 
 ```bash
 darkstar:~# lilo
@@ -286,7 +286,7 @@ darkstar:~# cp /boot/initrd-custom.gz /boot/efi/EFI/Slackware/initrd-custom.gz
 
 - **Step 2**: Edit /boot/efi/EFI/Slackware/elilo.conf
 
-> Note: File paths inside elilo.conf are relative to the directory where elilo.conf resides on the ESP.
+> **Note**: File paths inside elilo.conf are relative to the directory where elilo.conf resides on the ESP.
 
 ```bash
 darkstar:~# vi /boot/efi/EFI/Slackware/elilo.conf
@@ -310,7 +310,7 @@ image=vmlinuz-custom
     append="root=/dev/sda4 vga=normal ro"
 ```
 
-> Note for ELILO: Unlike LILO, ELILO does not require running an updater binary after saving changes. The UEFI firmware reads `elilo.conf` directly from the EFI FAT partition during system startup.
+> **Note for ELILO**: Unlike LILO, ELILO does not require running an updater binary after saving changes. The UEFI firmware reads `elilo.conf` directly from the EFI FAT partition during system startup.
 
 
 
