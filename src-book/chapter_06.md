@@ -52,11 +52,10 @@ PID TTY         TIME     CMD
 
 ```
 
-**Note**
+> **Note**
+> The above example uses the standard `ps` syntax, but much more information can be discovered if we use BSD syntax. In order to do so, we must use the `aux` argument.
+> This is distinct from the `-aux` argument, but in most cases the two arguments are equivalent. This is a decades-old relic. For more information, see the man page for `ps`.
 
-The above example uses the standard `ps` syntax, but much more information can be discovered if we use BSD syntax. In order to do so, we must use the `aux` argument.
-
-This is distinct from the `-aux` argument, but in most cases the two arguments are equivalent. This is a decades-old relic. For more information, see the man page for `ps`.
 
 ```text
 
@@ -328,7 +327,7 @@ darkstar:~$ at -l
 1       Wed Oct 28 10:45:00 2026 a brusso
 ```
 
-> Note: An alternative to `at -l` is the standalone `atq` command.
+> **Note:** An alternative to `at -l` is the standalone `atq` command.
 
 
 To remove a scheduled job, pass its job number using the -r option (or use the equivalent atrm command):
