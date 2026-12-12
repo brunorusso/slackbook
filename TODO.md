@@ -2,7 +2,7 @@
  - [X] Create a README file
  - [X] Check if all content was migrated do markdown
  - [X] Improve script to build
- - [ ] Improve script to build pdf output
+ - [X] Improve script to build pdf output
  - [X] Check licence
  - [ ] Check old authors
  - [X] Clean eps files and migrate png files to img directory 
@@ -32,8 +32,8 @@
  - [X] Added chapter 22. Install on ARM archtecture
  - [X] Added chapter 23. Slackware docker image
  - [X] Added chapter 24. Configuring and Enabling Core Server Services
- - [ ] New chapter about: sound - (in progress)
- - [ ] New chapter about: bluetooth - (in progress)
+ - [X] Added chapter 25. Sound
+ - [X] Added chapter 26. Bluetooth
 
 
 # Instructions
