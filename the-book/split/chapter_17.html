@@ -167,7 +167,7 @@ Package mariadb-12.3.3-x86_64-1 upgraded with new package ./mariadb-12.3.4-x86_6
 
 </code></pre>
 <blockquote>
-<p>Note: upgradepkg does not enforce version order; it can also be used to downgrade a package to a lower version number if needed.</p>
+<p><strong>Note</strong>: upgradepkg does not enforce version order; it can also be used to downgrade a package to a lower version number if needed.</p>
 <p>Tip: - <strong>--dry-run</strong>: Instructs upgradepkg to display planned changes without modifying the filesystem.</p>
 </blockquote>
 <h3 id="1725-creating-custom-packages-makepkg">17.2.5 Creating Custom Packages (makepkg)</h3>
@@ -325,7 +325,7 @@ was not executed.
 <pre><code class="language-bash">darkstar:~# vi /etc/slackpkg/mirrors
 </code></pre>
 <blockquote>
-<p>Critical Rule: You must uncomment only one mirror in /etc/slackpkg/mirrors. Uncommenting multiple mirrors simultaneously will cause slackpkg to throw errors or behavior unpredictably.</p>
+<p><strong>Critical Rule</strong>: You must uncomment only one mirror in /etc/slackpkg/mirrors. Uncommenting multiple mirrors simultaneously will cause slackpkg to throw errors or behavior unpredictably.</p>
 </blockquote>
 <p>Once a mirror is selected, initialize and synchronize your local package index files:</p>
 <pre><code class="language-bash">darkstar:~# slackpkg update

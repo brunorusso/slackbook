@@ -37,36 +37,7 @@ lrwxrwxrwx 1 root root       13 nov 22 20:46 /boot/vmlinuz-generic -&gt; vmlinuz
 <p><strong>Generating and Managing the Initial RAM Disk (<code>initrd</code>)</strong></p>
 <p>Because the Generic kernel does not contain built-in storage or filesystem drivers, it cannot access your root filesystem directly during initial boot. To bridge this gap, the bootloader loads a small temporary filesystem image—the <strong>Initial RAM Disk (<code>initrd.gz</code>)</strong>—into memory alongside the kernel.</p>
 <p>The <code>initrd</code> image contains the precise kernel modules required to initialize your storage hardware (e.g., <code>nvme</code>, <code>ahci</code>, <code>sd_mod</code>), load filesystem drivers (e.g., <code>ext4</code>, <code>xfs</code>), mount the real root partition, and hand off execution to <code>/sbin/init</code>.</p>
-<pre><code class="language-text">  +-------------------+
-  |    UEFI / BIOS    |
-  +---------+---------+
-            |
-            v
-  +-------------------+
-  | Bootloader (ELILO/|
-  |   GRUB / LILO)    |
-  +---------+---------+
-            |
-            +-----------------------+
-            |                       |
-            v                       v
-  +-------------------+   +-------------------+
-  | /boot/vmlinuz-    |   | /boot/initrd.gz   |
-  |      generic      |   | (Storage Modules) |
-  +---------+---------+   +---------+---------+
-            |                       |
-            +-----------+-----------+
-                        |
-                        v
-          +---------------------------+
-          | Mount Root Filesystem (/) |
-          +-------------+-------------+
-                        |
-                        v
-          +---------------------------+
-          | Execute /sbin/init (sysv) |
-          +---------------------------+
-</code></pre>
+<p><img alt="image" src="img/initrd-boot-diagram.png"></p>
 <p><strong>Automatic Initrd Generation during Setup (<code>geninitrd</code>)</strong></p>
 <p>In modern Slackware releases, the installation wizard automatically invokes initial RAM disk creation tools during setup. Additionally, Slackware provides the <strong><code>geninitrd</code></strong> utility to simplify initrd updates whenever kernel packages are upgraded:</p>
 <pre><code class="language-bash">root@darkstar:~# geninitrd
@@ -92,30 +63,12 @@ Adding boot menu entry for UEFI Firmware Settings ...
 done
 </code></pre>
 <blockquote>
-<p><strong>Automated Initrd Updates during Kernel Upgrades:</strong>
+<p><strong>Note - Automated Initrd Updates during Kernel Upgrades:</strong>
 One major quality-of-life improvement in modern Slackware management is that this process runs automatically during kernel updates. When upgrading kernel packages (e.g., via slackpkg upgrade-all or upgradepkg), package post-installation scripts automatically execute geninitrd. It detects the newly installed kernel version, builds the matching /boot/initrd-<version>.img, updates the primary /boot/initrd.gz symbolic link, removes orphaned initrd files, and invokes bootloader updates (such as update-grub or ELILO file synchronization). As a result, routine system updates remain seamless without requiring manual initrd reconstruction.</p>
 </blockquote>
 <h2 id="32-bootloader-management-elilo-lilo-and-grub">3.2 Bootloader Management: ELILO, LILO, and GRUB</h2>
 <p>Slackware supports three main bootloaders depending on your motherboard architecture (UEFI vs. Legacy BIOS) and user preference: <strong>ELILO</strong>, <strong>LILO</strong>, and <strong>GRUB</strong>.</p>
-<pre><code class="language-text">                           +-------------------+
-                           |  Firmware Type    |
-                           +---------+---------+
-                                     |
-                    +----------------+----------------+
-                    |                                 |
-                    v                                 v
-          +-------------------+             +-------------------+
-          |     UEFI Mode     |             |  Legacy BIOS Mode |
-          +---------+---------+             +---------+---------+
-                    |                                 |
-           +--------+--------+               +--------+--------+
-           |                 |               |                 |
-           v                 v               v                 v
-     +-----------+     +-----------+   +-----------+     +-----------+
-     |   ELILO   |     |   GRUB2   |   |   LILO    |     |   GRUB2   |
-     | (Default) |     |  (Option) |   | (Default) |     |  (Option) |
-     +-----------+     +-----------+   +-----------+     +-----------+
-</code></pre>
+<p><img alt="image" src="img/lilo-elilo-grub-diagram.png"></p>
 <blockquote>
 <p><strong>Note on Bootloader Selection &amp; Safety Warning:</strong>
 The default bootloader configured during setup (ELILO for UEFI or LILO for Legacy BIOS) is stable, highly reliable, and fully sufficient for standard system operations. While switching or customizing bootloaders offers additional options for menu visual customization and complex setups, there is generally no practical necessity to alter the default selection.</p>

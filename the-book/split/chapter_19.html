@@ -136,7 +136,7 @@ drwxr-xr-x 26 root root 4096 Oct 30 11:49 linux-7.2.14/
 <li><strong>Installation Media &amp; Mirrors:</strong> Stock configurations can also be found on the Slackware installation media or repository mirrors within the <code>kernels/</code> directory.</li>
 </ul>
 <blockquote>
-<p>Note: In this example <code>7.2.14</code> is a version of kernel that I have Installed in my computer. This number can change.</p>
+<p><strong>Note</strong>: In this example <code>7.2.14</code> is a version of kernel that I have Installed in my computer. This number can change.</p>
 </blockquote>
 <p><strong>Setting Up .config from /boot</strong></p>
 <p>The most difficult part of compiling a kernel is the configuration process. The entire configuration is stored in a hidden file named <code>.config</code> located at the root of the kernel source directory. While <code>.config</code> is a plain-text file, manually editing it with a text editor is strongly discouraged.</p>
@@ -144,7 +144,7 @@ drwxr-xr-x 26 root root 4096 Oct 30 11:49 linux-7.2.14/
 <pre><code class="language-bash">darkstar:~# cp /boot/config /usr/src/linux/.config
 </code></pre>
 <blockquote>
-<p>Note: On systems with multiple versioned configuration files in <code>/boot</code>, copy the specific file matching your active kernel, such as <code>cp /boot/config-generic-7.2.14 /usr/src/linux/.config</code>.</p>
+<p><strong>Note</strong>: On systems with multiple versioned configuration files in <code>/boot</code>, copy the specific file matching your active kernel, such as <code>cp /boot/config-generic-7.2.14 /usr/src/linux/.config</code>.</p>
 </blockquote>
 <p>Alternatively, if your running kernel was compiled with <code>/proc/config.gz support</code>, you can extract the active configuration using <code>zcat</code>:</p>
 <pre><code class="language-bash">darkstar:~# zcat /proc/config.gz &gt; /usr/src/linux/.config
@@ -163,7 +163,7 @@ drwxr-xr-x 26 root root 4096 Oct 30 11:49 linux-7.2.14/
 <pre><code class="language-bash">darkstar:/usr/src/linux# make -j$(nproc)
 </code></pre>
 <blockquote>
-<p>Note: The <code>-j$(nproc)</code> flag tells make to compile using all available CPU cores in parallel, significantly reducing build times.</p>
+<p><strong>Note</strong>: The <code>-j$(nproc)</code> flag tells make to compile using all available CPU cores in parallel, significantly reducing build times.</p>
 </blockquote>
 <p>After compilation completes without errors, install the kernel modules into <code>/lib/modules/</code> and copy the newly generated kernel binary, symbol map, and configuration file into <code>/boot</code>:</p>
 <pre><code class="language-bash">darkstar:/usr/src/linux# make modules_install
@@ -201,7 +201,7 @@ image = /boot/vmlinuz-7.2.14-custom
     read-only
 </code></pre>
 <blockquote>
-<p>Important: Whenever you modify <code>/etc/lilo.conf</code>, you must execute the lilo command as root to write the changes to the boot sector map:</p>
+<p><strong>Important</strong>: Whenever you modify <code>/etc/lilo.conf</code>, you must execute the lilo command as root to write the changes to the boot sector map:</p>
 </blockquote>
 <pre><code class="language-bash">darkstar:~# lilo
 </code></pre>
@@ -217,7 +217,7 @@ darkstar:~# cp /boot/initrd-custom.gz /boot/efi/EFI/Slackware/initrd-custom.gz
 <li><strong>Step 2</strong>: Edit /boot/efi/EFI/Slackware/elilo.conf</li>
 </ul>
 <blockquote>
-<p>Note: File paths inside elilo.conf are relative to the directory where elilo.conf resides on the ESP.</p>
+<p><strong>Note</strong>: File paths inside elilo.conf are relative to the directory where elilo.conf resides on the ESP.</p>
 </blockquote>
 <pre><code class="language-bash">darkstar:~# vi /boot/efi/EFI/Slackware/elilo.conf
 
@@ -240,7 +240,7 @@ image=vmlinuz-custom
     append=&quot;root=/dev/sda4 vga=normal ro&quot;
 </code></pre>
 <blockquote>
-<p>Note for ELILO: Unlike LILO, ELILO does not require running an updater binary after saving changes. The UEFI firmware reads <code>elilo.conf</code> directly from the EFI FAT partition during system startup.</p>
+<p><strong>Note for ELILO</strong>: Unlike LILO, ELILO does not require running an updater binary after saving changes. The UEFI firmware reads <code>elilo.conf</code> directly from the EFI FAT partition during system startup.</p>
 </blockquote>
 <p>After rebooting your system, select your custom kernel from the boot menu, as shown in the image below:</p>
 <p><img alt="image" src="img/boot-choice-custom-kernel.png"></p></section><nav class="chapter-nav" aria-label="Chapter navigation"><a href="chapter_18.html">&larr; Previous</a><a href="index.html">Main Menu</a><a href="chapter_20.html">Next &rarr;</a></nav></main>
