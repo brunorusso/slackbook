@@ -2079,9 +2079,9 @@ Account setup complete.
 <h3 id="922-supplementary-groups-for-desktop-functionality">9.2.2 Supplementary Groups for Desktop Functionality</h3>
 <p>Group membership in Slackware controls access to hardware devices and system services. Every user has a primary group (by default, <code>users</code>), but accounts can belong to multiple secondary groups to inherit additional system permissions:</p>
 <ul>
-<li>audio: Grants access to sound cards and audio hardware.</li>
-<li>video: Grants access to GPU acceleration and display devices.</li>
-<li>cdrom / floppy / plugdev: Enables mounting and managing removable storage devices (USB drives, optical discs) without requiring root privileges.</li>
+<li><strong>audio</strong>: Grants access to sound cards and audio hardware.</li>
+<li><strong>video</strong>: Grants access to GPU acceleration and display devices.</li>
+<li><strong>cdrom / floppy / plugdev</strong>: Enables mounting and managing removable storage devices (USB drives, optical discs) without requiring root privileges.</li>
 </ul>
 <p>During the <code>adduser</code> prompt, pressing the Up Arrow key automatically inserts Slackware's recommended default groups for interactive desktop users.</p>
 <h3 id="923-non-interactive-user-creation-useradd">9.2.3 Non-Interactive User Creation (useradd)</h3>
@@ -2090,11 +2090,13 @@ Account setup complete.
 <pre><code class="language-text">darkstar:~# useradd -d /home/alan -s /bin/bash -g users -G cdrom,floppy,plugdev alan
 
 </code></pre>
-<p>In this example:
-* -d /home/alan: Sets a custom path for the home directory.
-* -s /bin/bash: Assigns /bin/bash as the default login shell.
-* -g users: Sets the primary group to users.
-* -G audio,cdrom,...: Specifies a comma-separated list of secondary groups.</p>
+<p>In this example:</p>
+<ul>
+<li><strong>-d /home/alan</strong>: Sets a custom path for the home directory.</li>
+<li><strong>-s /bin/bash</strong>: Assigns /bin/bash as the default login shell.</li>
+<li><strong>-g users</strong>: Sets the primary group to users.</li>
+<li><strong>-G cdrom,floppy,plugdev</strong>: Specifies a comma-separated list of secondary groups.</li>
+</ul>
 <blockquote>
 <p>Note: useradd creates the user account but does not set a password. You must run passwd username immediately afterward to enable password authentication for the new account.</p>
 </blockquote>
@@ -2109,9 +2111,9 @@ Account setup complete.
 darkstar:~# groupdel slackers
 </code></pre>
 <ul>
-<li><code>userdel alan</code>: Removes the user account entry from /etc/passwd and /etc/shadow, but leaves the user's home directory (/home/alan) intact on disk.</li>
-<li><code>userdel -r alan</code>: Removes both the user account and recursively deletes their home directory and mail spool.</li>
-<li><code>groupdel slackers</code>: Removes the specified group entry from /etc/group.</li>
+<li><strong><code>userdel alan</code></strong>: Removes the user account entry from /etc/passwd and /etc/shadow, but leaves the user's home directory (/home/alan) intact on disk.</li>
+<li><strong><code>userdel -r alan</code></strong>: Removes both the user account and recursively deletes their home directory and mail spool.</li>
+<li><strong><code>groupdel slackers</code></strong>: Removes the specified group entry from /etc/group.</li>
 </ul>
 <h2 id="93-other-user-and-group-tools">9.3 Other User and Group Tools</h2>
 <p>In addition to account creation and deletion tools, Slackware includes several command-line utilities for modifying existing user attributes, managing passwords, and updating user environment settings.</p>
@@ -2141,14 +2143,16 @@ darkstar:~# groupdel slackers
 <pre><code class="language-text">darkstar:~# usermod -G lp alan
 </code></pre>
 <ul>
-<li><code>usermod -a -G lp alan</code>: The <code>-a</code> (append) option ensures that <code>alan</code> is added to the <code>lp</code> group while preserving all current secondary group memberships (such as <code>audio</code>, <code>video</code>, <code>plugdev</code>).</li>
-<li><code>usermod -G lp alan</code>: Omitting the <code>-a</code> flag replaces all of <code>alan's</code> secondary group memberships with only <code>lp</code>, revoking access to all previously assigned groups.</li>
+<li><strong><code>usermod -a -G lp alan</code></strong>: The <code>-a</code> (append) option ensures that <code>alan</code> is added to the <code>lp</code> group while preserving all current secondary group memberships (such as <code>audio</code>, <code>video</code>, <code>plugdev</code>).</li>
+<li><strong><code>usermod -G lp alan</code></strong>: Omitting the <code>-a</code> flag replaces all of <code>alan's</code> secondary group memberships with only <code>lp</code>, revoking access to all previously assigned groups.</li>
 </ul>
-<p><strong>Common usermod Operations:</strong>
-* <code>-d /new/home -m</code>: Updates the home directory path and moves existing files to the new location.
-* <code>-s /bin/zsh</code>: Changes the user's default login shell.
-* <code>-l newname</code>: Renames the user account login name.
-* <code>-e YYYY-MM-DD</code>: Sets an explicit expiration date for the account.</p>
+<p><strong>Common usermod Operations:</strong></p>
+<ul>
+<li><strong><code>-d /new/home -m</code></strong>: Updates the home directory path and moves existing files to the new location.</li>
+<li><strong><code>-s /bin/zsh</code></strong>: Changes the user's default login shell.</li>
+<li><strong><code>-l newname</code></strong>: Renames the user account login name.</li>
+<li><strong><code>-e YYYY-MM-DD</code></strong>: Sets an explicit expiration date for the account.</li>
+</ul>
 <h3 id="933-changing-default-shells-chsh">9.3.3 Changing Default Shells (chsh)</h3>
 <p>The <code>chsh</code> (change shell) utility allows users to modify their default login shell without needing administrative intervention:</p>
 <pre><code class="language-text">darkstar:~\$ chsh -s /bin/zsh
@@ -2166,14 +2170,16 @@ darkstar:~# groupdel slackers
 <pre><code class="language-text">darkstar:~\$ cat /etc/passwd | grep alan
 alan:x:1002:100:Alan Hicks,Slackware Book:/home/alan:/bin/zsh
 </code></pre>
-<p>From left to right, the fields represent:
-1. <strong>Username (alan)</strong>: The unique login name for the account.
-2. <strong>Password Placeholder (x)</strong>: Historical password field. The literal <code>x</code> indicates that the encrypted password string is safely stored in <code>/etc/shadow</code>.
-3. <strong>User ID / UID (1000)</strong>: The numerical identifier assigned to the user by the kernel.
-4. <strong>Group ID / GID (100)</strong>: The numerical identifier of the user's primary group (by default, GID <code>100</code> corresponds to <code>users</code>).
-5. <strong>GECOS / Comment Field (Alan Hicks,,,)</strong>: Optional metadata, such as full name, office location, and contact numbers (managed via <code>chfn</code>).
-6. <strong>Home Directory (/home/alan)</strong>: The absolute path to the user's initial working directory upon login.
-7. <strong>Default Shell (/bin/bash)</strong>: The path to the command interpreter executed when the user logs in.</p>
+<p>From left to right, the fields represent:</p>
+<ol>
+<li><strong>Username (alan)</strong>: The unique login name for the account.</li>
+<li><strong>Password Placeholder (x)</strong>: Historical password field. The literal <code>x</code> indicates that the encrypted password string is safely stored in <code>/etc/shadow</code>.</li>
+<li><strong>User ID / UID (1000)</strong>: The numerical identifier assigned to the user by the kernel.</li>
+<li><strong>Group ID / GID (100)</strong>: The numerical identifier of the user's primary group (by default, GID <code>100</code> corresponds to <code>users</code>).</li>
+<li><strong>GECOS / Comment Field (Alan Hicks,,,)</strong>: Optional metadata, such as full name, office location, and contact numbers (managed via <code>chfn</code>).</li>
+<li><strong>Home Directory (/home/alan)</strong>: The absolute path to the user's initial working directory upon login.</li>
+<li><strong>Default Shell (/bin/bash)</strong>: The path to the command interpreter executed when the user logs in.</li>
+</ol>
 <h3 id="942-shadow-password-security-etcshadow">9.4.2 Shadow Password Security (/etc/shadow)</h3>
 <p>Because <code>/etc/passwd</code> must remain world-readable (so system programs can map UIDs to usernames), storing password hashes inside it presents a severe security risk. Slackware uses shadow password protection, moving encrypted hashes to <code>/etc/shadow</code>, which is readable only by root (permissions <code>0600</code>).</p>
 <p>A typical entry in <code>/etc/shadow</code> looks like this:</p>
