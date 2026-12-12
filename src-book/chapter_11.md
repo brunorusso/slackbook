@@ -163,7 +163,7 @@ root@darkstar:~#
 
 In this output, `/dev/sda` contains the operating system, while `/dev/vda` is the newly added, unpartitioned 30 GiB drive.
 
-> Warning: Disk partitioning and formatting are inherently destructive operations. Always verify that you are targeting the correct device node (such as `/dev/vda`), as executing partition or format commands on the wrong disk will cause permanent data loss!
+> **Warning**: Disk partitioning and formatting are inherently destructive operations. Always verify that you are targeting the correct device node (such as `/dev/vda`), as executing partition or format commands on the wrong disk will cause permanent data loss!
 
 Execute `fdisk` pointing directly to the target device:
 
@@ -257,7 +257,7 @@ Creating journal (32768 blocks): done
 Writing superblocks and filesystem accounting information: done
 ```
 
-> Note: To format the partition using a different filesystem, use the corresponding tool, such as `mkfs.xfs /dev/vda1`, `mkfs.btrfs /dev/vda1`, or `mkfs.vfat /dev/vda1`.
+> **Note**: To format the partition using a different filesystem, use the corresponding tool, such as `mkfs.xfs /dev/vda1`, `mkfs.btrfs /dev/vda1`, or `mkfs.vfat /dev/vda1`.
 
 
 That it! The disk is done to use.
@@ -304,7 +304,7 @@ darkstar:~# umount /mnt/hd
 ```
 
 
-> Troubleshooting: "Target is busy" If `umount` fails with a `target is busy` (or `device is busy`) error, a process or open terminal shell is actively using a file or directory inside that mount point. Move your terminal session out of the directory (e.g., run `cd /`), close any programs accessing files on that volume, and retry `umount`.
+> **Troubleshooting**: "Target is busy" If `umount` fails with a `target is busy` (or `device is busy`) error, a process or open terminal shell is actively using a file or directory inside that mount point. Move your terminal session out of the directory (e.g., run `cd /`), close any programs accessing files on that volume, and retry `umount`.
 
 
 
@@ -387,7 +387,7 @@ darkstar:~# mount -t nfs darkstar.example.com:/home /home
 
 In this example, the local directory `/home` acts as the mount point. All files and directories inside `/home` appear and function as if they were stored on the local hard drive, even though the data actually resides on the remote server (`darkstar.example.com`).
 
-> Note: Setting up an NFS server requires configuring exported directories in `/etc/exports` and running `/etc/rc.d/rc.nfsd`. For details on server-side configuration, consult the exports(5) man page or official Slackware documentation.
+> **Note**: Setting up an NFS server requires configuring exported directories in `/etc/exports` and running `/etc/rc.d/rc.nfsd`. For details on server-side configuration, consult the exports(5) man page or official Slackware documentation.
 
 
 ### 11.6.2 SMB
