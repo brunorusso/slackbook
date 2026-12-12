@@ -28,9 +28,9 @@ While displayed together, the 9-character permission string is divided into thre
 
 Permissions behave slightly differently depending on whether they apply to a file or a directory:
 
-- Read (`r`): On a file, allows reading its contents. On a directory, allows listing its contained files (e.g., using `ls`).
-- Write (`w`): On a file, allows modifying or truncating its contents. On a directory, allows creating, deleting, or renaming files within it.
-- Execute (`x`): On a file, allows running it as a program or script. On a directory, allows entering the directory (e.g., using `cd`) and accessing its subdirectories or file metadata.
+- **Read (`r`)**: On a file, allows reading its contents. On a directory, allows listing its contained files (e.g., using `ls`).
+- **Write (`w`)**: On a file, allows modifying or truncating its contents. On a directory, allows creating, deleting, or renaming files within it.
+- **Execute (`x`)**: On a file, allows running it as a program or script. On a directory, allows entering the directory (e.g., using `cd`) and accessing its subdirectories or file metadata.
 
 Let's inspect the permissions on a user's home directory using `ls -ld`:
 
@@ -41,9 +41,9 @@ drwx--x--- 114 brusso users 4096 Oct 28 11:57 /home/brusso/
 
 Here, the leading d indicates a directory. The directory is owned by the user `brusso` and the group `users`:
 
-- Owner (`brusso`): Granted full access (`rwx`).
-- Group (`users`): Granted read and execute permissions (`r-x`).
-- Others: Prohibited from accessing, listing, or entering the directory (`---`).
+- **Owner (`brusso`)**: Granted full access (`rwx`).
+- **Group (`users`)**: Granted read and execute permissions (`r-x`).
+- **Others**: Prohibited from accessing, listing, or entering the directory (`---`).
 
 
 
