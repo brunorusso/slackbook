@@ -37,56 +37,45 @@
 </head>
 <body>
   <main>
-    <section id="cover" class="book-section"><h1 id="slackware-linux-essentials-version-beta">Slackware Linux Essentials - Version Beta</h1>
+    <section id="cover" class="book-section"><h1 id="slackware-linux-essentials-2027-edition">Slackware Linux Essentials - 2027 Edition</h1>
 <p><img alt="image" src="img/slackware_logo.png"></p>
-<p><strong>Alan Hicks</strong>
-<strong>Chris Lumens</strong>
-<strong>David Cantrell</strong>
-<strong>Logan Johnson</strong></p>
-<pre><code>Copyright © 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005 Slackware Linux, Inc.
+<h3 id="revised-updated-edition">Revised &amp; Updated Edition</h3>
+<p><strong>Author &amp; Revision Editor:</strong> Bruno Tadeu Russo (brunorusso)</p>
+<h3 id="original-authors-honorable-mention">Original Authors (Honorable Mention)</h3>
+<p><strong>Alan Hicks</strong> • <strong>Chris Lumens</strong> • <strong>David Cantrell</strong> • <strong>Logan Johnson</strong></p>
+<pre><code>Copyright © 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026 Slackware Linux, Inc.
 
 Slackware Linux is a registered trademark of Patrick Volkerding and Slackware Linux, Inc.
 
+Original edition copyright © Alan Hicks, Chris Lumens, David Cantrell, and Logan Johnson.
+2027 Revised and expanded edition by Bruno Tadeu Russo (brunorusso).
+
 Linux is a registered trademark of Linus Torvalds.
 
-America Online and AOL are registered trademarks of America Online, Inc. in the United 
-States and/or other countries.
+IBM, JFS, and PS/2 are trademarks or registered trademarks of International Business Machines Corporation in the United States, other countries, or both.
 
-Apple, FireWire, Mac, Macintosh, Mac OS, Quicktime, and TrueType are trademarks of 
-Apple Computer, Inc., registered in the United States and other countries.
+IEEE, POSIX, and 802 are registered trademarks of the Institute of Electrical and Electronics Engineers, Inc. in the United States.
 
-IBM, AIX, EtherJet, Netfinity, OS/2, PowerPC, PS/2, S/390, and ThinkPad are trademarks 
-of International Business Machines Corporation in the United States, other countries, 
-or both.
+Microsoft, MS-DOS, Windows, and exFAT are trademarks or registered trademarks of Microsoft Corporation in the United States and/or other countries.
 
-IEEE, POSIX, and 802 are registered trademarks of Institute of Electrical and 
-Electronics Engineers, Inc. in the United States.
+Red Hat and RPM are trademarks or registered trademarks of Red Hat, Inc. in the United States and other countries.
 
-Intel, Celeron, EtherExpress, i386, i486, Itanium, Pentium, and Xeon are trademarks or 
-registered trademarks of Intel Corporation or its subsidiaries in the United States and 
-other countries.
+Pine is identified in the text as a former University of Washington product subject to trademark and copyright restrictions. The software was rewritten under the Apache License and replaced by Alpine.
 
-Microsoft, IntelliMouse, MS-DOS, Outlook, Windows, Windows Media and Windows NT are 
-either registered trademarks or trademarks of Microsoft Corporation in the United States 
-and/or other countries.
+NcFTP copyright 1992–2027 belongs to Mike Gleason.
 
-Netscape and the Netscape Navigator are registered trademarks of Netscape Communications 
-Corporation in the U.S. and other countries.
+Free Software Foundation and the GNU General Public License (GPL) are associated with the GPL and the Free Software community. The Linux kernel, Samba, lftp, and several other components mentioned in this document are distributed under terms that include the GPL.
 
-Red Hat, RPM, are trademarks or registered trademarks of Red Hat, Inc. in the United 
-States and other countries.
+BSD-style, MIT, and ISC licenses are referenced as permissive open-source license categories. The BSD license requires preservation of the copyright notice and a disclaimer.
 
-XFree86 is a trademark of The XFree86 Project, Inc.
+Microsoft exFAT is identified as a proprietary filesystem. Proprietary printer drivers, proprietary graphics drivers, and other proprietary applications may also be subject to separate licensing terms.
 
-Many of the designations used by manufacturers and sellers to distinguish their 
-products are claimed as trademarks. Where those designations appear in this document, 
-and Slackware Linux, Inc. was aware of the trademark claim, the designations have been 
-followed by the “™” or the “®” symbol.
+Many of the designations used by manufacturers and sellers to distinguish their products are claimed as trademarks. Where those designations appear in this document and Slackware Linux, Inc. is aware of the trademark claim, the designations are followed by the “™” or “®” symbol.
 </code></pre>
-<p>1-57176-338-4</p></section>
+<p>1-57176-338-4 (old book)</p></section>
     <nav class="book-toc">
 <h2>Table of Contents</h2>
-<ul><li><a href="#slackware-linux-essentials-version-beta">Slackware Linux Essentials - Version Beta</a></li><li><a href="#foreward">Foreward</a><ul><li><a href="#intended-audience">Intended Audience</a></li><li><a href="#why-a-new-slackware-book">Why A New Slackware Book?</a></li><li><a href="#conventions-used-in-this-book">Conventions Used in this Book</a></li><li><a href="#acknowledgements">Acknowledgements</a></li></ul></li><li><a href="#1-introduction-to-slackware">1. Introduction to Slackware</a><ul><li><a href="#11-why-use-slackware">1.1 Why Use Slackware?</a></li><li><a href="#12-differences-compared-to-other-linux-distributions">1.2 Differences Compared to Other Linux Distributions</a></li><li><a href="#13-licensing">1.3 Licensing</a></li></ul></li><li><a href="#2-installation">2. Installation</a><ul><li><a href="#21-hardware-requirements">2.1 Hardware Requirements</a></li><li><a href="#22-booting-the-installer">2.2 Booting the Installer</a></li><li><a href="#23-partitioning-the-disk">2.3 Partitioning the Disk</a></li><li><a href="#24-the-setup-program">2.4 The setup Program</a><ul><li><a href="#241-help">2.4.1 Help</a></li><li><a href="#242-keymap">2.4.2 Keymap</a></li><li><a href="#243-addswap">2.4.3 Addswap</a></li><li><a href="#244-target">2.4.4 Target</a></li><li><a href="#245-245-source">2.4.5 2.4.5 Source</a></li><li><a href="#246-select">2.4.6 Select</a></li><li><a href="#247-install">2.4.7 Install</a></li><li><a href="#248-configure">2.4.8 Configure</a></li><li><a href="#2481-usb-boot-stick-creation">2.4.8.1 USB Boot Stick Creation</a></li><li><a href="#2482-bootloader-configuration-elilo-for-uefi-nvme">2.4.8.2 Bootloader Configuration (ELILO for UEFI / NVMe)</a></li><li><a href="#2483-console-mouse-configuration-gpm">2.4.8.3 Console Mouse Configuration (GPM)</a></li><li><a href="#2484-network-configuration-netconfig">2.4.8.4 Network Configuration (netconfig)</a></li><li><a href="#2485-startup-services-configuration">2.4.8.5 Startup Services Configuration</a></li><li><a href="#2486-console-screen-font-configuration-fontconfig">2.4.8.6 Console / Screen Font Configuration (FONTCONFIG)</a></li><li><a href="#2487-hardware-clock-timezone-configuration">2.4.8.7 Hardware Clock & Timezone Configuration</a></li><li><a href="#2488-default-editor-configuration-ex-vi">2.4.8.8 Default Editor Configuration (ex / vi)</a></li><li><a href="#2489-default-desktop-environment-configuration-xwmconfig">2.4.8.9 Default Desktop Environment Configuration (xwmconfig)</a></li><li><a href="#24810-root-password-configuration">2.4.8.10 Root Password Configuration</a></li><li><a href="#24811-reboot-post-installation-first-steps">2.4.8.11 Reboot & Post-Installation First Steps</a></li></ul></li><li><a href="#25-first-login-and-creating-a-normal-user-account">2.5. First Login and Creating a Normal User Account</a></li></ul></li><li><a href="#3-booting">3. Booting</a><ul><li><a href="#31-kernel-modularity-and-initrd-mkinitrd">3.1 Kernel Modularity and initrd (mkinitrd)</a></li><li><a href="#32-bootloader-management-elilo-lilo-and-grub">3.2 Bootloader Management: ELILO, LILO, and GRUB</a><ul><li><a href="#321-elilo-uefi-default">3.2.1 ELILO (UEFI Default)</a></li><li><a href="#322-lilo-legacy-bios-mbr-default">3.2.2 LILO (Legacy BIOS / MBR Default)</a></li><li><a href="#323-grub2-grub-for-uefi-multi-boot-systems">3.2.3 GRUB2 (GRUB for UEFI & Multi-Boot Systems)</a></li></ul></li><li><a href="#33-dual-booting-and-multi-os-environments">3.3 Dual-Booting and Multi-OS Environments</a><ul><li><a href="#331-dual-booting-under-uefi">3.3.1 Dual-Booting under UEFI</a></li><li><a href="#332-dual-booting-on-legacy-mbr-partitions">3.3.2 Dual-Booting on Legacy MBR Partitions</a></li><li><a href="#333-emergency-recovery-re-installing-bootloaders">3.3.3 Emergency Recovery & Re-installing Bootloaders</a></li></ul></li></ul></li><li><a href="#4-basic-shell-commands">4. Basic Shell Commands</a><ul><li><a href="#41-system-documentation">4.1 System Documentation</a></li><li><a href="#42-dealing-with-files-and-directories">4.2 Dealing with Files and Directories</a><ul><li><a href="#421-listing-files-and-directory-contents">4.2.1 Listing Files and Directory Contents</a></li><li><a href="#422-moving-around-the-filesystem">4.2.2 Moving Around the Filesystem</a></li><li><a href="#423-file-and-directory-creation-and-deletionremoving">4.2.3 File and Directory Creation and Deletion/Removing</a></li></ul></li><li><a href="#43-archive-and-compression">4.3 Archive and Compression</a><ul><li><a href="#431-zip-and-unzip">4.3.1 zip and unzip</a></li><li><a href="#432-gzip">4.3.2 gzip</a></li><li><a href="#433-bzip2">4.3.3 bzip2</a></li><li><a href="#434-xz-lzma">4.3.4 XZ / LZMA</a></li><li><a href="#435-tar">4.3.5 tar</a></li></ul></li><li><a href="#44-reading-documents">4.4 Reading Documents</a><ul><li><a href="#441-more">4.4.1 more</a></li><li><a href="#442-less">4.4.2 less</a></li></ul></li><li><a href="#45-linking">4.5 Linking</a></li></ul></li><li><a href="#5-the-bourne-again-shell">5. The Bourne Again Shell</a><ul><li><a href="#51-what-is-a-shell">5.1 What Is A Shell?</a></li><li><a href="#52-environment-variables">5.2 Environment Variables</a></li><li><a href="#53-tab-completion">5.3 Tab Completion</a></li><li><a href="#54-wildcards">5.4 Wildcards</a></li><li><a href="#55-input-and-output-redirection">5.5 Input and Output Redirection</a></li><li><a href="#56-task-management">5.6 Task Management</a></li><li><a href="#57-terminals">5.7 Terminals</a></li><li><a href="#58-customization">5.8 Customization</a></li><li><a href="#59-another-words-about-shell">5.9 Another words about Shell</a></li></ul></li><li><a href="#6-process-control">6. Process Control</a><ul><li><a href="#61-ps">6.1 ps</a></li><li><a href="#62-kill-and-killall">6.2 kill and killall</a></li><li><a href="#63-top">6.3 top</a></li><li><a href="#64-htop">6.4 htop</a></li><li><a href="#65-btop">6.5 btop</a></li><li><a href="#66-cron">6.6 cron</a></li><li><a href="#67-at">6.7 at</a></li></ul></li><li><a href="#7-the-x-window-system">7. The X Window System</a><ul><li><a href="#71-what-is-and-isnt-x">7.1 What Is (And Isn't) X</a></li><li><a href="#72-configuring-the-x-server">7.2 Configuring the X Server</a></li><li><a href="#73-choosing-a-window-manager-desktop-environment">7.3 Choosing a Window Manager & Desktop Environment</a></li><li><a href="#74-setting-up-a-graphical-login-runlevel-4">7.4 Setting Up a Graphical Login (Runlevel 4)</a></li><li><a href="#75-desktop-environments-overview">7.5 Desktop Environments Overview</a><ul><li><a href="#751-kde-plasma">7.5.1 KDE Plasma</a></li><li><a href="#752-xfce">7.5.2 XFCE</a></li><li><a href="#753-fluxbox">7.5.3 Fluxbox</a></li><li><a href="#754-window-maker">7.5.4 Window Maker</a></li><li><a href="#755-blackbox">7.5.5 Blackbox</a></li><li><a href="#756-fvwm2">7.5.6 FVWM2</a></li><li><a href="#757-motif-window-manager-mwm">7.5.7 Motif Window Manager (MWM)</a></li><li><a href="#758-tab-window-manager-twm">7.5.8 Tab Window Manager (TWM)</a></li></ul></li></ul></li><li><a href="#8-printing">8. Printing</a><ul><li><a href="#81-choosing-a-printer">8.1 Choosing A Printer</a></li><li><a href="#82-getting-the-driver">8.2 Getting the Driver</a></li><li><a href="#83-setting-up-a-printer-in-cups">8.3 Setting Up a Printer in CUPS</a></li><li><a href="#84-printing-from-the-command-line">8.4 Printing from the Command Line</a><ul><li><a href="#841-formatting-for-print-with-pr">8.4.1 Formatting for Print with pr</a></li></ul></li><li><a href="#85-printing-from-graphical-applications">8.5 Printing from Graphical Applications</a></li></ul></li><li><a href="#9-users-and-groups">9. Users and Groups</a><ul><li><a href="#91-what-are-users-and-groups">9.1 What Are Users and Groups?</a></li><li><a href="#92-managing-users-and-groups">9.2 Managing Users and Groups</a><ul><li><a href="#921-interactive-account-creation-adduser">9.2.1 Interactive Account Creation (adduser)</a></li><li><a href="#922-supplementary-groups-for-desktop-functionality">9.2.2 Supplementary Groups for Desktop Functionality</a></li><li><a href="#923-non-interactive-user-creation-useradd">9.2.3 Non-Interactive User Creation (useradd)</a></li><li><a href="#924-managing-groups-groupadd">9.2.4 Managing Groups (groupadd)</a></li><li><a href="#925-deleting-accounts-and-groups-userdel-and-groupdel">9.2.5 Deleting Accounts and Groups (userdel and groupdel)</a></li></ul></li><li><a href="#93-other-user-and-group-tools">9.3 Other User and Group Tools</a><ul><li><a href="#931-managing-passwords-and-account-locks-passwd">9.3.1 Managing Passwords and Account Locks (passwd)</a></li><li><a href="#932-modifying-existing-user-accounts-usermod">9.3.2 Modifying Existing User Accounts (usermod)</a></li><li><a href="#933-changing-default-shells-chsh">9.3.3 Changing Default Shells (chsh)</a></li><li><a href="#934-updating-user-information-chfn">9.3.4 Updating User Information (chfn)</a></li></ul></li><li><a href="#94-managing-users-and-groups-manually">9.4 Managing Users and Groups Manually</a><ul><li><a href="#941-structure-of-etcpasswd">9.4.1 Structure of /etc/passwd</a></li><li><a href="#942-shadow-password-security-etcshadow">9.4.2 Shadow Password Security (/etc/shadow)</a></li><li><a href="#943-group-definitions-etcgroup">9.4.3 Group Definitions (/etc/group)</a></li><li><a href="#944-safe-manual-editing-with-vipw-and-vigr">9.4.4 Safe Manual Editing with vipw and vigr</a></li><li><a href="#945-complete-manual-account-setup-workflow">9.4.5 Complete Manual Account Setup Workflow</a></li></ul></li></ul></li><li><a href="#10-filesystem-permissions">10. Filesystem Permissions</a><ul><li><a href="#101-permissions-overview">10.1 Permissions Overview</a></li><li><a href="#102-chmod-chown-and-chgrp">10.2 chmod, chown, and chgrp</a></li><li><a href="#103-suid-sgid-and-the-sticky-bit">10.3 SUID, SGID, and the "Sticky" Bit</a></li></ul></li><li><a href="#11-working-with-filesystems">11. Working with Filesystems</a><ul><li><a href="#111-the-filesystem-hierarchy">11.1 The Filesystem Hierarchy</a></li><li><a href="#112-local-filesystem-types">11.2 Local Filesystem Types</a><ul><li><a href="#1121-ext2">11.2.1 ext2</a></li><li><a href="#1122-ext3">11.2.2 ext3</a></li><li><a href="#1123-ext4">11.2.3 ext4</a></li><li><a href="#1124-jfs">11.2.4 JFS</a></li><li><a href="#1125-btrfs">11.2.5 btrfs</a></li><li><a href="#1126-f2fs">11.2.6 f2fs</a></li><li><a href="#1127-xfs">11.2.7 xfs</a></li><li><a href="#1128-swap">11.2.8 swap</a></li><li><a href="#1129-iso9660">11.2.9 iso9660</a></li></ul></li><li><a href="#113-other-suportted-filesystems">11.3 Other suportted filesystems</a></li><li><a href="#114-creating-and-formatting-a-filesystem">11.4 Creating and Formatting a Filesystem</a></li><li><a href="#115-using-mount-umount-and-etcfstab">11.5 Using mount, umount, and /etc/fstab</a></li><li><a href="#116-network-filesystems">11.6 Network Filesystems</a><ul><li><a href="#1161-nfs">11.6.1 NFS</a></li><li><a href="#1162-smb">11.6.2 SMB</a></li></ul></li></ul></li><li><a href="#12-vi">12. vi</a><ul><li><a href="#121-what-is-vi">12.1 What is vi?</a></li><li><a href="#122-the-different-modes-of-vi">12.2 The Different Modes of vi</a></li><li><a href="#123-opening-saving-and-quitting">12.3 Opening, Saving, and Quitting</a></li><li><a href="#124-moving-around">12.4 Moving Around</a></li><li><a href="#125-editing-a-document">12.5 Editing A Document</a></li><li><a href="#126-vi-cheat-sheet">12.6 vi Cheat Sheet</a></li></ul></li><li><a href="#13-emacs">13. Emacs</a><ul><li><a href="#131-what-is-emacs">13.1 What is Emacs?</a></li><li><a href="#132-starting-out">13.2 Starting Out</a></li><li><a href="#133-how-to-move-around">13.3 How to Move Around</a></li><li><a href="#134-getting-help">13.4 Getting Help</a></li><li><a href="#135-calling-functions">13.5 Calling Functions</a></li><li><a href="#136-emacs-cheat-sheet">13.6 Emacs Cheat Sheet</a></li></ul></li><li><a href="#14-networking">14. Networking</a><ul><li><a href="#141-network-architecture-netconfig-overview">14.1 Network Architecture & netconfig Overview</a></li><li><a href="#142-manual-configuration">14.2 Manual Configuration</a><ul><li><a href="#1421-modern-cli-management-nmcli-networkmanager">14.2.1 Modern CLI Management: nmcli (NetworkManager)</a></li></ul></li><li><a href="#143-routing-and-default-gateway-route">14.3 Routing and Default Gateway (route)</a></li><li><a href="#144-domain-name-resolution-dns-etchosts">14.4 Domain Name Resolution (DNS) & /etc/hosts</a></li><li><a href="#145-automated-network-configuration-dhcp">14.5 Automated Network Configuration (DHCP)</a></li></ul></li><li><a href="#15-wireless-networking">15. Wireless Networking</a><ul><li><a href="#151-inspecting-wireless-interfaces-iwconfig">15.1 Inspecting Wireless Interfaces (iwconfig)</a></li><li><a href="#152-networkmanager">15.2 NetworkManager</a></li><li><a href="#152-networkmanager-modern-encryption-wpa2wpa3">15.2 NetworkManager & Modern Encryption (WPA2/WPA3)</a></li></ul></li><li><a href="#16-basic-command-line-networking-utilities">16. Basic Command-Line Networking Utilities</a><ul><li><a href="#161-network-diagnostic-tools">16.1 Network Diagnostic Tools</a><ul><li><a href="#1611-ping-testing-network-reachability">16.1.1 ping — Testing Network Reachability</a></li><li><a href="#1612-traceroute-tracing-network-hops">16.1.2 traceroute — Tracing Network Hops</a></li><li><a href="#1613-telnet-testing-raw-tcp-connections">16.1.3 telnet — Testing Raw TCP Connections</a></li><li><a href="#1614-ssh-secure-shell-remote-access">16.1.4 ssh — Secure Shell Remote Access</a></li><li><a href="#1615-tcpdump-network-packet-analyzer">16.1.5 tcpdump — Network Packet Analyzer</a></li><li><a href="#1616-nmap-network-exploration-and-port-scanning">16.1.6 nmap — Network Exploration and Port Scanning</a></li><li><a href="#1617-host-quick-dns-lookups">16.1.7 host — Quick DNS Lookups</a></li><li><a href="#1618-dig-advanced-dns-querying-and-troubleshooting">16.1.8 dig — Advanced DNS Querying and Troubleshooting</a></li><li><a href="#1619-curl-http-inspection-and-transfer-utility">16.1.9 curl — HTTP Inspection and Transfer Utility</a></li></ul></li><li><a href="#162-console-web-browsers">16.2 Console Web Browsers</a><ul><li><a href="#1621-lynx-text-based-web-browsing">16.2.1 lynx — Text-Based Web Browsing</a></li><li><a href="#1622-links-enhanced-console-web-browsing">16.2.2 links — Enhanced Console Web Browsing</a></li><li><a href="#1623-wget-non-interactive-network-downloader">16.2.3 wget — Non-Interactive Network Downloader</a></li></ul></li><li><a href="#163-console-e-mail-clients">16.3 Console E-Mail Clients</a><ul><li><a href="#1631-alpine-formerly-pine-menu-driven-console-mail">16.3.1 alpine (formerly pine) — Menu-Driven Console Mail</a><ul><li><a href="#interface-and-keyboard-navigation">Interface and Keyboard Navigation</a></li></ul></li><li><a href="#1632-mutt-powerful-terminal-mail-user-agent">16.3.2 mutt — Powerful Terminal Mail User Agent</a></li><li><a href="#1633-mailx-interactive-and-scriptable-mail-utility">16.3.3 mailx — Interactive and Scriptable Mail Utility</a></li></ul></li><li><a href="#164-ftp-clients">16.4 FTP Clients</a><ul><li><a href="#1641-ftp-standard-file-transfer-protocol-client">16.4.1 ftp — Standard File Transfer Protocol Client</a><ul><li><a href="#interactive-ftp-session-example">Interactive FTP Session Example</a></li></ul></li><li><a href="#1642-ncftp-enhanced-interactive-ftp-client">16.4.2 ncftp — Enhanced Interactive FTP Client</a></li><li><a href="#1643-lftp-advanced-file-transfer-and-synchronization-utility">16.4.3 lftp — Advanced File Transfer and Synchronization Utility</a></li></ul></li><li><a href="#165-rsync-fast-and-versatile-remote-file-synchronization">16.5 rsync — Fast and Versatile Remote File Synchronization</a></li></ul></li><li><a href="#17-package-management">17. Package Management</a><ul><li><a href="#171-pkgtool">17.1 pkgtool</a></li><li><a href="#172-installing-removing-and-upgrading-packages">17.2 Installing, Removing, and Upgrading Packages</a><ul><li><a href="#1721-installing-packages-installpkg">17.2.1 Installing Packages (installpkg)</a><ul><li><a href="#17211-inspecting-installed-packages-varlogpackages">17.2.1.1 Inspecting Installed Packages (/var/log/packages)</a></li></ul></li><li><a href="#1723-removing-packages-removepkg">17.2.3 Removing Packages (removepkg)</a></li><li><a href="#1724-upgrading-packages-upgradepkg">17.2.4 Upgrading Packages (upgradepkg)</a></li><li><a href="#1725-creating-custom-packages-makepkg">17.2.5 Creating Custom Packages (makepkg)</a></li><li><a href="#1726-extracting-package-archives-manually-explodepkg">17.2.6 Extracting Package Archives Manually (explodepkg)</a></li></ul></li><li><a href="#173-package-compression-formats">17.3 Package Compression Formats</a></li><li><a href="#174-converting-foreign-binary-package-formats">17.4 Converting Foreign Binary Package Formats</a><ul><li><a href="#1741-rpm2tgz-and-rpm2txz">17.4.1 rpm2tgz and rpm2txz</a></li><li><a href="#1742-deb2tgz">17.4.2 deb2tgz</a></li></ul></li><li><a href="#175-slackpkg-automated-package-management">17.5 slackpkg — Automated Package Management</a><ul><li><a href="#1751-mirror-configuration-etcslackpkgmirrors">17.5.1 Mirror Configuration (/etc/slackpkg/mirrors)</a></li><li><a href="#1752-day-to-day-package-management-commands">17.5.2 Day-to-Day Package Management Commands</a></li><li><a href="#1753-system-maintenance-and-full-upgrades">17.5.3 System Maintenance and Full Upgrades</a></li><li><a href="#1754-protecting-packages-etcslackpkgblacklist">17.5.4 Protecting Packages (/etc/slackpkg/blacklist)</a></li></ul></li></ul></li><li><a href="#18-keeping-track-of-updates">18. Keeping Track of Updates</a><ul><li><a href="#181-the-stable-branch">18.1 The -stable Branch</a></li><li><a href="#182-security-update-mailing-list">18.2 Security Update Mailing List</a></li><li><a href="#183-slackwares-roadmap">18.3 Slackware's Roadmap</a></li><li><a href="#184-development-version">18.4 Development version</a></li><li><a href="#185-upgrading-slackware-versions">18.5 Upgrading Slackware Versions</a></li><li><a href="#186-practical-upgrade-workflow">18.6 Practical Upgrade Workflow</a></li></ul></li><li><a href="#19-the-linux-kernel">19. The Linux Kernel</a><ul><li><a href="#191-what-does-the-kernel-do">19.1 What Does the Kernel Do?</a></li><li><a href="#192-working-with-modules">19.2 Working with Modules</a></li><li><a href="#193-compiling-a-kernel-and-why-to-do-so">19.3 Compiling A Kernel and Why to do So</a></li></ul></li><li><a href="#20-slackware-live-edition">20. Slackware Live Edition</a><ul><li><a href="#201-introduction-to-slackware-live-edition">20.1 Introduction to Slackware Live Edition</a><ul><li><a href="#primary-goals-and-design-philosophy">Primary Goals and Design Philosophy</a></li><li><a href="#default-user-credentials-and-system-state">Default User Credentials and System State</a></li></ul></li><li><a href="#202-core-architecture-overlayfs-and-squashfs">20.2 Core Architecture: OverlayFS and SquashFS</a><ul><li><a href="#file-system-assembly">File System Assembly</a></li><li><a href="#module-naming-and-prefix-conventions">Module Naming and Prefix Conventions</a></li></ul></li><li><a href="#203-available-iso-variants-flavors">20.3 Available ISO Variants (Flavors)</a></li><li><a href="#204-downloading-slackware-live">20.4 Downloading Slackware Live</a></li><li><a href="#205-starting-slack-live">20.5 Starting Slack Live</a></li><li><a href="#206-booting-and-hardware-compatibility">20.6 Booting and Hardware Compatibility</a><ul><li><a href="#bios-booting-syslinux">BIOS Booting (Syslinux)</a></li><li><a href="#uefi-booting-grub2">UEFI Booting (GRUB2)</a></li><li><a href="#uefi-secure-boot-support">UEFI Secure Boot Support</a></li></ul></li></ul></li><li><a href="#21-slackbuildsorg-and-custom-software-building">21. SlackBuilds.org and Custom Software Building</a><ul><li><a href="#211-introduction-to-slackbuildsorg">21.1 Introduction to SlackBuilds.org</a><ul><li><a href="#core-design-philosophy">Core Design Philosophy</a></li></ul></li><li><a href="#212-anatomizing-a-slackbuild-package-archive">21.2 Anatomizing a SlackBuild Package Archive</a><ul><li><a href="#2121-the-metadata-file-appnameinfo">21.2.1 The Metadata File (appName.info)</a></li><li><a href="#2122-the-build-script-appnameslackbuild">21.2.2 The Build Script (appName.SlackBuild)</a></li><li><a href="#2123-the-description-file-slack-desc">21.2.3 The Description File (slack-desc)</a></li></ul></li><li><a href="#213-building-software-manually-with-slackbuilds">21.3 Building Software Manually with SlackBuilds</a><ul><li><a href="#step-by-step-manual-build-workflow">Step-by-Step Manual Build Workflow</a></li></ul></li><li><a href="#214-managing-dependencies-and-custom-build-options">21.4 Managing Dependencies and Custom Build Options</a><ul><li><a href="#2141-handling-dependency-chains">21.4.1 Handling Dependency Chains</a></li><li><a href="#2142-passing-environment-variables-and-build-flags">21.4.2 Passing Environment Variables and Build Flags</a><ul><li><a href="#customizing-target-output-and-tag-suffixes">Customizing Target Output and Tag Suffixes</a></li></ul></li></ul></li><li><a href="#215-automated-build-helpers-sbopkg">21.5 Automated Build Helpers: sbopkg</a><ul><li><a href="#2151-installing-and-synchronizing-sbopkg">21.5.1 Installing and Synchronizing sbopkg</a></li><li><a href="#2152-essential-sbopkg-commands">21.5.2 Essential sbopkg Commands</a></li></ul></li><li><a href="#216-authoring-and-submitting-custom-slackbuilds">21.6 Authoring and Submitting Custom SlackBuilds</a><ul><li><a href="#2161-submission-guidelines-checklist">21.6.1 Submission Guidelines Checklist</a></li></ul></li></ul></li><li><a href="#22-slackware-arm">22. Slackware ARM</a><ul><li><a href="#221-project-goals-and-philosophy">22.1 Project Goals and Philosophy</a><ul><li><a href="#personal-and-educational-goals">Personal and Educational Goals</a></li></ul></li><li><a href="#222-technical-design-goals">22.2 Technical Design Goals</a></li><li><a href="#223-installation-overview">22.3 Installation Overview</a></li></ul></li><li><a href="#23-slackware-in-docker">23. Slackware in Docker</a><ul><li><a href="#231-image-architecture-base-vs-builder">23.1 Image Architecture: Base vs. Builder</a></li><li><a href="#232-quick-start-running-slackware-containers">23.2 Quick Start: Running Slackware Containers</a></li><li><a href="#233-building-packages-with-slackware-builder">23.3 Building Packages with slackware-builder</a></li><li><a href="#234-automated-custom-builder-images-build-builder-imagesh">23.4 Automated Custom Builder Images (build-builder-image.sh)</a></li><li><a href="#235-best-practices-for-slackware-dockerfiles">23.5 Best Practices for Slackware Dockerfiles</a></li></ul></li><li><a href="#24-configuring-and-enabling-core-server-services">24. Configuring and Enabling Core Server Services</a><ul><li><a href="#241-the-slackware-service-management-philosophy">24.1 The Slackware Service Management Philosophy</a></li><li><a href="#242-core-server-services-available-in-slackware">24.2 Core Server Services Available in Slackware</a><ul><li><a href="#2421-web-and-database-stack-lamp">24.2.1. Web and Database Stack (LAMP)</a></li><li><a href="#2422-secure-remote-access-and-management">24.2.2. Secure Remote Access and Management</a></li><li><a href="#2423-file-sharing-and-network-storage">24.2.3. File Sharing and Network Storage</a></li><li><a href="#2424-network-file-system-nfs-utils">24.2.4 Network File System (nfs-utils)</a></li><li><a href="#2425-ftp-daemons-vsftpd-proftpd">24.2.5 FTP Daemons (vsftpd / proftpd)</a></li><li><a href="#2426-domain-name-system-dns-and-dhcp">24.2.6 Domain Name System (DNS) and DHCP</a></li><li><a href="#2427-mail-services-mta-imap-pop3">24.2.7. Mail Services (MTA / IMAP / POP3)</a></li><li><a href="#2428-network-infrastructure-and-security">24.2.8. Network Infrastructure and Security</a></li><li><a href="#2429-openvpn-server-openvpn">24.2.9 OpenVPN Server (openvpn)</a></li></ul></li><li><a href="#243-server-services-reference-summary">24.3 Server Services Reference Summary</a></li></ul></li></ul>
+<ul><li><a href="#slackware-linux-essentials-2027-edition">Slackware Linux Essentials - 2027 Edition</a><ul><li><a href="#revised-updated-edition">Revised & Updated Edition</a></li><li><a href="#original-authors-honorable-mention">Original Authors (Honorable Mention)</a></li></ul></li><li><a href="#foreward">Foreward</a><ul><li><a href="#intended-audience">Intended Audience</a></li><li><a href="#why-a-new-slackware-book">Why A New Slackware Book?</a></li><li><a href="#conventions-used-in-this-book">Conventions Used in this Book</a></li><li><a href="#acknowledgements">Acknowledgements</a></li></ul></li><li><a href="#1-introduction-to-slackware">1. Introduction to Slackware</a><ul><li><a href="#11-why-use-slackware">1.1 Why Use Slackware?</a></li><li><a href="#12-differences-compared-to-other-linux-distributions">1.2 Differences Compared to Other Linux Distributions</a></li><li><a href="#13-licensing">1.3 Licensing</a></li></ul></li><li><a href="#2-installation">2. Installation</a><ul><li><a href="#21-hardware-requirements">2.1 Hardware Requirements</a></li><li><a href="#22-booting-the-installer">2.2 Booting the Installer</a></li><li><a href="#23-partitioning-the-disk">2.3 Partitioning the Disk</a></li><li><a href="#24-the-setup-program">2.4 The setup Program</a><ul><li><a href="#241-help">2.4.1 Help</a></li><li><a href="#242-keymap">2.4.2 Keymap</a></li><li><a href="#243-addswap">2.4.3 Addswap</a></li><li><a href="#244-target">2.4.4 Target</a></li><li><a href="#245-245-source">2.4.5 2.4.5 Source</a></li><li><a href="#246-select">2.4.6 Select</a></li><li><a href="#247-install">2.4.7 Install</a></li><li><a href="#248-configure">2.4.8 Configure</a></li><li><a href="#2481-usb-boot-stick-creation">2.4.8.1 USB Boot Stick Creation</a></li><li><a href="#2482-bootloader-configuration-elilo-for-uefi-nvme">2.4.8.2 Bootloader Configuration (ELILO for UEFI / NVMe)</a></li><li><a href="#2483-console-mouse-configuration-gpm">2.4.8.3 Console Mouse Configuration (GPM)</a></li><li><a href="#2484-network-configuration-netconfig">2.4.8.4 Network Configuration (netconfig)</a></li><li><a href="#2485-startup-services-configuration">2.4.8.5 Startup Services Configuration</a></li><li><a href="#2486-console-screen-font-configuration-fontconfig">2.4.8.6 Console / Screen Font Configuration (FONTCONFIG)</a></li><li><a href="#2487-hardware-clock-timezone-configuration">2.4.8.7 Hardware Clock & Timezone Configuration</a></li><li><a href="#2488-default-editor-configuration-ex-vi">2.4.8.8 Default Editor Configuration (ex / vi)</a></li><li><a href="#2489-default-desktop-environment-configuration-xwmconfig">2.4.8.9 Default Desktop Environment Configuration (xwmconfig)</a></li><li><a href="#24810-root-password-configuration">2.4.8.10 Root Password Configuration</a></li><li><a href="#24811-reboot-post-installation-first-steps">2.4.8.11 Reboot & Post-Installation First Steps</a></li></ul></li><li><a href="#25-first-login-and-creating-a-normal-user-account">2.5. First Login and Creating a Normal User Account</a></li></ul></li><li><a href="#3-booting">3. Booting</a><ul><li><a href="#31-kernel-modularity-and-initrd-mkinitrd">3.1 Kernel Modularity and initrd (mkinitrd)</a></li><li><a href="#32-bootloader-management-elilo-lilo-and-grub">3.2 Bootloader Management: ELILO, LILO, and GRUB</a><ul><li><a href="#321-elilo-uefi-default">3.2.1 ELILO (UEFI Default)</a></li><li><a href="#322-lilo-legacy-bios-mbr-default">3.2.2 LILO (Legacy BIOS / MBR Default)</a></li><li><a href="#323-grub2-grub-for-uefi-multi-boot-systems">3.2.3 GRUB2 (GRUB for UEFI & Multi-Boot Systems)</a></li></ul></li><li><a href="#33-dual-booting-and-multi-os-environments">3.3 Dual-Booting and Multi-OS Environments</a><ul><li><a href="#331-dual-booting-under-uefi">3.3.1 Dual-Booting under UEFI</a></li><li><a href="#332-dual-booting-on-legacy-mbr-partitions">3.3.2 Dual-Booting on Legacy MBR Partitions</a></li><li><a href="#333-emergency-recovery-re-installing-bootloaders">3.3.3 Emergency Recovery & Re-installing Bootloaders</a></li></ul></li></ul></li><li><a href="#4-basic-shell-commands">4. Basic Shell Commands</a><ul><li><a href="#41-system-documentation">4.1 System Documentation</a></li><li><a href="#42-dealing-with-files-and-directories">4.2 Dealing with Files and Directories</a><ul><li><a href="#421-listing-files-and-directory-contents">4.2.1 Listing Files and Directory Contents</a></li><li><a href="#422-moving-around-the-filesystem">4.2.2 Moving Around the Filesystem</a></li><li><a href="#423-file-and-directory-creation-and-deletionremoving">4.2.3 File and Directory Creation and Deletion/Removing</a></li></ul></li><li><a href="#43-archive-and-compression">4.3 Archive and Compression</a><ul><li><a href="#431-zip-and-unzip">4.3.1 zip and unzip</a></li><li><a href="#432-gzip">4.3.2 gzip</a></li><li><a href="#433-bzip2">4.3.3 bzip2</a></li><li><a href="#434-xz-lzma">4.3.4 XZ / LZMA</a></li><li><a href="#435-tar">4.3.5 tar</a></li></ul></li><li><a href="#44-reading-documents">4.4 Reading Documents</a><ul><li><a href="#441-more">4.4.1 more</a></li><li><a href="#442-less">4.4.2 less</a></li></ul></li><li><a href="#45-linking">4.5 Linking</a></li></ul></li><li><a href="#5-the-bourne-again-shell">5. The Bourne Again Shell</a><ul><li><a href="#51-what-is-a-shell">5.1 What Is A Shell?</a></li><li><a href="#52-environment-variables">5.2 Environment Variables</a></li><li><a href="#53-tab-completion">5.3 Tab Completion</a></li><li><a href="#54-wildcards">5.4 Wildcards</a></li><li><a href="#55-input-and-output-redirection">5.5 Input and Output Redirection</a></li><li><a href="#56-task-management">5.6 Task Management</a></li><li><a href="#57-terminals">5.7 Terminals</a></li><li><a href="#58-customization">5.8 Customization</a></li><li><a href="#59-another-words-about-shell">5.9 Another words about Shell</a></li></ul></li><li><a href="#6-process-control">6. Process Control</a><ul><li><a href="#61-ps">6.1 ps</a></li><li><a href="#62-kill-and-killall">6.2 kill and killall</a></li><li><a href="#63-top">6.3 top</a></li><li><a href="#64-htop">6.4 htop</a></li><li><a href="#65-btop">6.5 btop</a></li><li><a href="#66-cron">6.6 cron</a></li><li><a href="#67-at">6.7 at</a></li></ul></li><li><a href="#7-the-x-window-system">7. The X Window System</a><ul><li><a href="#71-what-is-and-isnt-x">7.1 What Is (And Isn't) X</a></li><li><a href="#72-configuring-the-x-server">7.2 Configuring the X Server</a></li><li><a href="#73-choosing-a-window-manager-desktop-environment">7.3 Choosing a Window Manager & Desktop Environment</a></li><li><a href="#74-setting-up-a-graphical-login-runlevel-4">7.4 Setting Up a Graphical Login (Runlevel 4)</a></li><li><a href="#75-desktop-environments-overview">7.5 Desktop Environments Overview</a><ul><li><a href="#751-kde-plasma">7.5.1 KDE Plasma</a></li><li><a href="#752-xfce">7.5.2 XFCE</a></li><li><a href="#753-fluxbox">7.5.3 Fluxbox</a></li><li><a href="#754-window-maker">7.5.4 Window Maker</a></li><li><a href="#755-blackbox">7.5.5 Blackbox</a></li><li><a href="#756-fvwm2">7.5.6 FVWM2</a></li><li><a href="#757-motif-window-manager-mwm">7.5.7 Motif Window Manager (MWM)</a></li><li><a href="#758-tab-window-manager-twm">7.5.8 Tab Window Manager (TWM)</a></li></ul></li></ul></li><li><a href="#8-printing">8. Printing</a><ul><li><a href="#81-choosing-a-printer">8.1 Choosing A Printer</a></li><li><a href="#82-getting-the-driver">8.2 Getting the Driver</a></li><li><a href="#83-setting-up-a-printer-in-cups">8.3 Setting Up a Printer in CUPS</a></li><li><a href="#84-printing-from-the-command-line">8.4 Printing from the Command Line</a><ul><li><a href="#841-formatting-for-print-with-pr">8.4.1 Formatting for Print with pr</a></li></ul></li><li><a href="#85-printing-from-graphical-applications">8.5 Printing from Graphical Applications</a></li></ul></li><li><a href="#9-users-and-groups">9. Users and Groups</a><ul><li><a href="#91-what-are-users-and-groups">9.1 What Are Users and Groups?</a></li><li><a href="#92-managing-users-and-groups">9.2 Managing Users and Groups</a><ul><li><a href="#921-interactive-account-creation-adduser">9.2.1 Interactive Account Creation (adduser)</a></li><li><a href="#922-supplementary-groups-for-desktop-functionality">9.2.2 Supplementary Groups for Desktop Functionality</a></li><li><a href="#923-non-interactive-user-creation-useradd">9.2.3 Non-Interactive User Creation (useradd)</a></li><li><a href="#924-managing-groups-groupadd">9.2.4 Managing Groups (groupadd)</a></li><li><a href="#925-deleting-accounts-and-groups-userdel-and-groupdel">9.2.5 Deleting Accounts and Groups (userdel and groupdel)</a></li></ul></li><li><a href="#93-other-user-and-group-tools">9.3 Other User and Group Tools</a><ul><li><a href="#931-managing-passwords-and-account-locks-passwd">9.3.1 Managing Passwords and Account Locks (passwd)</a></li><li><a href="#932-modifying-existing-user-accounts-usermod">9.3.2 Modifying Existing User Accounts (usermod)</a></li><li><a href="#933-changing-default-shells-chsh">9.3.3 Changing Default Shells (chsh)</a></li><li><a href="#934-updating-user-information-chfn">9.3.4 Updating User Information (chfn)</a></li></ul></li><li><a href="#94-managing-users-and-groups-manually">9.4 Managing Users and Groups Manually</a><ul><li><a href="#941-structure-of-etcpasswd">9.4.1 Structure of /etc/passwd</a></li><li><a href="#942-shadow-password-security-etcshadow">9.4.2 Shadow Password Security (/etc/shadow)</a></li><li><a href="#943-group-definitions-etcgroup">9.4.3 Group Definitions (/etc/group)</a></li><li><a href="#944-safe-manual-editing-with-vipw-and-vigr">9.4.4 Safe Manual Editing with vipw and vigr</a></li><li><a href="#945-complete-manual-account-setup-workflow">9.4.5 Complete Manual Account Setup Workflow</a></li></ul></li></ul></li><li><a href="#10-filesystem-permissions">10. Filesystem Permissions</a><ul><li><a href="#101-permissions-overview">10.1 Permissions Overview</a></li><li><a href="#102-chmod-chown-and-chgrp">10.2 chmod, chown, and chgrp</a></li><li><a href="#103-suid-sgid-and-the-sticky-bit">10.3 SUID, SGID, and the "Sticky" Bit</a></li></ul></li><li><a href="#11-working-with-filesystems">11. Working with Filesystems</a><ul><li><a href="#111-the-filesystem-hierarchy">11.1 The Filesystem Hierarchy</a></li><li><a href="#112-local-filesystem-types">11.2 Local Filesystem Types</a><ul><li><a href="#1121-ext2">11.2.1 ext2</a></li><li><a href="#1122-ext3">11.2.2 ext3</a></li><li><a href="#1123-ext4">11.2.3 ext4</a></li><li><a href="#1124-jfs">11.2.4 JFS</a></li><li><a href="#1125-btrfs">11.2.5 btrfs</a></li><li><a href="#1126-f2fs">11.2.6 f2fs</a></li><li><a href="#1127-xfs">11.2.7 xfs</a></li><li><a href="#1128-swap">11.2.8 swap</a></li><li><a href="#1129-iso9660">11.2.9 iso9660</a></li></ul></li><li><a href="#113-other-suportted-filesystems">11.3 Other suportted filesystems</a></li><li><a href="#114-creating-and-formatting-a-filesystem">11.4 Creating and Formatting a Filesystem</a></li><li><a href="#115-using-mount-umount-and-etcfstab">11.5 Using mount, umount, and /etc/fstab</a></li><li><a href="#116-network-filesystems">11.6 Network Filesystems</a><ul><li><a href="#1161-nfs">11.6.1 NFS</a></li><li><a href="#1162-smb">11.6.2 SMB</a></li></ul></li></ul></li><li><a href="#12-vi">12. vi</a><ul><li><a href="#121-what-is-vi">12.1 What is vi?</a></li><li><a href="#122-the-different-modes-of-vi">12.2 The Different Modes of vi</a></li><li><a href="#123-opening-saving-and-quitting">12.3 Opening, Saving, and Quitting</a></li><li><a href="#124-moving-around">12.4 Moving Around</a></li><li><a href="#125-editing-a-document">12.5 Editing A Document</a></li><li><a href="#126-vi-cheat-sheet">12.6 vi Cheat Sheet</a></li></ul></li><li><a href="#13-emacs">13. Emacs</a><ul><li><a href="#131-what-is-emacs">13.1 What is Emacs?</a></li><li><a href="#132-starting-out">13.2 Starting Out</a></li><li><a href="#133-how-to-move-around">13.3 How to Move Around</a></li><li><a href="#134-getting-help">13.4 Getting Help</a></li><li><a href="#135-calling-functions">13.5 Calling Functions</a></li><li><a href="#136-emacs-cheat-sheet">13.6 Emacs Cheat Sheet</a></li></ul></li><li><a href="#14-networking">14. Networking</a><ul><li><a href="#141-network-architecture-netconfig-overview">14.1 Network Architecture & netconfig Overview</a></li><li><a href="#142-manual-configuration">14.2 Manual Configuration</a><ul><li><a href="#1421-modern-cli-management-nmcli-networkmanager">14.2.1 Modern CLI Management: nmcli (NetworkManager)</a></li></ul></li><li><a href="#143-routing-and-default-gateway-route">14.3 Routing and Default Gateway (route)</a></li><li><a href="#144-domain-name-resolution-dns-etchosts">14.4 Domain Name Resolution (DNS) & /etc/hosts</a></li><li><a href="#145-automated-network-configuration-dhcp">14.5 Automated Network Configuration (DHCP)</a></li></ul></li><li><a href="#15-wireless-networking">15. Wireless Networking</a><ul><li><a href="#151-inspecting-wireless-interfaces-iwconfig">15.1 Inspecting Wireless Interfaces (iwconfig)</a></li><li><a href="#152-networkmanager">15.2 NetworkManager</a></li><li><a href="#152-networkmanager-modern-encryption-wpa2wpa3">15.2 NetworkManager & Modern Encryption (WPA2/WPA3)</a></li></ul></li><li><a href="#16-basic-command-line-networking-utilities">16. Basic Command-Line Networking Utilities</a><ul><li><a href="#161-network-diagnostic-tools">16.1 Network Diagnostic Tools</a><ul><li><a href="#1611-ping-testing-network-reachability">16.1.1 ping — Testing Network Reachability</a></li><li><a href="#1612-traceroute-tracing-network-hops">16.1.2 traceroute — Tracing Network Hops</a></li><li><a href="#1613-telnet-testing-raw-tcp-connections">16.1.3 telnet — Testing Raw TCP Connections</a></li><li><a href="#1614-ssh-secure-shell-remote-access">16.1.4 ssh — Secure Shell Remote Access</a></li><li><a href="#1615-tcpdump-network-packet-analyzer">16.1.5 tcpdump — Network Packet Analyzer</a></li><li><a href="#1616-nmap-network-exploration-and-port-scanning">16.1.6 nmap — Network Exploration and Port Scanning</a></li><li><a href="#1617-host-quick-dns-lookups">16.1.7 host — Quick DNS Lookups</a></li><li><a href="#1618-dig-advanced-dns-querying-and-troubleshooting">16.1.8 dig — Advanced DNS Querying and Troubleshooting</a></li><li><a href="#1619-curl-http-inspection-and-transfer-utility">16.1.9 curl — HTTP Inspection and Transfer Utility</a></li></ul></li><li><a href="#162-console-web-browsers">16.2 Console Web Browsers</a><ul><li><a href="#1621-lynx-text-based-web-browsing">16.2.1 lynx — Text-Based Web Browsing</a></li><li><a href="#1622-links-enhanced-console-web-browsing">16.2.2 links — Enhanced Console Web Browsing</a></li><li><a href="#1623-wget-non-interactive-network-downloader">16.2.3 wget — Non-Interactive Network Downloader</a></li></ul></li><li><a href="#163-console-e-mail-clients">16.3 Console E-Mail Clients</a><ul><li><a href="#1631-alpine-formerly-pine-menu-driven-console-mail">16.3.1 alpine (formerly pine) — Menu-Driven Console Mail</a><ul><li><a href="#interface-and-keyboard-navigation">Interface and Keyboard Navigation</a></li></ul></li><li><a href="#1632-mutt-powerful-terminal-mail-user-agent">16.3.2 mutt — Powerful Terminal Mail User Agent</a></li><li><a href="#1633-mailx-interactive-and-scriptable-mail-utility">16.3.3 mailx — Interactive and Scriptable Mail Utility</a></li></ul></li><li><a href="#164-ftp-clients">16.4 FTP Clients</a><ul><li><a href="#1641-ftp-standard-file-transfer-protocol-client">16.4.1 ftp — Standard File Transfer Protocol Client</a><ul><li><a href="#interactive-ftp-session-example">Interactive FTP Session Example</a></li></ul></li><li><a href="#1642-ncftp-enhanced-interactive-ftp-client">16.4.2 ncftp — Enhanced Interactive FTP Client</a></li><li><a href="#1643-lftp-advanced-file-transfer-and-synchronization-utility">16.4.3 lftp — Advanced File Transfer and Synchronization Utility</a></li></ul></li><li><a href="#165-rsync-fast-and-versatile-remote-file-synchronization">16.5 rsync — Fast and Versatile Remote File Synchronization</a></li></ul></li><li><a href="#17-package-management">17. Package Management</a><ul><li><a href="#171-pkgtool">17.1 pkgtool</a></li><li><a href="#172-installing-removing-and-upgrading-packages">17.2 Installing, Removing, and Upgrading Packages</a><ul><li><a href="#1721-installing-packages-installpkg">17.2.1 Installing Packages (installpkg)</a><ul><li><a href="#17211-inspecting-installed-packages-varlogpackages">17.2.1.1 Inspecting Installed Packages (/var/log/packages)</a></li></ul></li><li><a href="#1723-removing-packages-removepkg">17.2.3 Removing Packages (removepkg)</a></li><li><a href="#1724-upgrading-packages-upgradepkg">17.2.4 Upgrading Packages (upgradepkg)</a></li><li><a href="#1725-creating-custom-packages-makepkg">17.2.5 Creating Custom Packages (makepkg)</a></li><li><a href="#1726-extracting-package-archives-manually-explodepkg">17.2.6 Extracting Package Archives Manually (explodepkg)</a></li></ul></li><li><a href="#173-package-compression-formats">17.3 Package Compression Formats</a></li><li><a href="#174-converting-foreign-binary-package-formats">17.4 Converting Foreign Binary Package Formats</a><ul><li><a href="#1741-rpm2tgz-and-rpm2txz">17.4.1 rpm2tgz and rpm2txz</a></li><li><a href="#1742-deb2tgz">17.4.2 deb2tgz</a></li></ul></li><li><a href="#175-slackpkg-automated-package-management">17.5 slackpkg — Automated Package Management</a><ul><li><a href="#1751-mirror-configuration-etcslackpkgmirrors">17.5.1 Mirror Configuration (/etc/slackpkg/mirrors)</a></li><li><a href="#1752-day-to-day-package-management-commands">17.5.2 Day-to-Day Package Management Commands</a></li><li><a href="#1753-system-maintenance-and-full-upgrades">17.5.3 System Maintenance and Full Upgrades</a></li><li><a href="#1754-protecting-packages-etcslackpkgblacklist">17.5.4 Protecting Packages (/etc/slackpkg/blacklist)</a></li></ul></li></ul></li><li><a href="#18-keeping-track-of-updates">18. Keeping Track of Updates</a><ul><li><a href="#181-the-stable-branch">18.1 The -stable Branch</a></li><li><a href="#182-security-update-mailing-list">18.2 Security Update Mailing List</a></li><li><a href="#183-slackwares-roadmap">18.3 Slackware's Roadmap</a></li><li><a href="#184-development-version">18.4 Development version</a></li><li><a href="#185-upgrading-slackware-versions">18.5 Upgrading Slackware Versions</a></li><li><a href="#186-practical-upgrade-workflow">18.6 Practical Upgrade Workflow</a></li></ul></li><li><a href="#19-the-linux-kernel">19. The Linux Kernel</a><ul><li><a href="#191-what-does-the-kernel-do">19.1 What Does the Kernel Do?</a></li><li><a href="#192-working-with-modules">19.2 Working with Modules</a></li><li><a href="#193-compiling-a-kernel-and-why-to-do-so">19.3 Compiling A Kernel and Why to do So</a></li></ul></li><li><a href="#20-slackware-live-edition">20. Slackware Live Edition</a><ul><li><a href="#201-introduction-to-slackware-live-edition">20.1 Introduction to Slackware Live Edition</a><ul><li><a href="#primary-goals-and-design-philosophy">Primary Goals and Design Philosophy</a></li><li><a href="#default-user-credentials-and-system-state">Default User Credentials and System State</a></li></ul></li><li><a href="#202-core-architecture-overlayfs-and-squashfs">20.2 Core Architecture: OverlayFS and SquashFS</a><ul><li><a href="#file-system-assembly">File System Assembly</a></li><li><a href="#module-naming-and-prefix-conventions">Module Naming and Prefix Conventions</a></li></ul></li><li><a href="#203-available-iso-variants-flavors">20.3 Available ISO Variants (Flavors)</a></li><li><a href="#204-downloading-slackware-live">20.4 Downloading Slackware Live</a></li><li><a href="#205-starting-slack-live">20.5 Starting Slack Live</a></li><li><a href="#206-booting-and-hardware-compatibility">20.6 Booting and Hardware Compatibility</a><ul><li><a href="#bios-booting-syslinux">BIOS Booting (Syslinux)</a></li><li><a href="#uefi-booting-grub2">UEFI Booting (GRUB2)</a></li><li><a href="#uefi-secure-boot-support">UEFI Secure Boot Support</a></li></ul></li></ul></li><li><a href="#21-slackbuildsorg-and-custom-software-building">21. SlackBuilds.org and Custom Software Building</a><ul><li><a href="#211-introduction-to-slackbuildsorg">21.1 Introduction to SlackBuilds.org</a><ul><li><a href="#core-design-philosophy">Core Design Philosophy</a></li></ul></li><li><a href="#212-anatomizing-a-slackbuild-package-archive">21.2 Anatomizing a SlackBuild Package Archive</a><ul><li><a href="#2121-the-metadata-file-appnameinfo">21.2.1 The Metadata File (appName.info)</a></li><li><a href="#2122-the-build-script-appnameslackbuild">21.2.2 The Build Script (appName.SlackBuild)</a></li><li><a href="#2123-the-description-file-slack-desc">21.2.3 The Description File (slack-desc)</a></li></ul></li><li><a href="#213-building-software-manually-with-slackbuilds">21.3 Building Software Manually with SlackBuilds</a><ul><li><a href="#step-by-step-manual-build-workflow">Step-by-Step Manual Build Workflow</a></li></ul></li><li><a href="#214-managing-dependencies-and-custom-build-options">21.4 Managing Dependencies and Custom Build Options</a><ul><li><a href="#2141-handling-dependency-chains">21.4.1 Handling Dependency Chains</a></li><li><a href="#2142-passing-environment-variables-and-build-flags">21.4.2 Passing Environment Variables and Build Flags</a><ul><li><a href="#customizing-target-output-and-tag-suffixes">Customizing Target Output and Tag Suffixes</a></li></ul></li></ul></li><li><a href="#215-automated-build-helpers-sbopkg">21.5 Automated Build Helpers: sbopkg</a><ul><li><a href="#2151-installing-and-synchronizing-sbopkg">21.5.1 Installing and Synchronizing sbopkg</a></li><li><a href="#2152-essential-sbopkg-commands">21.5.2 Essential sbopkg Commands</a></li></ul></li><li><a href="#216-authoring-and-submitting-custom-slackbuilds">21.6 Authoring and Submitting Custom SlackBuilds</a><ul><li><a href="#2161-submission-guidelines-checklist">21.6.1 Submission Guidelines Checklist</a></li></ul></li></ul></li><li><a href="#22-slackware-arm">22. Slackware ARM</a><ul><li><a href="#221-project-goals-and-philosophy">22.1 Project Goals and Philosophy</a><ul><li><a href="#personal-and-educational-goals">Personal and Educational Goals</a></li></ul></li><li><a href="#222-technical-design-goals">22.2 Technical Design Goals</a></li><li><a href="#223-installation-overview">22.3 Installation Overview</a></li></ul></li><li><a href="#23-slackware-in-docker">23. Slackware in Docker</a><ul><li><a href="#231-image-architecture-base-vs-builder">23.1 Image Architecture: Base vs. Builder</a></li><li><a href="#232-quick-start-running-slackware-containers">23.2 Quick Start: Running Slackware Containers</a></li><li><a href="#233-building-packages-with-slackware-builder">23.3 Building Packages with slackware-builder</a></li><li><a href="#234-automated-custom-builder-images-build-builder-imagesh">23.4 Automated Custom Builder Images (build-builder-image.sh)</a></li><li><a href="#235-best-practices-for-slackware-dockerfiles">23.5 Best Practices for Slackware Dockerfiles</a></li></ul></li><li><a href="#24-configuring-and-enabling-core-server-services">24. Configuring and Enabling Core Server Services</a><ul><li><a href="#241-the-slackware-service-management-philosophy">24.1 The Slackware Service Management Philosophy</a></li><li><a href="#242-core-server-services-available-in-slackware">24.2 Core Server Services Available in Slackware</a><ul><li><a href="#2421-web-and-database-stack-lamp">24.2.1. Web and Database Stack (LAMP)</a></li><li><a href="#2422-secure-remote-access-and-management">24.2.2. Secure Remote Access and Management</a></li><li><a href="#2423-file-sharing-and-network-storage">24.2.3. File Sharing and Network Storage</a></li><li><a href="#2424-network-file-system-nfs-utils">24.2.4 Network File System (nfs-utils)</a></li><li><a href="#2425-ftp-daemons-vsftpd-proftpd">24.2.5 FTP Daemons (vsftpd / proftpd)</a></li><li><a href="#2426-domain-name-system-dns-and-dhcp">24.2.6 Domain Name System (DNS) and DHCP</a></li><li><a href="#2427-mail-services-mta-imap-pop3">24.2.7. Mail Services (MTA / IMAP / POP3)</a></li><li><a href="#2428-network-infrastructure-and-security">24.2.8. Network Infrastructure and Security</a></li><li><a href="#2429-openvpn-server-openvpn">24.2.9 OpenVPN Server (openvpn)</a></li></ul></li><li><a href="#243-server-services-reference-summary">24.3 Server Services Reference Summary</a></li></ul></li><li><a href="#25-sound-system">25. Sound System</a><ul><li><a href="#251-audio-architecture-alsa-pulseaudio-and-pipewire">25.1 Audio Architecture: ALSA, PulseAudio, and PipeWire</a><ul><li><a href="#2511-advanced-linux-sound-architecture-alsa">25.1.1 Advanced Linux Sound Architecture (ALSA)</a></li><li><a href="#2512-pulseaudio">25.1.2 PulseAudio</a></li><li><a href="#2513-pipewire-wireplumber">25.1.3 PipeWire & WirePlumber</a></li></ul></li><li><a href="#252-user-permissions-and-the-audio-group">25.2 User Permissions and the audio Group</a><ul><li><a href="#2521-granting-user-audio-access">25.2.1 Granting User Audio Access</a></li></ul></li><li><a href="#253-command-line-audio-management-initialization">25.3 Command-Line Audio Management & Initialization</a><ul><li><a href="#2531-alsamixer-interactive-console-mixer">25.3.1 alsamixer (Interactive Console Mixer)</a><ul><li><a href="#key-alsamixer-navigation-and-controls">Key alsamixer Navigation and Controls:</a></li></ul></li><li><a href="#2532-amixer-non-interactive-command-line-controls">25.3.2 amixer (Non-Interactive Command-Line Controls)</a></li><li><a href="#2533-persistent-alsa-state-alsactl-and-etcrcdrcalsa">25.3.3 Persistent ALSA State: alsactl and /etc/rc.d/rc.alsa</a></li><li><a href="#2534-command-line-sound-server-control-pamixer-and-wpctl">25.3.4 Command-Line Sound Server Control: pamixer and wpctl</a></li></ul></li><li><a href="#254-desktop-volume-control-graphical-tools">25.4 Desktop Volume Control & Graphical Tools</a><ul><li><a href="#pavucontrol-pulseaudio-volume-control">pavucontrol (PulseAudio Volume Control)</a></li><li><a href="#2541-desktop-environment-integration">25.4.1 Desktop Environment Integration</a></li></ul></li></ul></li><li><a href="#26-bluetooth-configuration-and-management">26. Bluetooth Configuration and Management</a><ul><li><a href="#261-the-bluez-architecture-system-initialization">26.1 The BlueZ Architecture & System Initialization</a></li><li><a href="#262-enabling-the-bluetooth-service">26.2 Enabling the Bluetooth Service</a><ul><li><a href="#2621-managing-wireless-radio-states-with-rfkill">26.2.1 Managing Wireless Radio States with rfkill</a></li></ul></li><li><a href="#263-command-line-management-with-bluetoothctl">26.3 Command-Line Management with bluetoothctl</a><ul><li><a href="#2631-interactive-pairing-workflow">26.3.1 Interactive Pairing Workflow</a></li><li><a href="#2632-quick-cli-commands-non-interactive">26.3.2 Quick CLI Commands (Non-Interactive)</a></li></ul></li><li><a href="#264-graphical-bluetooth-managers">26.4 Graphical Bluetooth Managers</a><ul><li><a href="#2641-blueman-blueman-manager-blueman-applet">26.4.1 Blueman (blueman-manager / blueman-applet)</a></li><li><a href="#2642-kde-bluedevil-bluedevil">26.4.2 KDE BlueDevil (bluedevil)</a></li></ul></li><li><a href="#265-bluetooth-audio-integration-and-file-transfer">26.5 Bluetooth Audio Integration and File Transfer</a><ul><li><a href="#2651-bluetooth-audio-profiles-a2dp-vs-hfphsp">26.5.1 Bluetooth Audio Profiles (A2DP vs. HFP/HSP)</a></li><li><a href="#2652-file-transfer-via-obex">26.5.2. File Transfer via OBEX</a></li></ul></li><li><a href="#266-troubleshooting-and-firmware">26.6 Troubleshooting and Firmware</a><ul><li><a href="#2661-bluetooth-adapter-not-detected">26.6.1 Bluetooth Adapter Not Detected</a></li><li><a href="#2662-missing-controller-firmware">26.6.2 Missing Controller Firmware</a></li><li><a href="#2663-restarting-the-daemon">26.6.3 Restarting the Daemon</a></li></ul></li></ul></li></ul>
 </nav>
     <section id="preface" class="book-section"><h1 id="foreward">Foreward</h1>
 <h2 id="intended-audience">Intended Audience</h2>
@@ -7206,7 +7195,361 @@ darkstar:~# /etc/rc.d/rc.openvpn start
 <td style="text-align: left;"><code>/etc/openvpn/*.conf</code></td>
 </tr>
 </tbody>
-</table></section>
+</table></section><section id="chapter_25" class="book-section"><h1 id="25-sound-system">25. Sound System</h1>
+<p>Configuring and managing sound on a Linux system has evolved significantly over the years. Modern Linux distributions handle audio through a layered architecture: low-level kernel drivers interface directly with the physical sound hardware, while user-space sound servers manage stream mixing, per-application volume levels, and dynamic device switching.</p>
+<p>Slackware Linux provides a clean, robust audio infrastructure. It includes the foundational <strong>ALSA (Advanced Linux Sound Architecture)</strong> drivers and utilities, the widely used <strong>PulseAudio</strong> sound server, and the modern <strong>PipeWire</strong> multimedia processing graph framework. Whether operating in a headless terminal session or running a full desktop environment like KDE Plasma or XFCE, Slackware gives you complete control over your sound subsystem.</p>
+<h2 id="251-audio-architecture-alsa-pulseaudio-and-pipewire">25.1 Audio Architecture: ALSA, PulseAudio, and PipeWire</h2>
+<p>To effectively manage sound in Slackware, it is helpful to understand how the audio subsystem layers interact with one another. Audio processing flows from application software down through user-space sound servers to the kernel drivers and physical sound hardware.</p>
+<p><strong>Subsystem Layer Overview</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Layer</th>
+<th style="text-align: left;">Component / Package</th>
+<th style="text-align: left;">Primary Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Applications</strong></td>
+<td style="text-align: left;">Media Players, Web Browsers, Games</td>
+<td style="text-align: left;">Generate audio streams and send playback requests.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sound Server</strong></td>
+<td style="text-align: left;"><code>pipewire</code> / <code>pulseaudio</code></td>
+<td style="text-align: left;">Mixes multiple streams, manages per-application volume, routes streams across devices.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ALSA Library</strong></td>
+<td style="text-align: left;"><code>alsa-lib</code> (<code>libasound.so</code>)</td>
+<td style="text-align: left;">User-space API providing a standardized interface for sound hardware.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Kernel Subsystem</strong></td>
+<td style="text-align: left;">Linux Kernel ALSA Drivers (<code>/dev/snd/*</code>)</td>
+<td style="text-align: left;">Interfaces directly with physical sound card chipsets and hardware registers.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Hardware</strong></td>
+<td style="text-align: left;">PCI/USB/HDMI Audio Devices</td>
+<td style="text-align: left;">Physical DACs, speakers, and microphone hardware.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2511-advanced-linux-sound-architecture-alsa">25.1.1 Advanced Linux Sound Architecture (ALSA)</h3>
+<p>At the foundation of Linux audio is <strong>ALSA</strong>. ALSA is integrated directly into the Linux kernel and provides hardware drivers for sound cards, audio interfaces, and onboard chipsets. </p>
+<p>Key components of ALSA include:</p>
+<ul>
+<li><strong>Kernel Drivers</strong>: Provide raw device communications with sound hardware.</li>
+<li><strong>Device Nodes (<code>/dev/snd/*</code>)</strong>: Standard UNIX character device interfaces created by kernel udev rules (e.g., <code>/dev/snd/pcmC0D0p</code> for PCM playback on Card 0, Device 0).</li>
+<li><strong>User-Space Library (<code>alsa-lib</code>)</strong>: Provides a unified API (<code>libasound.so</code>) so applications can transmit audio data without interacting with raw kernel ioctls directly.</li>
+<li><strong>Utilities (<code>alsa-utils</code>)</strong>: Command-line tools such as <code>alsamixer</code>, <code>amixer</code>, <code>alsactl</code>, and <code>aplay</code>.</li>
+</ul>
+<h3 id="2512-pulseaudio">25.1.2 PulseAudio</h3>
+<p>While ALSA manages hardware drivers efficiently, classic ALSA applications traditionally locked hardware devices exclusively to a single application stream. <strong>PulseAudio</strong> acts as a user-space sound server sitting on top of ALSA.</p>
+<p>PulseAudio introduces several key capabilities:
+* <strong>Multi-Application Mixing</strong>: Blends audio from multiple applications simultaneously into a single ALSA output.
+* <strong>Per-Application Volume Control</strong>: Allows adjusting the volume level of a web browser independently from a media player or video game.
+* <strong>Dynamic Device Switching</strong>: Seamlessly reroutes playing audio from laptop speakers to USB headsets or HDMI monitors upon connection.
+* <strong>Network Transparency</strong>: Enables streaming audio playback across local network connections to remote PulseAudio servers.</p>
+<h3 id="2513-pipewire-wireplumber">25.1.3 PipeWire &amp; WirePlumber</h3>
+<p>Slackware 15.0+ includes <strong>PipeWire</strong>, a next-generation multimedia processing framework, along with <strong>WirePlumber</strong> as its session and policy manager.</p>
+<p>PipeWire aims to unify Linux audio processing by offering:
+* <strong>Ultra-Low Latency</strong>: Designed for professional audio engineering, matching the performance of JACK.
+* <strong>PulseAudio &amp; JACK Emulation</strong>: Drop-in compatibility wrappers (<code>pipewire-pulse</code> and <code>pipewire-jack</code>) that allow existing applications to run transparently on top of PipeWire without modification.
+* <strong>Unified Audio and Video Graph</strong>: Manages both audio streams and video streams (such as Wayland screen sharing and camera captures) under a single secure graph model.</p>
+<h2 id="252-user-permissions-and-the-audio-group">25.2 User Permissions and the <code>audio</code> Group</h2>
+<p>Access to sound hardware in Linux is governed by standard file permissions on character device nodes in <code>/dev/snd/</code>. </p>
+<pre><code class="language-bash">darkstar:~# ls -l /dev/snd/
+total 0
+drwxr-xr-x  2 root root       80 dez  5 05:19 by-path
+crw-rw----+ 1 root audio 116,  4 dez  5 08:19 controlC0
+crw-rw----+ 1 root audio 116,  8 dez  5 08:19 controlC1
+crw-rw----+ 1 root audio 116,  3 dez  5 08:19 hwC0D0
+crw-rw----+ 1 root audio 116,  7 dez  5 08:19 hwC1D0
+crw-rw----+ 1 root audio 116,  2 dez  5 08:19 pcmC0D3p
+crw-rw----+ 1 root audio 116,  6 dez  5 08:19 pcmC1D0c
+crw-rw----+ 1 root audio 116,  5 dez  6 21:07 pcmC1D0p
+crw-rw----+ 1 root audio 116,  1 dez  5 05:19 seq
+crw-rw----+ 1 root audio 116, 33 dez  5 08:19 timer
+</code></pre>
+<p>All sound device nodes belong to the <strong><code>audio</code></strong> system group. If a user account does not have read/write access to these devices, sound applications will fail to initialize audio hardware or produce output.</p>
+<h3 id="2521-granting-user-audio-access">25.2.1 Granting User Audio Access</h3>
+<p>When creating new user accounts with Slackware's standard <code>adduser</code> command, the user is automatically prompted to join standard supplementary groups, including <code>audio</code>.</p>
+<p>To manually grant sound permissions to an existing user account, execute as <code>root</code>:</p>
+<pre><code class="language-bash">darkstar:~# usermod -aG audio username
+</code></pre>
+<blockquote>
+<p><strong>Note:</strong> Permissions take effect upon the user's next login session. You can verify active group memberships at any time by running <code>groups</code>.</p>
+</blockquote>
+<h2 id="253-command-line-audio-management-initialization">25.3 Command-Line Audio Management &amp; Initialization</h2>
+<p>Slackware provides comprehensive command-line utilities to inspect channels, adjust master volume levels, and save audio configurations permanently across system reboots.</p>
+<h3 id="2531-alsamixer-interactive-console-mixer">25.3.1 <code>alsamixer</code> (Interactive Console Mixer)</h3>
+<p>The primary tool for managing low-level ALSA sound levels is <strong><code>alsamixer</code></strong>, an interactive ncurses console application.</p>
+<p>Launch <code>alsamixer</code> from any terminal prompt:</p>
+<pre><code class="language-bash">darkstar:~# alsamixer
+</code></pre>
+<h4 id="key-alsamixer-navigation-and-controls">Key <code>alsamixer</code> Navigation and Controls:</h4>
+<ul>
+<li><strong>Left / Right Arrow Keys</strong>: Select an audio channel (e.g., Master, Headphone, Speaker, PCM).</li>
+<li><strong>Up / Down Arrow Keys</strong>: Increase or decrease volume levels for the selected channel.</li>
+<li><strong><code>M</code> Key</strong>: Toggle Mute/Unmute for the selected channel (<code>OO</code> indicates unmuted; <code>MM</code> indicates muted).</li>
+<li><strong><code>F6</code> Key</strong>: Select a different physical sound card if your system has multiple audio devices.</li>
+<li><strong><code>F3</code> / <code>F4</code> / <code>F5</code> Keys</strong>: Switch view modes between Playback, Capture, and All channels.</li>
+<li><strong><code>Esc</code> Key</strong>: Exit <code>alsamixer</code>.</li>
+</ul>
+<p><img alt="image" src="img/alsa-mixer.png"></p>
+<h3 id="2532-amixer-non-interactive-command-line-controls">25.3.2 <code>amixer</code> (Non-Interactive Command-Line Controls)</h3>
+<p>For shell scripts or fast terminal shortcuts without launching a graphical UI, use <strong><code>amixer</code></strong>:</p>
+<ul>
+<li><strong>Set Master volume to 80%:</strong>
+  <code>bash
+  darkstar:~# amixer set Master 80%</code></li>
+<li><strong>Mute or Unmute the Master channel:</strong>
+  <code>bash
+  darkstar:~# amixer set Master mute
+  darkstar:~# amixer set Master unmute</code></li>
+<li><strong>Increase Master volume by 5%:</strong>
+  <code>bash
+  darkstar:~# amixer set Master 5%+</code></li>
+</ul>
+<h3 id="2533-persistent-alsa-state-alsactl-and-etcrcdrcalsa">25.3.3 Persistent ALSA State: <code>alsactl</code> and <code>/etc/rc.d/rc.alsa</code></h3>
+<p>Modifications made in <code>alsamixer</code> or <code>amixer</code> take effect immediately in kernel memory. However, to ensure that volume levels and channel states persist across reboots, Slackware uses <strong><code>alsactl</code></strong> and the startup script <strong><code>/etc/rc.d/rc.alsa</code></strong>.</p>
+<ul>
+<li>
+<p><strong>Save active mixer states to disk:</strong>
+  <code>bash
+  darkstar:~# alsactl store</code>
+  This saves channel states to <code>/var/lib/alsa/asound.state</code>.</p>
+</li>
+<li>
+<p><strong>Restore mixer states from disk:</strong>
+  <code>bash
+  darkstar:~# alsactl restore</code></p>
+</li>
+</ul>
+<p>During system boot and shutdown, <code>/etc/rc.d/rc.alsa</code> automatically runs <code>alsactl restore</code> and <code>alsactl store</code> respectively, provided the script is set to executable (<code>chmod +x /etc/rc.d/rc.alsa</code>).</p>
+<h3 id="2534-command-line-sound-server-control-pamixer-and-wpctl">25.3.4 Command-Line Sound Server Control: <code>pamixer</code> and <code>wpctl</code></h3>
+<p>When running PulseAudio or PipeWire, command-line volume controls can also be executed via sound server tools:</p>
+<ul>
+<li><strong>Using <code>pamixer</code> (PulseAudio CLI Mixer):</strong>
+  <code>bash
+  darkstar:~# pamixer --get-volume
+  darkstar:~# pamixer --set-volume 75
+  darkstar:~# pamixer --toggle-mute</code></li>
+<li><strong>Using <code>wpctl</code> (WirePlumber Control):</strong>
+  <code>bash
+  darkstar:~# wpctl status
+  darkstar:~# wpctl set-volume @DEFAULT_AUDIO_SINK@ 75%</code></li>
+</ul>
+<h2 id="254-desktop-volume-control-graphical-tools">25.4 Desktop Volume Control &amp; Graphical Tools</h2>
+<p>Slackware's desktop environments provide rich graphical front-ends to manage sound output, audio inputs, and per-application volume sliders seamlessly.</p>
+<h3 id="pavucontrol-pulseaudio-volume-control"><code>pavucontrol</code> (PulseAudio Volume Control)</h3>
+<p>The definitive GTK graphical mixer for PulseAudio and PipeWire is <strong><code>pavucontrol</code></strong>.</p>
+<p>Launch <code>pavucontrol</code> from your application menu or shell prompt:</p>
+<pre><code class="language-bash">darkstar:~$ pavucontrol
+</code></pre>
+<p><code>pavucontrol</code> divides audio management into five intuitive tabs:
+1. <strong>Playback</strong>: Shows active applications producing sound. You can drag volume sliders for individual applications independently.
+2. <strong>Recording</strong>: Displays applications capturing audio from microphones or line inputs.
+3. <strong>Output Devices</strong>: Manages physical speakers, headphones, and HDMI audio outputs, allowing you to set master output levels and select default devices.
+4. <strong>Input Devices</strong>: Controls microphone gain levels and input sources.
+5. <strong>Configuration</strong>: Configures hardware sound card profiles (e.g., Stereo Duplex, 5.1 Surround, or Digital Passthrough via S/PDIF).</p>
+<h3 id="2541-desktop-environment-integration">25.4.1 Desktop Environment Integration</h3>
+<p>Both flagship desktop environments included in Slackware feature native system tray integrations:</p>
+<ul>
+<li><strong>KDE Plasma (<code>plasma-pa</code>)</strong>: Integrated into the Plasma system tray notification area. Clicking the speaker icon reveals volume sliders for active playback streams, output device selectors, and quick-mute toggles.</li>
+<li><strong>XFCE (<code>xfce4-pulseaudio-plugin</code>)</strong>: A lightweight panel plugin providing an interactive sound menu, multimedia keyboard key bindings (Volume Up, Volume Down, Mute), and one-click launching of <code>pavucontrol</code>.</li>
+</ul></section><section id="chapter_26" class="book-section"><h1 id="26-bluetooth-configuration-and-management">26. Bluetooth Configuration and Management</h1>
+<p>Bluetooth is the standard wireless protocol for short-range communication, used extensively to connect peripherals such as mice, keyboards, wireless headphones, audio receivers, and smartphones. In modern Slackware (Slackware 15.0+), Bluetooth support is provided by the official Linux Bluetooth protocol stack, <strong>BlueZ</strong>, alongside modular system scripts, desktop integration daemons, and audio routing infrastructure.</p>
+<p>This chapter details how Bluetooth functions in Slackware, covering kernel daemon initialization, command-line control with <code>bluetoothctl</code>, graphical desktop management tools, audio profile configuration, and troubleshooting procedures.</p>
+<h2 id="261-the-bluez-architecture-system-initialization">26.1 The BlueZ Architecture &amp; System Initialization</h2>
+<p>The foundational layer for Bluetooth in Linux is <strong>BlueZ</strong>, which provides kernel driver interfaces, socket protocol implementations, system daemons (<code>c</code>), and user-space management utilities.</p>
+<p>In Slackware, the primary packages supplying Bluetooth support include:
+* <strong><code>bluez</code></strong>: Core libraries, the central <code>bluetoothd</code> daemon, system configuration files, and <code>bluetoothctl</code>.
+* <strong><code>bluez-firmware</code></strong>: Firmware binaries required by various hardware chipsets (Intel, Broadcom, Realtek, Atheros) to initialize Bluetooth radio controllers.</p>
+<h2 id="262-enabling-the-bluetooth-service">26.2 Enabling the Bluetooth Service</h2>
+<p>By default, the Bluetooth initialization script (<code>/etc/rc.d/rc.bluetooth</code>) may not be marked as executable.</p>
+<p>To enable Bluetooth support at system boot, make the initialization script executable as <code>root</code>:</p>
+<pre><code class="language-bash">darkstar:~# chmod +x /etc/rc.d/rc.bluetooth
+</code></pre>
+<p>To start or stop the Bluetooth daemon immediately without rebooting:</p>
+<pre><code class="language-bash"># Start the Bluetooth daemon:
+darkstar:~# /etc/rc.d/rc.bluetooth start
+
+# Stop the Bluetooth daemon:
+darkstar:~# /etc/rc.d/rc.bluetooth stop
+
+# Restart the Bluetooth daemon:
+darkstar:~# /etc/rc.d/rc.bluetooth restart
+</code></pre>
+<h3 id="2621-managing-wireless-radio-states-with-rfkill">26.2.1 Managing Wireless Radio States with <code>rfkill</code></h3>
+<p>Before configuring Bluetooth devices, ensure that your Bluetooth radio is powered on and not disabled by a hardware switch or software lock. The <strong><code>rfkill</code></strong> utility manages wireless transmitter states across Linux.</p>
+<p>To inspect the status of all wireless transmitters on your system:</p>
+<pre><code class="language-bash">darkstar:~# rfkill list
+0: acer-wireless: Wireless LAN
+        Soft blocked: no
+        Hard blocked: no
+1: acer-bluetooth: Bluetooth
+        Soft blocked: no
+        Hard blocked: no
+2: phy0: Wireless LAN
+        Soft blocked: no
+        Hard blocked: no
+10: hci0: Bluetooth
+        Soft blocked: no
+        Hard blocked: no
+</code></pre>
+<p>If the Bluetooth radio (<code>hci0</code>) displays <code>Soft blocked: yes</code>, unblock it using <code>rfkill</code>:</p>
+<pre><code class="language-bash">darkstar:~# rfkill unblock bluetooth
+</code></pre>
+<h2 id="263-command-line-management-with-bluetoothctl">26.3 Command-Line Management with <code>bluetoothctl</code></h2>
+<p>The primary tool for interacting with the BlueZ daemon from the command line is <strong><code>bluetoothctl</code></strong>. It provides an interactive shell for discovering, pairing, trusting, and connecting Bluetooth devices.</p>
+<h3 id="2631-interactive-pairing-workflow">26.3.1 Interactive Pairing Workflow</h3>
+<p>To begin, launch <code>bluetoothctl</code> as <code>root</code> (or as a regular user belonging to the <code>plugdev</code> group):</p>
+<pre><code class="language-bash">darkstar:~# bluetoothctl
+[NEW] Media /org/bluez/hci0 
+        SupportedUUIDs: 0000110a-0000-1000-8000-00805f9b34fb
+        SupportedUUIDs: 0000110b-0000-1000-8000-00805f9b34fb
+Agent registered
+[bluetooth]#
+</code></pre>
+<p>Inside the interactive prompt, follow these standard steps to pair and connect a Bluetooth device:</p>
+<p><strong>Step 1: Power On the Controller</strong></p>
+<p>Ensure the local Bluetooth controller is active:</p>
+<pre><code class="language-text">[bluetooth]# power on
+Changing power on succeeded
+</code></pre>
+<p><strong>Step 2: Register the Security Agent</strong></p>
+<p>Enable the default security agent to handle PIN codes and pairing confirmations:</p>
+<pre><code class="language-text">[bluetooth]# agent on
+Agent is already registered
+[bluetooth]# default-agent
+Default agent request successful
+</code></pre>
+<p><strong>Step 3: Scan for Nearby Devices</strong></p>
+<p>Put your Bluetooth peripheral (e.g., wireless headphones or mouse) into discovery mode, then start scanning:</p>
+<pre><code class="language-text">[bluetooth]# scan on
+SetDiscoveryFilter success
+Discovery started
+[CHG] Controller B8:1E:A4:F0:E3:7A Discovering: yes
+[NEW] Device 24:D2:F9:A0:51:A2 24-D2-F9-A0-51-A2
+[NEW] LE /org/bluez/hci0/dev_24_D2_F9_A0_51_A2
+[NEW] Device 3F:41:86:C6:E0:B0 3F-41-86-C6-E0-B0
+[NEW] LE /org/bluez/hci0/dev_3F_41_86_C6_E0_B0
+[NEW] Device 07:5C:9E:74:1C:F2 07-5C-9E-74-1C-F2
+[NEW] LE /org/bluez/hci0/dev_07_5C_9E_74_1C_F2
+[NEW] Device 15:11:5A:AB:FB:E4 15-11-5A-AB-FB-E4
+[NEW] LE /org/bluez/hci0/dev_15_11_5A_AB_FB_E4
+[CHG] Device 07:5C:9E:74:1C:F2 RSSI: 0xffffffb6 (-74)
+[CHG] Device 15:11:5A:AB:FB:E4 RSSI: 0xffffffab (-85)
+[CHG] Device 15:11:5A:AB:FB:E4 RSSI: 0xffffffb6 (-74)
+[CHG] Device 15:11:5A:AB:FB:E4 RSSI: 0xffffffac (-84)
+[NEW] Device 70:03:E2:85:72:B4 70-03-E2-85-72-B4
+[NEW] LE /org/bluez/hci0/dev_70_03_E2_85_72_B4
+[NEW] Device 17:AA:D7:F7:EB:EB 17-AA-D7-F7-EB-EB
+[NEW] LE /org/bluez/hci0/dev_17_AA_D7_F7_EB_EB
+[NEW] Device 0A:73:1A:9A:82:28 0A-73-1A-9A-82-28
+[NEW] LE /org/bluez/hci0/dev_0A_73_1A_9A_82_28
+[NEW] Device 62:EA:FE:FF:67:8B 62-EA-FE-FF-67-8B
+[NEW] LE /org/bluez/hci0/dev_62_EA_FE_FF_67_8B
+[CHG] Device 07:5C:9E:74:1C:F2 RSSI: 0xffffffaa (-86)
+</code></pre>
+<p>Once your device's MAC address appears in the console, you can turn off scanning:</p>
+<pre><code class="language-text">[bluetooth]# scan off
+Discovery stopped
+</code></pre>
+<p><strong>Step 4: Pair with the Device</strong>
+Initiate pairing using the target device's MAC address:</p>
+<pre><code class="language-text">[bluetooth]# pair 04:CB:88:12:34:56
+Attempting to pair with 04:CB:88:12:34:56
+[CHG] Device 04:CB:88:12:34:56 Connected: yes
+[CHG] Device 04:CB:88:12:34:56 Paired: yes
+Pairing successful
+</code></pre>
+<p><strong>Step 5: Trust the Device</strong></p>
+<p>Trusting a device ensures that Slackware will automatically reconnect to it in future sessions whenever the device is powered on and within range:</p>
+<pre><code class="language-text">[bluetooth]# trust 04:CB:88:12:34:56
+[CHG] Device 04:CB:88:12:34:56 Trusted: yes
+Changing 04:CB:88:12:34:56 trust succeeded
+</code></pre>
+<p><strong>Step 6: Connect to the Device</strong></p>
+<p>Establish the active connection link:</p>
+<pre><code class="language-text">[bluetooth]# connect 04:CB:88:12:34:56
+Attempting to connect to 04:CB:88:12:34:56
+Connection successful
+[Wireless Headset]#
+</code></pre>
+<p>To exit the interactive prompt at any time, type <code>exit</code> or <code>quit</code>.</p>
+<h3 id="2632-quick-cli-commands-non-interactive">26.3.2 Quick CLI Commands (Non-Interactive)</h3>
+<p>You can also pass commands directly to <code>bluetoothctl</code> without entering the interactive shell, which is particularly useful for scripting:</p>
+<pre><code class="language-bash"># Display paired devices:
+darkstar:~# bluetoothctl devices
+
+# Connect to a trusted device directly:
+darkstar:~# bluetoothctl connect 04:CB:88:12:34:56
+
+# Disconnect a device:
+darkstar:~# bluetoothctl disconnect 04:CB:88:12:34:56
+</code></pre>
+<h2 id="264-graphical-bluetooth-managers">26.4 Graphical Bluetooth Managers</h2>
+<p>For desktop sessions (Runlevel 4), Slackware includes graphical Bluetooth managers that integrate directly into system tray panels.</p>
+<h3 id="2641-blueman-blueman-manager-blueman-applet">26.4.1 Blueman (<code>blueman-manager</code> / <code>blueman-applet</code>)</h3>
+<p><strong>Blueman</strong> is a GTK-based Bluetooth manager that serves as the default manager for XFCE, Window Maker, Fluxbox, and lightweight desktop environments.</p>
+<ul>
+<li><strong>System Tray Applet (<code>blueman-applet</code>):</strong> Runs automatically in desktop sessions, displaying a Bluetooth icon in the system panel.</li>
+<li><strong>Manager Window (<code>blueman-manager</code>):</strong> Provides a visual interface to search for devices, initiate pairing, assign device aliases, and manage connections.</li>
+</ul>
+<pre><code class="language-bash">darkstar:~# blueman-manager
+</code></pre>
+<p>Features provided by Blueman include:
+* One-click pairing and audio profile switching.
+* File transfers via OBEX protocol.
+* Network tethering (PAN / DUN profiles).</p>
+<h3 id="2642-kde-bluedevil-bluedevil">26.4.2 KDE BlueDevil (<code>bluedevil</code>)</h3>
+<p>For users running the <strong>KDE Plasma</strong> desktop environment, Bluetooth management is integrated seamlessly via <strong>BlueDevil</strong> and the <code>bluedevil-wizard</code>.</p>
+<ul>
+<li><strong>System Tray Integration:</strong> Clicking the Bluetooth widget in the KDE Plasma panel displays connected devices, battery levels, and audio output controls.</li>
+<li><strong>Graphical Wizard:</strong> A step-by-step pairing wizard automatically handles PIN matching for keyboards and audio headsets.</li>
+</ul>
+<h2 id="265-bluetooth-audio-integration-and-file-transfer">26.5 Bluetooth Audio Integration and File Transfer</h2>
+<h3 id="2651-bluetooth-audio-profiles-a2dp-vs-hfphsp">26.5.1 Bluetooth Audio Profiles (A2DP vs. HFP/HSP)</h3>
+<p>Bluetooth audio devices operate using specific profiles:
+1. <strong>A2DP (Advanced Audio Distribution Profile):</strong> High-quality, one-way stereo audio streaming. Used for listening to music and media playback.
+2. <strong>HFP/HSP (Hands-Free Profile / Headset Profile):</strong> Two-way mono audio designed for voice calls, providing simultaneous microphone input and lower-fidelity audio output.</p>
+<p>In Slackware 15.0+, audio routing for Bluetooth devices is handled automatically by <strong>PipeWire</strong> or <strong>PulseAudio</strong>.</p>
+<p>Once a Bluetooth headset is paired and connected via <code>bluetoothctl</code> or a graphical applet, it automatically registers as an available audio sink and source. You can switch between A2DP (stereo music) and HFP (headset microphone) modes using <strong><code>pavucontrol</code></strong> (PulseAudio Volume Control) or the desktop audio panel applet under the <strong>Configuration</strong> tab.</p>
+<h3 id="2652-file-transfer-via-obex">26.5.2. File Transfer via OBEX</h3>
+<p>BlueZ supports file transfers over Bluetooth using the <strong>OBEX (Object Exchange)</strong> protocol.</p>
+<ul>
+<li><strong>Receiving Files:</strong> When a paired smartphone sends a file to your Slackware system, <code>blueman-applet</code> or KDE's BlueDevil will display a desktop notification prompting you to accept or decline the incoming transfer.</li>
+<li><strong>Sending Files:</strong> Files can be sent to paired devices using <code>blueman-sendto</code> or via the right-click menu in KDE Dolphin / XFCE Thunar file managers.</li>
+</ul>
+<h2 id="266-troubleshooting-and-firmware">26.6 Troubleshooting and Firmware</h2>
+<p>If you encounter issues initializing or connecting to Bluetooth devices in Slackware, consult the following troubleshooting steps:</p>
+<h3 id="2661-bluetooth-adapter-not-detected">26.6.1 Bluetooth Adapter Not Detected</h3>
+<p>If <code>bluetoothctl</code> reports <code>No default controller available</code>, verify that your hardware adapter is recognized on the USB or PCIe bus:</p>
+<pre><code class="language-bash"># Check USB Bluetooth dongles:
+darkstar:~# lsusb | grep -i bluetooth
+
+# Check PCIe wireless/Bluetooth combo cards:
+darkstar:~# lspci | grep -i network
+</code></pre>
+<h3 id="2662-missing-controller-firmware">26.6.2 Missing Controller Firmware</h3>
+<p>Many integrated Wi-Fi/Bluetooth combo cards (especially Intel and Broadcom chips) require proprietary firmware loaded by the kernel at boot. Ensure the <code>bluez-firmware</code> and <code>kernel-firmware</code> packages are installed:</p>
+<pre><code class="language-bash">darkstar:~# ls /var/log/packages/bluez-firmware*
+darkstar:~# ls /var/log/packages/kernel-firmware*
+</code></pre>
+<p>Check <code>dmesg</code> for missing firmware errors:</p>
+<pre><code class="language-bash">darkstar:~# dmesg | grep -i bluetooth
+</code></pre>
+<h3 id="2663-restarting-the-daemon">26.6.3 Restarting the Daemon</h3>
+<p>If device discovery or authentication stops responding, restart the Bluetooth service and reset the controller:</p>
+<pre><code class="language-bash">darkstar:~# /etc/rc.d/rc.bluetooth restart
+darkstar:~# bluetoothctl power off
+darkstar:~# bluetoothctl power on
+</code></pre></section>
   </main>
 </body>
 </html>
