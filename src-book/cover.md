@@ -3,7 +3,8 @@
 ![image](img/slackware_logo.png)
 
 ### Revised & Updated Edition
-**Author & Revision Editor:** Bruno Tadeu Russo (brunorusso)
+**Author & Revision Editor:** Bruno Tadeu Russo (brunorusso) and Eric Hameleers (AlienBob)
+
 
 ### Original Authors (Honorable Mention)
 **Alan Hicks** • **Chris Lumens** • **David Cantrell** • **Logan Johnson**
