@@ -29,6 +29,13 @@ jobs:
       - name: Gerar PDF e EPUB
         working-directory: tools
         run: |
+          pip install markdown
+          pip install argparse
+          pip install html
+          pip install re
+          pip install shutil
+          pip install uuid
+          pip install zipfile
           python build_book.py --pdf
           python build_book.py --epub
 
