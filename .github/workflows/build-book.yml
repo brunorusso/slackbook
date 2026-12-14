@@ -30,13 +30,6 @@ jobs:
         working-directory: tools
         run: |
           pip install markdown
-          pip install argparse
-          pip install html
-          pip install re
-          pip install shutil
-          pip install uuid
-          pip install zipfile
-          python build_book.py --pdf
           python build_book.py --epub
 
       - name: Salvar arquivos gerados no repositório
@@ -51,6 +44,5 @@ jobs:
         with:
           name: slackbook-builds
           path: |
-            the-book/book.html
-            the-book/book.pdf
+
             the-book/book.epub
