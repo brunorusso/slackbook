@@ -1,0 +1,49 @@
+name: Build Book (PDF & EPUB)
+
+on:
+  pull_request:
+    types: [closed]
+    branches:
+      - new-book
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    # Garante que só rode quando o PR for mergeado (aprovado e integrado), e não apenas fechado sem merge
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout da branch new-book
+        uses: actions/checkout@v4
+        with:
+          ref: new-book
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Gerar PDF e EPUB
+        working-directory: tools
+        run: |
+          python build_book.py --pdf
+          python build_book.py --epub
+
+      - name: Salvar arquivos gerados no repositório
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add the-book/book.html the-book/book.pdf the-book/book.epub
+          git diff --quiet && git diff --staged --quiet || (git commit -m "docs: atualiza build do livro (HTML, PDF e EPUB)" && git push)
+
+      - name: Disponibilizar arquivos como Artifact da Action
+        uses: actions/upload-artifact@v4
+        with:
+          name: slackbook-builds
+          path: |
+            the-book/book.html
+            the-book/book.pdf
+            the-book/book.epub
