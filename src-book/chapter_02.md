@@ -291,7 +291,7 @@ When you select **ADDSWAP**, the installer will automatically detect all swap pa
 ![image](img/12-installation-swap-bad-blocks.png)
 
 
-After Swap configured the message will be displeyed
+After Swap configured the message will be displayed
 
 ![image](img/13-installation-swap-ok.png)
 
@@ -327,7 +327,7 @@ Once selected, you will be prompted to choose whether to format the partition an
 
 
 
-### 2.4.5 2.4.5 Source
+### 2.4.5 Source
 
 In the **SOURCE** selection step, you specify where the installer can find the official Slackware package repository. 
 
@@ -576,7 +576,7 @@ Next, you must choose how your system acquires its IP address on the network. Sl
    > **Note on DHCP Hostname:**
    > Some network providers or enterprise DHCP servers require clients to submit a specific **DHCP Hostname** before issuing an IP lease. If prompted on the subsequent screen, enter your hostname (or leave it blank if not required).
 
-3. **`NetworkManager` Autoconfigure network using NetworkManager (selecionado):**
+3. **`NetworkManager` Autoconfigure network using NetworkManager (selected):**
    Delegates network management to the `NetworkManager` daemon. This is the simplest and most flexible option for modern workstations, laptops, and virtual machines—especially those using Wi-Fi or switching between multiple wired and wireless networks. It integrates seamlessly with desktop tray applets in KDE Plasma and XFCE for easy network configuration.
 
 4. **`SLAAC` Use SLAAC to configure ethernet (IPv6 only):**
@@ -605,7 +605,7 @@ In specific situations is necessary inform the hostname. In my case I will skip 
 ![image](img/35-installation-dhcp-v4-v6-hostname.png)
 
 
-The last message in network configuration is abou loopback. The information is **default** and I recommend do not change this information, just select `<Yes>` option.
+The last message in network configuration is about loopback. The information is **default** and I recommend do not change this information, just select `<Yes>` option.
 
 ![image](img/36-installation-setup-loopback.png)
 
@@ -770,7 +770,7 @@ Once configuration is complete, the installer displays the **SETUP COMPLETE** pr
 
 ![image](img/47-installation-reboot-shell.png)
 
-Select the option `Reboot`. Ths system will be reboot.
+Select the option `Reboot`. The system will be reboot.
 
 
 
@@ -788,7 +788,7 @@ To set up a standard user account:
 ![image](img/48-adduser_part1.png)
 
 Let's pause briefly here. 
-When you get to the prompt to configure addional UNIX groups and your user must be able to use local peripherals such as printers, scanners, DVD drives etc, press the _UP arrow_ at this point. This will pre-fill the input buffer with the appropriate groups before you press _ENTER_.
+When you get to the prompt to configure additional UNIX groups and your user must be able to use local peripherals such as printers, scanners, DVD drives etc, press the _UP arrow_ at this point. This will pre-fill the input buffer with the appropriate groups before you press _ENTER_.
 
 If the user is going to access this computer only remotely, additional UNIX groups are usually not needed.
 
