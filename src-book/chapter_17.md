@@ -119,7 +119,7 @@ usr/bin/rustdoc
 This plain-text logging design makes package auditing extremely transparent and easy to query using standard text processing utilities like `grep` or `less`.
 
 
-### 17.2.3 Removing Packages (removepkg)
+### 17.2.2 Removing Packages (removepkg)
 
 Removing software is handled by removepkg. When invoked, removepkg checks the package database, deletes all files listed in the package log, and cleans up the package record.
 
@@ -161,7 +161,7 @@ darkstar:~# ls -l /var/log/removed_packages/rust-*
 -rw-r--r-- 1 root root  728867 out  7 21:49 /var/log/removed_packages/rust-1.99.0-x86_64-2-upgraded-2026-10-25,15:41:37
 ```
 
-### 17.2.4 Upgrading Packages (upgradepkg)
+### 17.2.3 Upgrading Packages (upgradepkg)
 
 To update software, use `upgradepkg`. The upgrade process performs two actions: it installs the new package version and subsequently cleans up any leftover files unique to the older release.
 
@@ -195,7 +195,7 @@ Package mariadb-12.3.3-x86_64-1 upgraded with new package ./mariadb-12.3.4-x86_6
 > Tip: - **--dry-run**: Instructs upgradepkg to display planned changes without modifying the filesystem.
 
 
-### 17.2.5 Creating Custom Packages (makepkg)
+### 17.2.4 Creating Custom Packages (makepkg)
 
 The makepkg utility generates a standard compressed Slackware .txz (or .tgz) package from a staged build directory containing software binaries, configuration files, and an install/ metadata folder (containing slack-desc and optional doinst.sh).
 
@@ -215,7 +215,7 @@ Key Flags:
 - -c n (--chown n): Preserves custom ownership settings instead of prompting to set all file ownerships to root:root.
 
 
-### 17.2.6 Extracting Package Archives Manually (explodepkg)
+### 17.2.5 Extracting Package Archives Manually (explodepkg)
 
 Unlike `installpkg` (which extracts files directly to `/` and modifies system logs), `explodepkg` extracts the complete contents of a Slackware package into the current working directory without modifying /var/log/packages/ or executing post-install scripts.
 

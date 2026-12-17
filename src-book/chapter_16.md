@@ -43,10 +43,10 @@ rtt min/avg/max/mdev = 4.387/9.346/19.156/6.936 ms
 
 | Flag | Description | Example|
 | ---- | ----------- | ------ |
-| -c <count> | Stops after sending a specified number of packets. | ping -c 4 www.slackware.com | 
-| -i <seconds> | Adjusts the time interval between packets (default is 1 second). | ping -i 0.5 www.slackware.com | 
-| -s <bytes> | Specifies the ICMP packet payload size (default is 56 bytes). | ping -s 1000 www.slackware.com | 
-| -W <seconds> | Sets the timeout waiting for a reply for each packet. | ping -W 2 www.slackware.com | 
+| -c **count** | Stops after sending a specified number of packets. | ping -c 4 www.slackware.com | 
+| -i **seconds** | Adjusts the time interval between packets (default is 1 second). | ping -i 0.5 www.slackware.com | 
+| -s **bytes** | Specifies the ICMP packet payload size (default is 56 bytes). | ping -s 1000 www.slackware.com | 
+| -W **seconds** | Sets the timeout waiting for a reply for each packet. | ping -W 2 www.slackware.com | 
 | -4 / -6 | Forces IPv4 or IPv6 resolution explicitly. | ping -6 www.slackware.com | 
 
 
@@ -95,8 +95,8 @@ traceroute to www.slackware.com (2.19.10.216), 30 hops max, 60 byte packets
 | -n | Disables reverse DNS lookups (displays numerical IP addresses only, speeding up output). | traceroute -n www.slackware.com | 
 | -I | Uses ICMP ECHO requests instead of default high-port UDP datagrams. | traceroute -I www.slackware.com | 
 | -T | Uses TCP SYN packets (useful for tracing paths through strict firewalls on port 80/443). | traceroute -T -p 80 www.slackware.com | 
-| -m <hops> | Sets the maximum hop limit (default is 30 hops). | traceroute -m 15 www.slackware.com | 
-| -w <seconds> | Sets the timeout duration waiting for a response (default is 5 seconds). | traceroute -w 2 www.slackware.com | 
+| -m **hops** | Sets the maximum hop limit (default is 30 hops). | traceroute -m 15 www.slackware.com | 
+| -w **seconds** | Sets the timeout duration waiting for a response (default is 5 seconds). | traceroute -w 2 www.slackware.com | 
 
 > **Handling Asterisks** (* * *): If a hop displays asterisks (* * *) instead of latency times, it indicates that the intermediate router dropped the probe or was configured to suppress ICMP Time Exceeded responses. This does not necessarily mean a network failure unless all subsequent hops also fail to respond.
 
@@ -212,12 +212,12 @@ If the change was planned, you must remove the old host key entry from `~/.ssh/k
 
 | Flag | Description | Example | 
 | ---- | ----------- | ------- | 
-| -p <port> | Specifies a non-standard SSH port (default is port 22). | ssh -p 2222 username@10.0.0.1 |
-| -i <identity_file> | Selects a specific private SSH key file for public-key authentication. | ssh -i ~/.ssh/id_ed25519 username@10.0.0.1 |
+| -p **port** | Specifies a non-standard SSH port (default is port 22). | ssh -p 2222 username@10.0.0.1 |
+| -i **identity_file** | Selects a specific private SSH key file for public-key authentication. | ssh -i ~/.ssh/id_ed25519 username@10.0.0.1 |
 | -X / -Y | Enables X11 forwarding, allowing remote graphical applications to render locally.  | ssh -X username@remote.host |
 | -v / -vvv | Enables verbose debugging mode, invaluable for troubleshooting connection failures. | 
 ssh -v username@10.0.0.1 |
-| -L <local>:<host>:<port> | Configures local port forwarding (SSH tunneling). | ssh -L 8080:localhost:80 user@remote.host |
+| -L **local**:**host**:**port** | Configures local port forwarding (SSH tunneling). | ssh -L 8080:localhost:80 user@remote.host |
 
 
 ### 16.1.5 `tcpdump` — Network Packet Analyzer
@@ -271,10 +271,10 @@ A standard IP packet output line in tcpdump contains several key components:
 | Flag | Description | Example | 
 | ---- | ----------- | ------- |
 | -D | Lists all available network interfaces on the machine. | tcpdump -D |
-| -i <interface> | Specifies the interface to monitor (use any for all interfaces). | tcpdump -i wlan0 |
+| -i **interface** | Specifies the interface to monitor (use any for all interfaces). | tcpdump -i wlan0 |
 | -n | Prevents DNS hostname resolution (shows numerical IP addresses). | tcpdump -n -i eth0 |
 | -nn | Prevents host and port name resolution (shows numerical IPs and port numbers). | tcpdump -nn -i eth0 |
-| -c <count> | Stops capturing after receiving the specified number of packets. | tcpdump -c 10 |
+| -c **count** | Stops capturing after receiving the specified number of packets. | tcpdump -c 10 |
 | -A | Prints packet payloads in readable ASCII text (great for debugging HTTP/plain text). | tcpdump -A -i eth0 port 80 |
 | -X | Prints packet payloads in both Hexadecimal and ASCII format. | tcpdump -X -i eth0 |
 | -v / -vv | Increases verbosity, displaying TTL, TOS, and IP header options. | tcpdump -v -i eth0 |
@@ -384,7 +384,7 @@ Nmap done: 1 IP address (1 host up) scanned in 22.86 seconds
 |-sT | Performs a full TCP connect scan (used when unprivileged). | nmap -sT 192.168.1.1 |
 |-sV | Interrogates open ports to determine service and software version details. | nmap -sV 192.168.1.50 |
 |-O | Enables remote Operating System detection (fingerprinting). | nmap -O 192.168.1.1 |
-|-p <ports> | Restricts the scan to specific ports or port ranges. | nmap -p 22,80,443,8000-8080 10.0.0.1 |
+|-p **ports** | Restricts the scan to specific ports or port ranges. | nmap -p 22,80,443,8000-8080 10.0.0.1 |
 |-A | Enables aggressive mode (combines OS detection, version scanning, and traceroute). | nmap -A 192.168.1.1 |
 
 
@@ -446,10 +446,10 @@ slackware.com descriptive text "v=spf1 ip4:64.57.102.36/29 -all"
 
 | Flag | Description | Example |
 | ---- | ----------- | ------- |
-| -t <type> | Specifies the DNS record type to query (A, AAAA, MX, NS, TXT, SOA, PTR, ANY). | host -t TXT slackware.com |
+| -t **type** | Specifies the DNS record type to query (A, AAAA, MX, NS, TXT, SOA, PTR, ANY). | host -t TXT slackware.com |
 | -a  | Verbose mode (displays all records, TTL values, and DNS header metadata; equivalent to host -v -t ANY). | host -a slackware.com |
 | -4 / -6 | Forces host to use IPv4 or IPv6 transport for querying name servers. | host -4 slackware.com |
-| -W <seconds> | Sets the timeout duration waiting for a reply from the DNS server. | host -W 3 slackware.com |
+| -W **seconds** | Sets the timeout duration waiting for a reply from the DNS server. | host -W 3 slackware.com |
 
 
 > **DNS Troubleshooting Tip**: If ping 64.57.102.34 succeeds but ping www.slackware.com fails, your TCP/IP network connection is functioning, but your DNS resolution is failing. Running host www.slackware.com will instantly confirm whether name resolution is working correctly.
@@ -621,8 +621,8 @@ slackware.com.
 | Flag / Option | Description | Example |
 | ------------- | ----------- | ------- |
 | @server | Directs the query to a specific DNS server instead of local system defaults. | dig @1.1.1.1 slackware.com |
-| -t <type> | Specifies the record type (A, AAAA, MX, NS, TXT, SOA, ANY). | dig slackware.com -t TXT |
-| -x <IP> | Performs a reverse DNS lookup for an IP address. | dig -x 64.57.102.34 |
+| -t **type** | Specifies the record type (A, AAAA, MX, NS, TXT, SOA, ANY). | dig slackware.com -t TXT |
+| -x **IP** | Performs a reverse DNS lookup for an IP address. | dig -x 64.57.102.34 |
 | +short | Prints only answer values, suppressing headers and metadata. | dig slackware.com +short |
 | +trace | Traces the full DNS delegation path starting from root servers. | dig slackware.com +trace |
 | +noall +answer | Suppresses all output sections except the ANSWER section. | dig slackware.com +noall +answer |
@@ -750,7 +750,7 @@ darkstar:~# curl -v https://www.slackware.com
 | -L | Follows HTTP Location: redirects automatically. | curl -I -L http://slackware.com |
 | -v | Enables verbose output, showing raw request/response headers and TLS data. | curl -v https://slackware.com |
 | -k | Bypasses SSL/TLS certificate verification (useful for self-signed cert testing). | curl -k https://192.168.1.1 |
-| -o <file> | Saves output to a specified local file instead of stdout. | curl -o page.html https://slackware.com |
+| -o **file** | Saves output to a specified local file instead of stdout. | curl -o page.html https://slackware.com |
 | -s | Silent mode (suppresses progress meters and error messages). | curl -s https://slackware.com |
 
 
@@ -892,7 +892,7 @@ darkstar:~# wget -c https://mirrors.slackware.com/slackware/slackware-iso/slackw
 wget can follow internal HTML hyperlinks to download entire directory trees or mirror remote sites locally:
 
 * -r: Enables recursive retrieval.
-* -l <depth>: Sets the maximum recursion depth (default is 5 levels).
+* -l **depth**: Sets the maximum recursion depth (default is 5 levels).
 * -np (no-parent): Prevents wget from ascending into parent directories above the specified URL.
 * -m (mirror): Enables infinite recursion, timestamp checking, and preserves remote permissions (ideal for site backups).
 
@@ -915,13 +915,13 @@ Output will be written to ‘wget-log’.
 | Flag | Description | Example |
 | ---- | ----------- | ------- |
 | -c | Resumes an interrupted file download. | wget -c https://.../image.iso |
-| -O <file> | Saves the downloaded content under a custom local filename. | wget -O my_changelog.txt https://.../ChangeLog.txt |
+| -O **file** | Saves the downloaded content under a custom local filename. | wget -O my_changelog.txt https://.../ChangeLog.txt |
 | -b | Runs the download process in the background. | wget -b https://.../bigfile.zip |
 | -r | Enables recursive downloading of linked subdirectories. | wget -r https://.../docs/ |
 | -np | Do not ascend to the parent directory when downloading recursively. | wget -r -np https://.../docs/ |
 | -m | Enables mirror mode (shortcut for -r -N -l inf --no-remove-listing). | wget -m ftp://ftp.slackware.com/ |
-| --limit-rate=<speed> | Limits bandwidth consumption (e.g., 500k or 2m). | wget --limit-rate=500k https://.../iso |
-| -i <file> | Downloads a list of URLs specified line-by-line in a text file. | wget -i download_list.txt |
+| --limit-rate=**speed** | Limits bandwidth consumption (e.g., 500k or 2m). | wget --limit-rate=500k https://.../iso |
+| -i **file** | Downloads a list of URLs specified line-by-line in a text file. | wget -i download_list.txt |
 
 
 
@@ -1163,12 +1163,12 @@ ftp> bye
 Once connected, you operate within the interactive ftp> shell prompt using specific internal commands:
 
 * **ls / dir**: Lists files and subdirectories in the remote working directory.
-* **cd <directory>**: Changes the active directory on the remote server.
-* **lcd <directory>**: Changes the local working directory on your machine.
+* **cd directory**: Changes the active directory on the remote server.
+* **lcd directory**: Changes the local working directory on your machine.
 * **bin / ascii**: Switches data transfer modes between binary (required for packages, compressed .txz archives, and images) and ASCII (for plain text files).
-* **get <file>**: Downloads a single file from the server to your local directory.
-* **put <file>**: Uploads a single file from your local system to the server.
-* **mget <pattern>**: Downloads multiple files using wildcards (e.g., mget *.txz).
+* **get file**: Downloads a single file from the server to your local directory.
+* **put file**: Uploads a single file from your local system to the server.
+* **mget pattern**: Downloads multiple files using wildcards (e.g., mget *.txz).
 * **passive**: Toggles Passive (PASV) mode on or off, essential for establishing data connections behind local NAT routers or strict firewalls.
 * **bye / quit**: Ends the FTP session and exits to your system shell.
 
@@ -1329,7 +1329,7 @@ darkstar:~# rsync -avP user@remote.example.com:/iso/slackware64-15.0-install-dvd
 | -n (--dry-run) | Performs a trial run without making any actual filesystem modifications (essential for testing --delete). | rsync -avn --delete src/ dst/ |
 | -c (checksum) | Forces file comparison by MD5/XXH checksum rather than relying on file size and timestamp. | rsync -avc src/ dst/ |
 | -u (update) | Skips files that are newer on the receiving end. | rsync -avu src/ dst/ |
-| -e <cmd> | Specifies the remote shell command to use for transport (e.g., ssh -p 2222). | rsync -av -e 'ssh -p 2222' src/ user@host:/dst/ |
+| -e **cmd** | Specifies the remote shell command to use for transport (e.g., ssh -p 2222). | rsync -av -e 'ssh -p 2222' src/ user@host:/dst/ |
 
 
 
