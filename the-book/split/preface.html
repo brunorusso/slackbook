@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Foreward</title>
+  <title>Foreword</title>
   <style>
     :root { --page-bg: #faf8f4; --panel-bg: #ffffff; --border: #d8d3c6; --text: #1f2933; --accent: #005a9c; --code-bg: #f3f4f6; }
     body { margin: 0; background: var(--page-bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.7; }
@@ -18,13 +18,26 @@
 </style>
 </head>
 <body>
-  <main><section id="preface" class="book-section"><h1 id="foreward">Foreward</h1>
+  <main><section id="preface" class="book-section"><h1 id="foreword">Foreword</h1>
 <h2 id="intended-audience">Intended Audience</h2>
 <h2 id="why-a-new-slackware-book">Why A New Slackware Book?</h2>
-<p>Slackware Linux may be one of the oldest surviving Linux distributions but it's still regularly updated and includes the latest releases of many of the most popular free software programs. While Slackware does aim to maintain its traditional UNIX roots and values, there is no escaping "progress". Subsystems change, window managers come and go and new ways are devised to manage the complexities of a modern operating system. While we do resist change for change's sake, it's inevitable that as things evolve documentation becomes stale — books are no exception.</p>
+<p>Slackware Linux is the oldest surviving commercial Linux distribution, yet it continues to evolve alongside modern hardware and software ecosystems. While Slackware preserves its traditional UNIX roots, simplicity, and upstream integrity, the landscape around it never stands still. Booting has moved from legacy MBR setups to UEFI and GRUB2; wireless networking, audio, and peripherals now rely on tools such as NetworkManager, PulseAudio, PipeWire, and BlueZ; and the community ecosystem has expanded to include SlackBuilds.org, Slackware Live Edition, ARM ports, and container workflows with Docker.</p>
+<p>Even when a distribution resists change for change's sake, documentation inevitably becomes stale when subsystems and practices shift. This 2027 revised edition brings <em>Slackware Linux Essentials</em> up to date, bridging Slackware's timeless core principles with the tools and workflows required on modern systems.</p>
 <h2 id="conventions-used-in-this-book">Conventions Used in this Book</h2>
-<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+<p>To make commands, configuration files, and keyboard interactions easy to distinguish from explanatory text, this book follows a consistent set of typographic conventions:</p>
+<ul>
+<li><strong>Shell Prompts (<code>$</code> vs. <code>#</code>):</strong> Terminal examples use <code>darkstar</code>, Slackware's default hostname. Commands intended to be run as a regular, unprivileged user are preceded by a dollar sign prompt (<code>darkstar:~$</code>), while commands that require administrative (<code>root</code>) privileges are preceded by a hash mark (<code>darkstar:~#</code> or <code>root@darkstar:~#</code>).</li>
+<li><strong>Manual Page References:</strong> Throughout the text, commands, system calls, and configuration files are often followed by a number in parentheses—such as <code>man (1)</code> or <code>nfsd (8)</code>. This number indicates the manual page section where the documentation resides (for example, <code>1</code> for user commands, <code>5</code> for file formats and protocols, and <code>8</code> for system administration). You can view a specific section by running <code>man &lt;section&gt; &lt;topic&gt;</code>.</li>
+<li><strong>Commands, Paths, and Code Blocks:</strong> Inline commands, flags, filenames, and directory paths (such as <code>ls -l</code>, <code>/etc/fstab</code>, or <code>/etc/rc.d/</code>) are formatted in monospace text. Multi-line terminal sessions, command outputs, and configuration file excerpts appear in dedicated code blocks.</li>
+<li><strong>Keyboard Shortcuts:</strong> Keystrokes and key combinations are highlighted as key labels (for example, <kbd>Enter</kbd>, <kbd>Esc</kbd>, <kbd>TAB</kbd>, or <kbd>Ctrl</kbd>+<kbd>Z</kbd>). In chapters covering GNU Emacs, standard Emacs notation is also used: <code>C-</code> denotes the <kbd>Ctrl</kbd> key (e.g., <code>C-x C-s</code>) and <code>M-</code> denotes the <kbd>Meta</kbd> key (mapped to <kbd>Alt</kbd> on modern keyboards, e.g., <code>M-x</code>).</li>
+<li><strong>Notes, Tips, and Warnings:</strong> Important caveats, system impacts, and helpful shortcuts are highlighted with bold labels such as <strong>Note:</strong>, <strong>Tip:</strong>, <strong>Important:</strong>, or <strong>CAUTION:</strong>.</li>
+</ul>
 <h2 id="acknowledgements">Acknowledgements</h2>
-<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></section><nav class="chapter-nav" aria-label="Chapter navigation"><a href="cover.html">&larr; Previous</a><a href="index.html">Main Menu</a><a href="chapter_01.html">Next &rarr;</a></nav></main>
+<p>This 2027 revised edition of <em>Slackware Linux Essentials</em> would not exist without the foundational work of the original authors—<strong>Alan Hicks</strong>, <strong>Chris Lumens</strong>, <strong>David Cantrell</strong>, and <strong>Logan Johnson</strong>. Their clarity, technical rigor, and dedication created the definitive guide that introduced generations of users to Slackware and UNIX-like administration.</p>
+<p>Special thanks go to <strong>Patrick Volkerding</strong>, the founder and maintainer of Slackware Linux, whose commitment to simplicity, stability, and upstream integrity has kept the distribution true to its roots since its beginnings in 1992 and first release in 1993.</p>
+<p>We also gratefully acknowledge the wider Slackware community and the maintainers of essential ecosystem projects covered in these pages—including the <strong>SlackBuilds.org</strong> team, <strong>Eric Hameleers (AlienBOB)</strong> for <em>Slackware Live Edition</em> (<code>liveslak</code>), and the <strong>Slackware ARM</strong> contributors—as well as the countless upstream developers of the Linux kernel, GNU tools, X.Org, KDE Plasma, XFCE, and the free software projects that make Slackware possible.</p>
+<p>Finally, thank you to every reader, system administrator, and contributor who provided feedback, tested procedures, and helped keep this documentation accurate for modern Slackware systems.</p>
+<p>— <em>Bruno Tadeu Russo (brunorusso), Revision Editor</em>
+— <em>Eric Hameleers (AlienBob), Revision Editor</em></p></section><nav class="chapter-nav" aria-label="Chapter navigation"><a href="cover.html">&larr; Previous</a><a href="index.html">Main Menu</a><a href="chapter_01.html">Next &rarr;</a></nav></main>
 </body>
 </html>

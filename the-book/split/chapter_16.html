@@ -56,22 +56,22 @@ rtt min/avg/max/mdev = 4.387/9.346/19.156/6.936 ms
 </thead>
 <tbody>
 <tr>
-<td>-c <count></td>
+<td>-c <strong>count</strong></td>
 <td>Stops after sending a specified number of packets.</td>
 <td>ping -c 4 www.slackware.com</td>
 </tr>
 <tr>
-<td>-i <seconds></td>
+<td>-i <strong>seconds</strong></td>
 <td>Adjusts the time interval between packets (default is 1 second).</td>
 <td>ping -i 0.5 www.slackware.com</td>
 </tr>
 <tr>
-<td>-s <bytes></td>
+<td>-s <strong>bytes</strong></td>
 <td>Specifies the ICMP packet payload size (default is 56 bytes).</td>
 <td>ping -s 1000 www.slackware.com</td>
 </tr>
 <tr>
-<td>-W <seconds></td>
+<td>-W <strong>seconds</strong></td>
 <td>Sets the timeout waiting for a reply for each packet.</td>
 <td>ping -W 2 www.slackware.com</td>
 </tr>
@@ -136,12 +136,12 @@ traceroute to www.slackware.com (2.19.10.216), 30 hops max, 60 byte packets
 <td>traceroute -T -p 80 www.slackware.com</td>
 </tr>
 <tr>
-<td>-m <hops></td>
+<td>-m <strong>hops</strong></td>
 <td>Sets the maximum hop limit (default is 30 hops).</td>
 <td>traceroute -m 15 www.slackware.com</td>
 </tr>
 <tr>
-<td>-w <seconds></td>
+<td>-w <strong>seconds</strong></td>
 <td>Sets the timeout duration waiting for a response (default is 5 seconds).</td>
 <td>traceroute -w 2 www.slackware.com</td>
 </tr>
@@ -232,12 +232,12 @@ Someone could be eavesdropping on you right now (man-in-the-middle attack)!
 </thead>
 <tbody>
 <tr>
-<td>-p <port></td>
+<td>-p <strong>port</strong></td>
 <td>Specifies a non-standard SSH port (default is port 22).</td>
 <td>ssh -p 2222 username@10.0.0.1</td>
 </tr>
 <tr>
-<td>-i <identity_file></td>
+<td>-i <strong>identity_file</strong></td>
 <td>Selects a specific private SSH key file for public-key authentication.</td>
 <td>ssh -i ~/.ssh/id_ed25519 username@10.0.0.1</td>
 </tr>
@@ -257,7 +257,7 @@ Someone could be eavesdropping on you right now (man-in-the-middle attack)!
 <td></td>
 </tr>
 <tr>
-<td>-L <local>:<host>:<port></td>
+<td>-L <strong>local</strong>:<strong>host</strong>:<strong>port</strong></td>
 <td>Configures local port forwarding (SSH tunneling).</td>
 <td>ssh -L 8080:localhost:80 user@remote.host</td>
 </tr>
@@ -313,7 +313,7 @@ listening on wlan0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
 <td>tcpdump -D</td>
 </tr>
 <tr>
-<td>-i <interface></td>
+<td>-i <strong>interface</strong></td>
 <td>Specifies the interface to monitor (use any for all interfaces).</td>
 <td>tcpdump -i wlan0</td>
 </tr>
@@ -328,7 +328,7 @@ listening on wlan0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
 <td>tcpdump -nn -i eth0</td>
 </tr>
 <tr>
-<td>-c <count></td>
+<td>-c <strong>count</strong></td>
 <td>Stops capturing after receiving the specified number of packets.</td>
 <td>tcpdump -c 10</td>
 </tr>
@@ -464,7 +464,7 @@ Nmap done: 1 IP address (1 host up) scanned in 22.86 seconds
 <td>nmap -O 192.168.1.1</td>
 </tr>
 <tr>
-<td>-p <ports></td>
+<td>-p <strong>ports</strong></td>
 <td>Restricts the scan to specific ports or port ranges.</td>
 <td>nmap -p 22,80,443,8000-8080 10.0.0.1</td>
 </tr>
@@ -524,7 +524,7 @@ slackware.com descriptive text &quot;v=spf1 ip4:64.57.102.36/29 -all&quot;
 </thead>
 <tbody>
 <tr>
-<td>-t <type></td>
+<td>-t <strong>type</strong></td>
 <td>Specifies the DNS record type to query (A, AAAA, MX, NS, TXT, SOA, PTR, ANY).</td>
 <td>host -t TXT slackware.com</td>
 </tr>
@@ -539,7 +539,7 @@ slackware.com descriptive text &quot;v=spf1 ip4:64.57.102.36/29 -all&quot;
 <td>host -4 slackware.com</td>
 </tr>
 <tr>
-<td>-W <seconds></td>
+<td>-W <strong>seconds</strong></td>
 <td>Sets the timeout duration waiting for a reply from the DNS server.</td>
 <td>host -W 3 slackware.com</td>
 </tr>
@@ -703,12 +703,12 @@ slackware.com.
 <td>dig @1.1.1.1 slackware.com</td>
 </tr>
 <tr>
-<td>-t <type></td>
+<td>-t <strong>type</strong></td>
 <td>Specifies the record type (A, AAAA, MX, NS, TXT, SOA, ANY).</td>
 <td>dig slackware.com -t TXT</td>
 </tr>
 <tr>
-<td>-x <IP></td>
+<td>-x <strong>IP</strong></td>
 <td>Performs a reverse DNS lookup for an IP address.</td>
 <td>dig -x 64.57.102.34</td>
 </tr>
@@ -861,7 +861,7 @@ Connection: keep-alive
 <td>curl -k https://192.168.1.1</td>
 </tr>
 <tr>
-<td>-o <file></td>
+<td>-o <strong>file</strong></td>
 <td>Saves output to a specified local file instead of stdout.</td>
 <td>curl -o page.html https://slackware.com</td>
 </tr>
@@ -969,7 +969,7 @@ ChangeLog.txt               100%[=============================&gt;]   2,20M   19
 <p>wget can follow internal HTML hyperlinks to download entire directory trees or mirror remote sites locally:</p>
 <ul>
 <li>-r: Enables recursive retrieval.</li>
-<li>-l <depth>: Sets the maximum recursion depth (default is 5 levels).</li>
+<li>-l <strong>depth</strong>: Sets the maximum recursion depth (default is 5 levels).</li>
 <li>-np (no-parent): Prevents wget from ascending into parent directories above the specified URL.</li>
 <li>-m (mirror): Enables infinite recursion, timestamp checking, and preserves remote permissions (ideal for site backups).</li>
 </ul>
@@ -999,7 +999,7 @@ Output will be written to ‘wget-log’.
 <td>wget -c https://.../image.iso</td>
 </tr>
 <tr>
-<td>-O <file></td>
+<td>-O <strong>file</strong></td>
 <td>Saves the downloaded content under a custom local filename.</td>
 <td>wget -O my_changelog.txt https://.../ChangeLog.txt</td>
 </tr>
@@ -1024,12 +1024,12 @@ Output will be written to ‘wget-log’.
 <td>wget -m ftp://ftp.slackware.com/</td>
 </tr>
 <tr>
-<td>--limit-rate=<speed></td>
+<td>--limit-rate=<strong>speed</strong></td>
 <td>Limits bandwidth consumption (e.g., 500k or 2m).</td>
 <td>wget --limit-rate=500k https://.../iso</td>
 </tr>
 <tr>
-<td>-i <file></td>
+<td>-i <strong>file</strong></td>
 <td>Downloads a list of URLs specified line-by-line in a text file.</td>
 <td>wget -i download_list.txt</td>
 </tr>
@@ -1233,12 +1233,12 @@ ftp&gt; bye
 <p>Once connected, you operate within the interactive ftp&gt; shell prompt using specific internal commands:</p>
 <ul>
 <li><strong>ls / dir</strong>: Lists files and subdirectories in the remote working directory.</li>
-<li><strong>cd <directory></strong>: Changes the active directory on the remote server.</li>
-<li><strong>lcd <directory></strong>: Changes the local working directory on your machine.</li>
+<li><strong>cd directory</strong>: Changes the active directory on the remote server.</li>
+<li><strong>lcd directory</strong>: Changes the local working directory on your machine.</li>
 <li><strong>bin / ascii</strong>: Switches data transfer modes between binary (required for packages, compressed .txz archives, and images) and ASCII (for plain text files).</li>
-<li><strong>get <file></strong>: Downloads a single file from the server to your local directory.</li>
-<li><strong>put <file></strong>: Uploads a single file from your local system to the server.</li>
-<li><strong>mget <pattern></strong>: Downloads multiple files using wildcards (e.g., mget *.txz).</li>
+<li><strong>get file</strong>: Downloads a single file from the server to your local directory.</li>
+<li><strong>put file</strong>: Uploads a single file from your local system to the server.</li>
+<li><strong>mget pattern</strong>: Downloads multiple files using wildcards (e.g., mget *.txz).</li>
 <li><strong>passive</strong>: Toggles Passive (PASV) mode on or off, essential for establishing data connections behind local NAT routers or strict firewalls.</li>
 <li><strong>bye / quit</strong>: Ends the FTP session and exits to your system shell.</li>
 </ul>
@@ -1410,7 +1410,7 @@ The -P flag combines --progress (displays real-time speed and ETA) and --partial
 <td>rsync -avu src/ dst/</td>
 </tr>
 <tr>
-<td>-e <cmd></td>
+<td>-e <strong>cmd</strong></td>
 <td>Specifies the remote shell command to use for transport (e.g., ssh -p 2222).</td>
 <td>rsync -av -e 'ssh -p 2222' src/ user@host:/dst/</td>
 </tr>
