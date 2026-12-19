@@ -1,6 +1,9 @@
-# Foreward
+# Foreword
 
 ## Intended Audience
+
+
+
 
 ## Why A New Slackware Book?
 

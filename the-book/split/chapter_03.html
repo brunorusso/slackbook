@@ -64,7 +64,7 @@ done
 </code></pre>
 <blockquote>
 <p><strong>Note - Automated Initrd Updates during Kernel Upgrades:</strong>
-One major quality-of-life improvement in modern Slackware management is that this process runs automatically during kernel updates. When upgrading kernel packages (e.g., via slackpkg upgrade-all or upgradepkg), package post-installation scripts automatically execute geninitrd. It detects the newly installed kernel version, builds the matching /boot/initrd-<version>.img, updates the primary /boot/initrd.gz symbolic link, removes orphaned initrd files, and invokes bootloader updates (such as update-grub or ELILO file synchronization). As a result, routine system updates remain seamless without requiring manual initrd reconstruction.</p>
+One major quality-of-life improvement in modern Slackware management is that this process runs automatically during kernel updates. When upgrading kernel packages (e.g., via slackpkg upgrade-all or upgradepkg), package post-installation scripts automatically execute geninitrd. It detects the newly installed kernel version, builds the matching /boot/initrd-<version>.img (<version> is the number of kernel version), updates the primary /boot/initrd.gz symbolic link, removes orphaned initrd files, and invokes bootloader updates (such as update-grub or ELILO file synchronization). As a result, routine system updates remain seamless without requiring manual initrd reconstruction.</p>
 </blockquote>
 <h2 id="32-bootloader-management-elilo-lilo-and-grub">3.2 Bootloader Management: ELILO, LILO, and GRUB</h2>
 <p>Slackware supports three main bootloaders depending on your motherboard architecture (UEFI vs. Legacy BIOS) and user preference: <strong>ELILO</strong>, <strong>LILO</strong>, and <strong>GRUB</strong>.</p>

@@ -201,9 +201,9 @@ darkstar:~\$ pr -h "Quarterly Report" -l 60 document.txt | lpr
 
 | Flag | Description | Example |
 | ---- | ----------- | ------- |
-| -h <header> | Replaces the default header filename with a custom title string. | pr -h "System Log" log.txt |
-| -l <lines> | Sets the page length in lines (default is 66 lines per page). | pr -l 60 document.txt |
-| -w <width> | Sets the page width in columns (default is 72 columns). | pr -w 80 document.txt |
+| -h **header** | Replaces the default header filename with a custom title string. | pr -h "System Log" log.txt |
+| -l **lines** | Sets the page length in lines (default is 66 lines per page). | pr -l 60 document.txt |
+| -w **width** | Sets the page width in columns (default is 72 columns). | pr -w 80 document.txt |
 | -d | Double-spaces the text output. | pr -d document.txt |
 | -n | Prepends line numbers to each line of formatted text. | pr -n document.txt |
 | -m | Formats and prints multiple files side-by-side in parallel columns. | pr -m file1.txt file2.txt |

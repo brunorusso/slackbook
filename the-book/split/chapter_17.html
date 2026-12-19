@@ -107,7 +107,7 @@ usr/bin/rustdoc
 ... a lot of many lines...
 </code></pre>
 <p>This plain-text logging design makes package auditing extremely transparent and easy to query using standard text processing utilities like <code>grep</code> or <code>less</code>.</p>
-<h3 id="1723-removing-packages-removepkg">17.2.3 Removing Packages (removepkg)</h3>
+<h3 id="1722-removing-packages-removepkg">17.2.2 Removing Packages (removepkg)</h3>
 <p>Removing software is handled by removepkg. When invoked, removepkg checks the package database, deletes all files listed in the package log, and cleans up the package record.</p>
 <pre><code class="language-bash">darkstar:~# removepkg rust-1.100.0-x86_64-1
 Removing package: rust-1.100.0-x86_64-1
@@ -141,7 +141,7 @@ Removing package: rust-1.100.0-x86_64-1
 -rw-r--r-- 1 root root  728949 out  3 11:05 /var/log/removed_packages/rust-1.99.0-x86_64-1-upgraded-2026-10-07,21:49:13
 -rw-r--r-- 1 root root  728867 out  7 21:49 /var/log/removed_packages/rust-1.99.0-x86_64-2-upgraded-2026-10-25,15:41:37
 </code></pre>
-<h3 id="1724-upgrading-packages-upgradepkg">17.2.4 Upgrading Packages (upgradepkg)</h3>
+<h3 id="1723-upgrading-packages-upgradepkg">17.2.3 Upgrading Packages (upgradepkg)</h3>
 <p>To update software, use <code>upgradepkg</code>. The upgrade process performs two actions: it installs the new package version and subsequently cleans up any leftover files unique to the older release.</p>
 <pre><code class="language-bash">darkstar:~# upgradepkg mariadb-12.3.4-x86_64-1.txz 
 
@@ -170,7 +170,7 @@ Package mariadb-12.3.3-x86_64-1 upgraded with new package ./mariadb-12.3.4-x86_6
 <p><strong>Note</strong>: upgradepkg does not enforce version order; it can also be used to downgrade a package to a lower version number if needed.</p>
 <p>Tip: - <strong>--dry-run</strong>: Instructs upgradepkg to display planned changes without modifying the filesystem.</p>
 </blockquote>
-<h3 id="1725-creating-custom-packages-makepkg">17.2.5 Creating Custom Packages (makepkg)</h3>
+<h3 id="1724-creating-custom-packages-makepkg">17.2.4 Creating Custom Packages (makepkg)</h3>
 <p>The makepkg utility generates a standard compressed Slackware .txz (or .tgz) package from a staged build directory containing software binaries, configuration files, and an install/ metadata folder (containing slack-desc and optional doinst.sh).</p>
 <pre><code class="language-bash">darkstar:/tmp/build-foo# makepkg -l y -c n /tmp/foo-1.0-x86_64-1.txz
 </code></pre>
@@ -185,7 +185,7 @@ Package mariadb-12.3.3-x86_64-1 upgraded with new package ./mariadb-12.3.4-x86_6
 <li>-l y (--linkadd y): Automatically converts symbolic links in the build root into dynamic installation scripts inside doinst.sh.</li>
 <li>-c n (--chown n): Preserves custom ownership settings instead of prompting to set all file ownerships to root:root.</li>
 </ul>
-<h3 id="1726-extracting-package-archives-manually-explodepkg">17.2.6 Extracting Package Archives Manually (explodepkg)</h3>
+<h3 id="1725-extracting-package-archives-manually-explodepkg">17.2.5 Extracting Package Archives Manually (explodepkg)</h3>
 <p>Unlike <code>installpkg</code> (which extracts files directly to <code>/</code> and modifies system logs), <code>explodepkg</code> extracts the complete contents of a Slackware package into the current working directory without modifying /var/log/packages/ or executing post-install scripts.</p>
 <pre><code class="language-bash">darkstar:/tmp/sandbox# # explodepkg htop-3.5.3-x86_64-2.txz 
 Exploding package: 'htop-3.5.3-x86_64-2.txz' into current directory:

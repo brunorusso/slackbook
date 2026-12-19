@@ -146,7 +146,7 @@ Slackware Linux officially ships with two primary desktop environments, allowing
 
 ### 7.5.1 KDE Plasma
 
-**KDE Plasma** is the flaghip, full-featured desktop environment included with Slackware. It provides a polished, modern interface reminiscent of traditional desktop layouts, combined with extensive customization options, desktop widgets, and integrated core applications (such as Dolphin for file management and Konsole for terminal access).
+**KDE Plasma** is the flagship, full-featured desktop environment included with Slackware. It provides a polished, modern interface reminiscent of traditional desktop layouts, combined with extensive customization options, desktop widgets, and integrated core applications (such as Dolphin for file management and Konsole for terminal access).
 
 ![image](img/kde.png)
 

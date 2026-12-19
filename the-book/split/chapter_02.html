@@ -245,7 +245,7 @@ After choosing a layout from the list, the installer allows you to type test cha
 Unless you are installing on very old physical media, performing a quick format without a full surface scan is usually sufficient and significantly faster—especially on modern SSDs and virtual disks.</p>
 </blockquote>
 <p><img alt="image" src="img/12-installation-swap-bad-blocks.png"></p>
-<p>After Swap configured the message will be displeyed</p>
+<p>After Swap configured the message will be displayed</p>
 <p><img alt="image" src="img/13-installation-swap-ok.png"></p>
 <h3 id="244-target">2.4.4 Target</h3>
 <p>Our next step is selecting our root partition (<code>/</code>) and defining any additional partitions Slackware should utilize. </p>
@@ -264,7 +264,7 @@ If you are installing in UEFI mode, after setting up your root partition, the in
 </blockquote>
 <p><img alt="image" src="img/16-installation-filesystem-boot-disk.png"></p>
 <p><img alt="image" src="img/17-installation-filesystem-boot-finish.png"></p>
-<h3 id="245-245-source">2.4.5 2.4.5 Source</h3>
+<h3 id="245-source">2.4.5 Source</h3>
 <p>In the <strong>SOURCE</strong> selection step, you specify where the installer can find the official Slackware package repository. </p>
 <p>Slackware provides remarkable flexibility for package retrieval, supporting local physical media, auxiliary storage partitions, and a full suite of network installation protocols.</p>
 <p><img alt="image" src="img/18-installation-select-source-slackware.png"></p>
@@ -467,7 +467,7 @@ Some network providers or enterprise DHCP servers require clients to submit a sp
 </blockquote>
 <ol start="3">
 <li>
-<p><strong><code>NetworkManager</code> Autoconfigure network using NetworkManager (selecionado):</strong>
+<p><strong><code>NetworkManager</code> Autoconfigure network using NetworkManager (selected):</strong>
    Delegates network management to the <code>NetworkManager</code> daemon. This is the simplest and most flexible option for modern workstations, laptops, and virtual machines—especially those using Wi-Fi or switching between multiple wired and wireless networks. It integrates seamlessly with desktop tray applets in KDE Plasma and XFCE for easy network configuration.</p>
 </li>
 <li>
@@ -490,7 +490,7 @@ Some network providers or enterprise DHCP servers require clients to submit a sp
 </ul>
 <p>In specific situations is necessary inform the hostname. In my case I will skip this section</p>
 <p><img alt="image" src="img/35-installation-dhcp-v4-v6-hostname.png"></p>
-<p>The last message in network configuration is abou loopback. The information is <strong>default</strong> and I recommend do not change this information, just select <code>&lt;Yes&gt;</code> option.</p>
+<p>The last message in network configuration is about loopback. The information is <strong>default</strong> and I recommend do not change this information, just select <code>&lt;Yes&gt;</code> option.</p>
 <p><img alt="image" src="img/36-installation-setup-loopback.png"></p>
 <p>So, you complete network configuration!</p>
 <p><img alt="image" src="img/37-installation-network-finish.png"></p>
@@ -602,7 +602,7 @@ Selecting <strong><code>vim</code></strong> ensures that standard command-line u
 <li>Select the last option <strong>EXIT</strong>. You see a message to remove the installation disk, press <code>enter</code>.</li>
 </ol>
 <p><img alt="image" src="img/47-installation-reboot-shell.png"></p>
-<p>Select the option <code>Reboot</code>. Ths system will be reboot.</p>
+<p>Select the option <code>Reboot</code>. The system will be reboot.</p>
 <h2 id="25-first-login-and-creating-a-normal-user-account">2.5. First Login and Creating a Normal User Account</h2>
 <p>When your computer finishes booting and presents the local console login prompt, the very first task you should perform is creating a regular, unprivileged user account.</p>
 <p>By default, the only user account present on a fresh Slackware installation is <strong><code>root</code></strong>. Operating your computer daily as <code>root</code> is dangerous, as the superuser account has unrestricted access to alter or delete system files without confirmation.</p>
@@ -611,6 +611,12 @@ Selecting <strong><code>vim</code></strong> ensures that standard command-line u
 <li>Log in at the terminal prompt as <strong><code>root</code></strong> using the password created at the end of the installation process.</li>
 <li>Run the interactive <strong><code>adduser</code></strong> command:</li>
 </ol>
+<p><img alt="image" src="img/48-adduser_part1.png"></p>
+<p>Let's pause briefly here. 
+When you get to the prompt to configure additional UNIX groups and your user must be able to use local peripherals such as printers, scanners, DVD drives etc, press the <em>UP arrow</em> at this point. This will pre-fill the input buffer with the appropriate groups before you press <em>ENTER</em>.</p>
+<p>If the user is going to access this computer only remotely, additional UNIX groups are usually not needed.</p>
+<p>Continuing the user creation:</p>
+<p><img alt="image" src="img/49-adduser_part2.png"></p>
 <blockquote>
 <p>Security Tip:
 For detailed instructions on managing user permissions, password policies, and group memberships, see Chapter 9 ("Users and Groups").</p>

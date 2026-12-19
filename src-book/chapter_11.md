@@ -31,7 +31,7 @@ Below is a breakdown of the standard directories found on virtually all Slackwar
 | **`/run`** | Volatile runtime data describing system state since the last boot (`tmpfs`) |
 | **`/sbin`** | Minimal set of system or superuser binaries |
 | **`/srv`** | Site-specific data such as web pages served by this system |
-| **`/sys`** | Special kernel implimentation details |
+| **`/sys`** | Special kernel implementation details |
 | **`/tmp`** | Directory reserved for temporary files for all users |
 | **`/usr`** | All non-essential programs, libraries, and shared files |
 | **`/var`** | Regularly changing data such as log files |
@@ -110,7 +110,7 @@ In Slackware Linux, `iso9660` plays a crucial role: the official installation me
 
 
 
-## 11.3 Other suportted filesystems
+## 11.3 Other supported filesystems
 
 In addition to the primary filesystems configured during installation, Slackware Linux supports a wide variety of additional filesystems through kernel drivers and user-space tools. Below is a breakdown of these filesystems and their primary use cases:
 

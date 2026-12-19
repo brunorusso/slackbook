@@ -64,7 +64,7 @@ done
 
 
 > **Note - Automated Initrd Updates during Kernel Upgrades:**
-> One major quality-of-life improvement in modern Slackware management is that this process runs automatically during kernel updates. When upgrading kernel packages (e.g., via slackpkg upgrade-all or upgradepkg), package post-installation scripts automatically execute geninitrd. It detects the newly installed kernel version, builds the matching /boot/initrd-<version>.img, updates the primary /boot/initrd.gz symbolic link, removes orphaned initrd files, and invokes bootloader updates (such as update-grub or ELILO file synchronization). As a result, routine system updates remain seamless without requiring manual initrd reconstruction.
+> One major quality-of-life improvement in modern Slackware management is that this process runs automatically during kernel updates. When upgrading kernel packages (e.g., via slackpkg upgrade-all or upgradepkg), package post-installation scripts automatically execute geninitrd. It detects the newly installed kernel version, builds the matching /boot/initrd-<version>.img (<version> is the number of kernel version), updates the primary /boot/initrd.gz symbolic link, removes orphaned initrd files, and invokes bootloader updates (such as update-grub or ELILO file synchronization). As a result, routine system updates remain seamless without requiring manual initrd reconstruction.
 
 
 

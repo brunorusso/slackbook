@@ -125,7 +125,7 @@ When booting into a graphical desktop (Runlevel 4), NetworkManager seamlessly in
 > Connections configured through nmtui, nmcli, or graphical applets are automatically saved as persistent network profiles under /etc/NetworkManager/system-connections/. NetworkManager will automatically reconnect to known networks whenever they are within radio range.
 
 
-## 15.2 NetworkManager & Modern Encryption (WPA2/WPA3)
+## 15.3 NetworkManager & Modern Encryption (WPA2/WPA3)
 
 In the early days of wireless networking, access points used basic protocols like WEP (Wired Equivalent Protection). However, due to severe security flaws in WEP, modern Wi-Fi networks exclusively use robust encryption standards such as **WPA2** and **WPA3**.
 
