@@ -3,7 +3,8 @@
 ![image](img/slackware_logo.png)
 
 ### Revised & Updated Edition
-**Author & Revision Editor:** Bruno Tadeu Russo (brunorusso) and Eric Hameleers (AlienBob)
+**Author & Revision Editor:** Bruno Tadeu Russo (brunorusso), Eric Hameleers (AlienBob), Ioannis Anagnostakis (rizitis)
+
 
 
 ### Original Authors (Honorable Mention)
