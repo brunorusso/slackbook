@@ -31,4 +31,4 @@ title: "The Slack Book"
 - [Chapter 24](chapter_24.md)
 - [Chapter 25](chapter_25.md)
 - [Chapter 26](chapter_26.md)
-- [Appendix: Emacspeak](appendix_emacspeak.md)
+- [Glossary](glossary.md)
