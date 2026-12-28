@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Technical Glossary of Slackware Linux</title>
+  <style>
+    :root { --page-bg: #faf8f4; --panel-bg: #ffffff; --border: #d8d3c6; --text: #1f2933; --accent: #005a9c; --code-bg: #f3f4f6; }
+    body { margin: 0; background: var(--page-bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.7; }
+    main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .book-section, .book-menu { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem 1.5rem 2rem; }
+    .book-section img { max-width: 100%; height: auto; display: block; margin: 1rem auto; }
+    .book-section pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid var(--border); padding: 0.55rem; }
+    .chapter-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+    .chapter-nav a { color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 0.9rem; }
+    .chapter-nav a:hover { background: #eef6fb; }
+</style>
+</head>
+<body>
+  <main><section id="glossary" class="book-section"><h1 id="technical-glossary-of-slackware-linux">Technical Glossary of Slackware Linux</h1>
+<p>This glossary gathers the technical terms presented in the chapters of this book. References indicate the chapters in which each concept or tool is discussed.</p>
+<h2 id="a">A</h2>
+<ul>
+<li><strong>A2DP</strong> — Bluetooth profile for high-quality stereo audio transmission. <strong>Chapter 26.</strong></li>
+<li><strong>adduser</strong> — Slackware's interactive tool for creating user accounts. <strong>Chapter 9.</strong></li>
+<li><strong>ALSA</strong> — Advanced Linux Sound Architecture, providing access to audio devices and controllers. <strong>Chapter 25.</strong></li>
+<li><strong>alpine</strong> — Interactive, menu-driven text-mode email client. <strong>Chapter 16.</strong></li>
+<li><strong>amixer</strong> — Command-line utility for controlling ALSA volumes and mixer settings. <strong>Chapter 25.</strong></li>
+<li><strong>alsamixer</strong> — Text-based graphical mixer for adjusting ALSA volumes and controls. <strong>Chapter 25.</strong></li>
+<li><strong>alsactl</strong> — Utility for saving and restoring ALSA configuration state. <strong>Chapter 25.</strong></li>
+<li><strong>ARM</strong> — Processor architecture used by the Slackware ARM edition. <strong>Chapter 22.</strong></li>
+<li><strong>special file</strong> — A filesystem entry used to represent devices, pipes, sockets, or other special objects. <strong>Chapters 4 and 11.</strong></li>
+<li><strong>configuration file</strong> — A file under <code>/etc</code> or another directory that defines the behavior of a system component. <strong>Chapters 2, 9, 11, and 24.</strong></li>
+<li><strong>at</strong> — Utility for scheduling a one-time task at a specific time. <strong>Chapter 6.</strong></li>
+</ul>
+<h2 id="b">B</h2>
+<ul>
+<li><strong>BIOS</strong> — Legacy firmware used to initialize hardware and load a boot manager. <strong>Chapters 2, 3, and 20.</strong></li>
+<li><strong>shared library</strong> — Executable code loaded by multiple programs at runtime, usually with a <code>.so</code> extension. <strong>Chapter 19.</strong></li>
+<li><strong>BIND</strong> — Suite of DNS tools commonly used on Unix and Linux systems. <strong>Chapter 24.</strong></li>
+<li><strong>sticky bit</strong> — Special permission that prevents users from removing files owned by others in shared directories. <strong>Chapter 10.</strong></li>
+<li><strong>Blackbox</strong> — Lightweight window manager included with Slackware. <strong>Chapter 7.</strong></li>
+<li><strong>BlueZ</strong> — Linux Bluetooth protocol stack implementation. <strong>Chapter 26.</strong></li>
+<li><strong>bluetoothctl</strong> — Interactive BlueZ interface for enabling, discovering, pairing, and connecting Bluetooth devices. <strong>Chapter 26.</strong></li>
+<li><strong>btrfs</strong> — Modern filesystem based on subvolumes, snapshots, and advanced storage features. <strong>Chapter 11.</strong></li>
+<li><strong>btop</strong> — Interactive monitor for processes, CPU, memory, and devices. <strong>Chapter 6.</strong></li>
+<li><strong>bzip2</strong> — Compression utility based on the Burrows-Wheeler algorithm. <strong>Chapter 4.</strong></li>
+<li><strong>bootloader</strong> — Program responsible for loading the kernel and starting the operating system. <strong>Chapter 3.</strong></li>
+</ul>
+<h2 id="c">C</h2>
+<ul>
+<li><strong>cat</strong> — Command used to display or concatenate file contents. <strong>Chapters 4 and 5.</strong></li>
+<li><strong>chfn</strong> — Utility for changing personal information associated with an account. <strong>Chapter 9.</strong></li>
+<li><strong>chgrp</strong> — Command used to change the owner group of files and directories. <strong>Chapter 10.</strong></li>
+<li><strong>chmod</strong> — Command used to change read, write, and execute permissions. <strong>Chapter 10.</strong></li>
+<li><strong>octal chmod</strong> — Numeric representation of permissions using digits from 0 to 7. <strong>Chapter 10.</strong></li>
+<li><strong>symbolic chmod</strong> — Permission syntax based on letters such as <code>u</code>, <code>g</code>, <code>o</code>, and <code>a</code>. <strong>Chapter 10.</strong></li>
+<li><strong>chown</strong> — Command used to change the user owner and, in some uses, the owner group of files and directories. <strong>Chapters 9 and 10.</strong></li>
+<li><strong>chsh</strong> — Utility for changing a user's default command interpreter. <strong>Chapter 9.</strong></li>
+<li><strong>compilation</strong> — Process that transforms source code into executable binaries or libraries. <strong>Chapters 19 and 21.</strong></li>
+<li><strong>container</strong> — Isolated environment that reuses the host system's kernel to run applications. <strong>Chapter 23.</strong></li>
+<li><strong>cp</strong> — Command used to copy files or directory trees. <strong>Chapters 4 and 5.</strong></li>
+<li><strong>cron</strong> — Task scheduler based on periodic schedule tables. <strong>Chapter 6.</strong></li>
+<li><strong>crond</strong> — Service that reads cron tables and executes scheduled tasks. <strong>Chapter 6.</strong></li>
+<li><strong>crontab</strong> — Table of periodic tasks associated with a user or the system. <strong>Chapter 6.</strong></li>
+<li><strong>CUPS</strong> — Unix/Linux printing system that manages queues, filters, and printers. <strong>Chapter 8.</strong></li>
+<li><strong>cURL</strong> — Command-line utility for transfers and requests using HTTP, FTP, and other protocols. <strong>Chapter 16.</strong></li>
+</ul>
+<h2 id="d">D</h2>
+<ul>
+<li><strong>daemon</strong> — A process running in the background to provide a system service. <strong>Chapters 6, 24, and 26.</strong></li>
+<li><strong>DHCP</strong> — Protocol that dynamically supplies IP addresses and network parameters to clients. <strong>Chapters 14 and 24.</strong></li>
+<li><strong>dhcpcd</strong> — DHCP client used by Slackware to configure network interfaces automatically. <strong>Chapter 14.</strong></li>
+<li><strong>dependency</strong> — Program or library required for another piece of software to install or run. <strong>Chapters 17 and 21.</strong></li>
+<li><strong>dig</strong> — Advanced DNS query and diagnostic utility. <strong>Chapter 16.</strong></li>
+<li><strong>root directory</strong> — Top-level directory represented by <code>/</code>, from which the entire Linux hierarchy derives. <strong>Chapters 4 and 11.</strong></li>
+<li><strong>DNS</strong> — Distributed system for translating domain names into IP addresses. <strong>Chapters 14, 16, and 24.</strong></li>
+<li><strong>Docker</strong> — Platform for building, distributing, and running containers. <strong>Chapter 23.</strong></li>
+<li><strong>Dockerfile</strong> — File containing instructions used by Docker to build an image. <strong>Chapter 23.</strong></li>
+<li><strong>doas</strong> — Minimal alternative to <code>sudo</code> for delegating administrative privileges. <strong>Chapter 24.</strong></li>
+<li><strong>du</strong> — Command that reports disk-space usage by files and directories. <strong>Chapter 4.</strong></li>
+</ul>
+<h2 id="e">E</h2>
+<ul>
+<li><strong>ELILO</strong> — EFI boot manager used by Slackware on UEFI systems. <strong>Chapters 2 and 3.</strong></li>
+<li><strong>Emacs</strong> — Extensible text editor built around a Lisp interpreter. <strong>Chapter 13.</strong></li>
+<li><strong>EFI System Partition</strong> — Partition containing boot managers on UEFI systems. <strong>Chapters 2 and 3.</strong></li>
+<li><strong>env</strong> — Command used to display or modify process environments. <strong>Chapter 5.</strong></li>
+<li><strong>explodepkg</strong> — Utility that manually extracts the contents of a Slackware package. <strong>Chapter 17.</strong></li>
+<li><strong>ext2</strong> — Unix/Linux filesystem without journaling. <strong>Chapter 11.</strong></li>
+<li><strong>ext3</strong> — Filesystem derived from ext2 that adds journaling. <strong>Chapter 11.</strong></li>
+<li><strong>ext4</strong> — Modern journaling filesystem used as a standard in many Linux installations. <strong>Chapter 11.</strong></li>
+</ul>
+<h2 id="f">F</h2>
+<ul>
+<li><strong>FHS</strong> — Standard Linux directory hierarchy, including <code>/bin</code>, <code>/etc</code>, <code>/var</code>, and <code>/usr</code>. <strong>Chapter 11.</strong></li>
+<li><strong>f2fs</strong> — Filesystem optimized for flash storage devices. <strong>Chapter 11.</strong></li>
+<li><strong>foreground job</strong> — Process running in the foreground and directly connected to the current terminal. <strong>Chapter 5.</strong></li>
+<li><strong>fstab</strong> — <code>/etc/fstab</code> file that describes filesystems and permanent mount options. <strong>Chapter 11.</strong></li>
+<li><strong>FTP</strong> — Protocol for transferring files between systems over a network. <strong>Chapters 16 and 24.</strong></li>
+<li><strong>firmware</strong> — Software used to control hardware devices. <strong>Chapters 19 and 26.</strong></li>
+<li><strong>firewall</strong> — Filtering system that controls traffic allowed between networks or interfaces. <strong>Chapters 14 and 24.</strong></li>
+<li><strong>fluxbox</strong> — Lightweight, highly configurable window manager. <strong>Chapter 7.</strong></li>
+<li><strong>fork</strong> — Operation in which a process creates an independent copy of itself. <strong>Chapter 19.</strong></li>
+<li><strong>FVWM2</strong> — Highly configurable window manager derived from Fvwm. <strong>Chapter 7.</strong></li>
+</ul>
+<h2 id="g">G</h2>
+<ul>
+<li><strong>gateway</strong> — Router used to forward traffic destined for external networks. <strong>Chapters 14 and 24.</strong></li>
+<li><strong>GPM</strong> — Daemon that enables mouse use in Linux consoles without a graphical interface. <strong>Chapters 2 and 16.</strong></li>
+<li><strong>GRUB2</strong> — Boot manager used on UEFI or BIOS systems. <strong>Chapters 2, 3, and 20.</strong></li>
+<li><strong>groupadd</strong> — Command used to create a new system group. <strong>Chapter 9.</strong></li>
+<li><strong>groupdel</strong> — Command used to remove an existing group. <strong>Chapter 9.</strong></li>
+<li><strong>group</strong> — Set of users associated with shared permissions for files or resources. <strong>Chapters 9 and 10.</strong></li>
+<li><strong>primary group</strong> — Default group assigned to a user account. <strong>Chapter 9.</strong></li>
+<li><strong>supplementary group</strong> — Additional membership that grants a user access to specific resources. <strong>Chapters 9 and 25.</strong></li>
+<li><strong>gzip</strong> — Compression utility based on the DEFLATE algorithm. <strong>Chapter 4.</strong></li>
+</ul>
+<h2 id="h">H</h2>
+<ul>
+<li><strong>hard link</strong> — A second name that directly references the same file inode. <strong>Chapter 4.</strong></li>
+<li><strong>hostname</strong> — Text name used to identify a machine on a network. <strong>Chapter 14.</strong></li>
+<li><strong>host</strong> — Simplified utility for querying DNS records. <strong>Chapter 16.</strong></li>
+<li><strong>HFP</strong> — Bluetooth profile used for hands-free calling and telephony. <strong>Chapter 26.</strong></li>
+<li><strong>HSP</strong> — Bluetooth profile used by headsets and devices with basic voice communication. <strong>Chapter 26.</strong></li>
+<li><strong>htop</strong> — Interactive process monitor with a color interface and improved navigation. <strong>Chapter 6.</strong></li>
+<li><strong>HTTP</strong> — Protocol used to transfer pages and resources on the World Wide Web. <strong>Chapters 16 and 24.</strong></li>
+<li><strong>hardware clock</strong> — Clock maintained by the machine hardware independently of the operating system. <strong>Chapter 2.</strong></li>
+</ul>
+<h2 id="i">I</h2>
+<ul>
+<li><strong>image</strong> — Immutable model used by Docker to create containers. <strong>Chapter 23.</strong></li>
+<li><strong>init</strong> — Initial system process responsible for initialization and runlevels. <strong>Chapters 3 and 24.</strong></li>
+<li><strong>initrd</strong> — Temporary filesystem used during boot before the main system filesystem is mounted. <strong>Chapter 3.</strong></li>
+<li><strong>inode</strong> — Structure that stores metadata for a Unix/Linux filesystem object. <strong>Chapters 4 and 10.</strong></li>
+<li><strong>insmod</strong> — Command used to load a kernel module directly. <strong>Chapter 19.</strong></li>
+<li><strong>installpkg</strong> — Slackware utility for installing <code>.tgz</code> or <code>.txz</code> packages. <strong>Chapter 17.</strong></li>
+<li><strong>network interface</strong> — Logical or physical point through which the system exchanges network packets. <strong>Chapters 14 and 15.</strong></li>
+<li><strong>iwconfig</strong> — Legacy command for viewing and configuring wireless interface parameters. <strong>Chapter 15.</strong></li>
+<li><strong>ISO</strong> — File representing a disk or installation image. <strong>Chapters 20 and 22.</strong></li>
+</ul>
+<h2 id="j">J</h2>
+<ul>
+<li><strong>JFS</strong> — IBM-developed journaling filesystem supported by Linux. <strong>Chapter 11.</strong></li>
+<li><strong>job</strong> — Process or group of processes associated with an interactive shell session. <strong>Chapters 5 and 6.</strong></li>
+<li><strong>job control</strong> — Shell features for starting, suspending, and resuming background processes. <strong>Chapter 5.</strong></li>
+<li><strong>journaling</strong> — Technique that records pending changes to allow rapid recovery after failures. <strong>Chapter 11.</strong></li>
+</ul>
+<h2 id="k">K</h2>
+<ul>
+<li><strong>KDE Plasma</strong> — Comprehensive graphical desktop environment based on the Qt framework. <strong>Chapter 7.</strong></li>
+<li><strong>kernel</strong> — Operating-system core responsible for memory, processes, hardware, and filesystems. <strong>Chapters 3 and 19.</strong></li>
+<li><strong>kernel module</strong> — Loadable kernel code that adds or removes hardware and feature support. <strong>Chapter 19.</strong></li>
+<li><strong>keymap</strong> — Mapping between physical keys and characters or functions. <strong>Chapter 2.</strong></li>
+<li><strong>kill</strong> — Command used to send signals to specific processes. <strong>Chapter 6.</strong></li>
+<li><strong>killall</strong> — Command used to send signals to every process associated with a process name. <strong>Chapter 6.</strong></li>
+</ul>
+<h2 id="l">L</h2>
+<ul>
+<li><strong>LAMP</strong> — Linux, Apache, MariaDB, and PHP stack used for web services. <strong>Chapters 23 and 24.</strong></li>
+<li><strong>less</strong> — Interactive pager used to read files without loading the whole content at once. <strong>Chapter 4.</strong></li>
+<li><strong>lftp</strong> — Advanced transfer client supporting mirroring, multiple protocols, and resumable transfers. <strong>Chapter 16.</strong></li>
+<li><strong>LILO</strong> — Legacy boot manager used on BIOS and MBR systems. <strong>Chapters 2 and 3.</strong></li>
+<li><strong>links</strong> — Text-mode web browser. <strong>Chapter 16.</strong></li>
+<li><strong>Linux</strong> — Operating system based on a free kernel and tools similar to Unix systems. <strong>All chapters.</strong></li>
+<li><strong>ln</strong> — Command used to create hard or symbolic links. <strong>Chapter 4.</strong></li>
+<li><strong>Live Edition</strong> — Slackware system that runs directly from media or modules without a conventional installation. <strong>Chapter 20.</strong></li>
+<li><strong>ls</strong> — Command used to list file names and metadata in directories. <strong>Chapter 4.</strong></li>
+<li><strong>lspci</strong> — Utility that lists devices found on the PCI bus. <strong>Chapters 19 and 26.</strong></li>
+<li><strong>lsusb</strong> — Utility that lists USB devices connected to the system. <strong>Chapter 26.</strong></li>
+</ul>
+<h2 id="m">M</h2>
+<ul>
+<li><strong>makepkg</strong> — Slackware utility used to create packages from an installed file tree. <strong>Chapters 17 and 21.</strong></li>
+<li><strong>mailx</strong> — Simple, scriptable utility for sending and reading email in text mode. <strong>Chapter 16.</strong></li>
+<li><strong>man</strong> — Manual-page system used to consult Unix/Linux documentation. <strong>Chapter 4.</strong></li>
+<li><strong>MariaDB</strong> — Relational database management system compatible with MySQL. <strong>Chapters 23 and 24.</strong></li>
+<li><strong>MBR</strong> — Partition table structure used by legacy BIOS systems. <strong>Chapters 2 and 3.</strong></li>
+<li><strong>module</strong> — Independent kernel-loadable unit or overlay block used by the Live edition. <strong>Chapters 19 and 20.</strong></li>
+<li><strong>mount</strong> — Command used to attach a filesystem to a point in the hierarchy. <strong>Chapter 11.</strong></li>
+<li><strong>mutt</strong> — Configurable text-mode email client focused on productivity. <strong>Chapter 16.</strong></li>
+<li><strong>mkinitrd</strong> — Program that generates an <code>initrd</code> image appropriate for the hardware and required modules. <strong>Chapter 3.</strong></li>
+<li><strong>modprobe</strong> — Utility that loads kernel modules while resolving their dependencies automatically. <strong>Chapter 19.</strong></li>
+<li><strong>more</strong> — Simple pager used to view text files through the terminal. <strong>Chapter 4.</strong></li>
+<li><strong>mv</strong> — Command used to move or rename files and directories. <strong>Chapter 4.</strong></li>
+<li><strong>MTA</strong> — Mail-transfer agent responsible for sending and relaying email. <strong>Chapter 24.</strong></li>
+</ul>
+<h2 id="n">N</h2>
+<ul>
+<li><strong>netconfig</strong> — Slackware assistant for configuring the hostname, gateway, and DNS resolution. <strong>Chapters 2 and 14.</strong></li>
+<li><strong>NetworkManager</strong> — Service that manages wired and wireless networks automatically or interactively. <strong>Chapters 14 and 15.</strong></li>
+<li><strong>nmcli</strong> — NetworkManager command-line interface for querying and changing connections. <strong>Chapter 14.</strong></li>
+<li><strong>NFS</strong> — Network filesystem that allows remote Unix/Linux directories to be mounted. <strong>Chapters 11 and 24.</strong></li>
+<li><strong>nmap</strong> — Tool for discovering hosts, ports, and services on a network. <strong>Chapter 16.</strong></li>
+<li><strong>nice</strong> — Command used to adjust the scheduling priority of a process. <strong>Chapter 6.</strong></li>
+<li><strong>ncftp</strong> — Interactive FTP client with history, resume, and navigation features. <strong>Chapter 16.</strong></li>
+</ul>
+<h2 id="o">O</h2>
+<ul>
+<li><strong>OBEX</strong> — Bluetooth protocol used to exchange objects such as files and contacts. <strong>Chapter 26.</strong></li>
+<li><strong>OverlayFS</strong> — Filesystem that combines a read-only lower layer with a writable upper layer. <strong>Chapter 20.</strong></li>
+<li><strong>OpenVPN</strong> — VPN solution based on encrypted tunnels and server/client configurations. <strong>Chapter 24.</strong></li>
+<li><strong>ownership</strong> — Association of a file with a user owner and an owner group. <strong>Chapter 10.</strong></li>
+</ul>
+<h2 id="p">P</h2>
+<ul>
+<li><strong>package</strong> — Distribution archive containing programs, metadata, configuration, and installation instructions. <strong>Chapters 17 and 21.</strong></li>
+<li><strong>passwd</strong> — Command used to change or lock local account passwords. <strong>Chapter 9.</strong></li>
+<li><strong>pamixer</strong> — Command-line utility for controlling PulseAudio volume. <strong>Chapter 25.</strong></li>
+<li><strong>pavucontrol</strong> — Graphical application for configuring PulseAudio volume and routing. <strong>Chapter 25.</strong></li>
+<li><strong>PID</strong> — Unique numeric identifier assigned to a running process. <strong>Chapters 5 and 6.</strong></li>
+<li><strong>ping</strong> — ICMP-based utility for testing reachability and latency between hosts. <strong>Chapter 16.</strong></li>
+<li><strong>PipeWire</strong> — Modern audio and video server used in graphical environments. <strong>Chapters 25 and 26.</strong></li>
+<li><strong>pipe</strong> — Channel that connects the output of one process to the input of another through the shell. <strong>Chapter 5.</strong></li>
+<li><strong>pkgtool</strong> — Slackware interactive interface for installing, removing, and managing packages. <strong>Chapters 17 and 21.</strong></li>
+<li><strong>POP3</strong> — Protocol used by clients to retrieve messages from a mail server. <strong>Chapters 16 and 24.</strong></li>
+<li><strong>Postfix</strong> — Mail-transfer agent used as the Slackware SMTP server. <strong>Chapter 24.</strong></li>
+<li><strong>PPID</strong> — Process identifier of a process's parent. <strong>Chapter 6.</strong></li>
+<li><strong>process</strong> — Running instance of a program with its own state, memory, and resources. <strong>Chapters 5 and 6.</strong></li>
+<li><strong>ps</strong> — Utility used to list active processes and their attributes. <strong>Chapter 6.</strong></li>
+<li><strong>PulseAudio</strong> — Intermediate audio server used for per-user mixing and stream routing. <strong>Chapter 25.</strong></li>
+<li><strong>PWD</strong> — Environment variable representing the shell's current directory. <strong>Chapter 5.</strong></li>
+</ul>
+<h2 id="r">R</h2>
+<ul>
+<li><strong>rc.d</strong> — Directory containing initialization and service configuration scripts in Slackware. <strong>Chapters 2 and 24.</strong></li>
+<li><strong>rc.inet1.conf</strong> — Slackware file used to configure interfaces, addresses, and gateways. <strong>Chapter 14.</strong></li>
+<li><strong>removepkg</strong> — Slackware utility used to uninstall packages. <strong>Chapter 17.</strong></li>
+<li><strong>rfkill</strong> — Tool used to query and change wireless and Bluetooth radio blocking states. <strong>Chapter 26.</strong></li>
+<li><strong>root</strong> — Privileged administrative account in Unix/Linux systems. <strong>Chapters 2, 9, and 10.</strong></li>
+<li><strong>root filesystem</strong> — Filesystem containing <code>/</code> and the essential components of the system. <strong>Chapters 2 and 11.</strong></li>
+<li><strong>route</strong> — Command used to query or configure routing tables. <strong>Chapter 14.</strong></li>
+<li><strong>rpm2tgz</strong> — Converter for transforming RPM packages into the Slackware package format. <strong>Chapter 17.</strong></li>
+<li><strong>rsync</strong> — Utility for synchronizing files locally or over a network. <strong>Chapter 16.</strong></li>
+<li><strong>runlevel</strong> — System execution state that determines which services and interfaces start. <strong>Chapters 2, 3, 7, and 24.</strong></li>
+<li><strong>rmmod</strong> — Command used to remove a loaded kernel module. <strong>Chapter 19.</strong></li>
+<li><strong>RPM</strong> — Package format used by several Red Hat-derived distributions. <strong>Chapter 17.</strong></li>
+</ul>
+<h2 id="s">S</h2>
+<ul>
+<li><strong>Samba</strong> — SMB/CIFS implementation used to share files and printers with Windows systems. <strong>Chapters 11 and 24.</strong></li>
+<li><strong>sbopkg</strong> — Community-maintained interactive SlackBuild package manager. <strong>Chapter 21.</strong></li>
+<li><strong>secure boot</strong> — UEFI feature that allows only digitally signed binaries to execute. <strong>Chapters 2 and 20.</strong></li>
+<li><strong>shell</strong> — Program that interprets commands and provides scripting, redirection, and job features. <strong>Chapter 5.</strong></li>
+<li><strong>SGID</strong> — Special bit that executes a program with its owner group or controls group inheritance in directories. <strong>Chapter 10.</strong></li>
+<li><strong>SlackBuild</strong> — Script used to obtain, compile, and package software for Slackware. <strong>Chapter 21.</strong></li>
+<li><strong>SlackBuilds.org</strong> — Community repository of scripts and metadata for building Slackware packages. <strong>Chapter 21.</strong></li>
+<li><strong>slack-desc</strong> — File providing the name and description displayed for a Slackware package. <strong>Chapters 17 and 21.</strong></li>
+<li><strong>slackpkg</strong> — Official remote package manager used to synchronize and update Slackware. <strong>Chapters 17 and 18.</strong></li>
+<li><strong>SMB</strong> — Sharing protocol used for files and printers in Windows and Samba networks. <strong>Chapters 11 and 24.</strong></li>
+<li><strong>signal</strong> — Notification sent by the system to a process to request an action or termination. <strong>Chapter 6.</strong></li>
+<li><strong>SquashFS</strong> — Compressed, read-only filesystem used by the Live edition. <strong>Chapter 20.</strong></li>
+<li><strong>sudo</strong> — Tool for executing commands as another user, normally as root. <strong>Chapter 24.</strong></li>
+<li><strong>SUID</strong> — Special bit that makes a program execute with the privileges of its owner user. <strong>Chapter 10.</strong></li>
+<li><strong>swap</strong> — Disk space used by the kernel as secondary memory or a hibernation area. <strong>Chapters 2 and 11.</strong></li>
+<li><strong>symbolic link</strong> — Shortcut or reference to another path name in the filesystem. <strong>Chapter 4.</strong></li>
+<li><strong>syslinux</strong> — Boot manager used to start Live images and other systems on BIOS. <strong>Chapter 20.</strong></li>
+</ul>
+<h2 id="t">T</h2>
+<ul>
+<li><strong>tar</strong> — Format and utility used to collect multiple files into one archive. <strong>Chapter 4.</strong></li>
+<li><strong>tcpdump</strong> — Packet analyzer used to capture and inspect network traffic. <strong>Chapter 16.</strong></li>
+<li><strong>telnet</strong> — Client used to test TCP connections, but inadequate for secure modern networks. <strong>Chapter 16.</strong></li>
+<li><strong>terminal</strong> — Text interface used to execute commands in a console or graphical application. <strong>Chapter 5.</strong></li>
+<li><strong>top</strong> — Classic process and system-resource monitor. <strong>Chapter 6.</strong></li>
+<li><strong>traceroute</strong> — Utility that identifies network hops traversed by packets toward a destination. <strong>Chapter 16.</strong></li>
+<li><strong>time zone</strong> — Region used by the system to convert UTC time into local time. <strong>Chapter 2.</strong></li>
+<li><strong>TWM</strong> — Minimalist window manager included in the X graphical environment. <strong>Chapter 7.</strong></li>
+<li><strong>txz</strong> — Slackware package format using XZ compression. <strong>Chapters 17 and 21.</strong></li>
+<li><strong>tgz</strong> — Historical Slackware package format compressed with gzip. <strong>Chapters 17 and 21.</strong></li>
+</ul>
+<h2 id="u">U</h2>
+<ul>
+<li><strong>UEFI</strong> — Modern firmware replacing legacy BIOS and providing support for GPT and EFI tables. <strong>Chapters 2, 3, and 20.</strong></li>
+<li><strong>UID</strong> — Unique numeric identifier assigned to a user account. <strong>Chapters 9 and 10.</strong></li>
+<li><strong>umount</strong> — Command used to detach a mounted filesystem. <strong>Chapter 11.</strong></li>
+<li><strong>upgradepkg</strong> — Slackware utility used to replace older package versions with new ones. <strong>Chapter 17.</strong></li>
+<li><strong>useradd</strong> — Non-interactive command used to create user accounts. <strong>Chapter 9.</strong></li>
+<li><strong>userdel</strong> — Command used to remove a user account. <strong>Chapter 9.</strong></li>
+<li><strong>usermod</strong> — Command used to change attributes of an existing account. <strong>Chapter 9.</strong></li>
+<li><strong>UTC</strong> — Coordinated Universal Time used internally by the system before applying the local time zone. <strong>Chapter 2.</strong></li>
+<li><strong>URL</strong> — Text address used to locate resources through protocols such as HTTP and FTP. <strong>Chapters 16 and 23.</strong></li>
+</ul>
+<h2 id="v">V</h2>
+<ul>
+<li><strong>vi</strong> — Classic modal editor available as a standard Slackware tool. <strong>Chapters 2 and 12.</strong></li>
+<li><strong>vigr</strong> — Safe utility for editing <code>/etc/group</code> with locking and validation. <strong>Chapter 9.</strong></li>
+<li><strong>vipw</strong> — Safe utility for editing <code>/etc/passwd</code> with locking and validation. <strong>Chapter 9.</strong></li>
+<li><strong>VPN</strong> — Private virtual network created through an encrypted tunnel over a public network. <strong>Chapter 24.</strong></li>
+<li><strong>vsftpd</strong> — Lightweight, secure FTP server used on Unix/Linux systems. <strong>Chapter 24.</strong></li>
+</ul>
+<h2 id="w">W</h2>
+<ul>
+<li><strong>wget</strong> — Non-interactive utility for downloading files over HTTP, HTTPS, and FTP. <strong>Chapter 16.</strong></li>
+<li><strong>WPA2</strong> — Wi-Fi security standard used by domestic and enterprise networks. <strong>Chapter 15.</strong></li>
+<li><strong>WPA3</strong> — Latest generation of Wi-Fi security standards, providing stronger connection protection. <strong>Chapter 15.</strong></li>
+<li><strong>wpa_supplicant</strong> — Service that authenticates a station on protected wireless networks. <strong>Chapter 15.</strong></li>
+<li><strong>WirePlumber</strong> — Session manager used by PipeWire to control policies and devices. <strong>Chapter 25.</strong></li>
+<li><strong>wireless interface</strong> — Network interface that uses radio to connect to wireless access points. <strong>Chapter 15.</strong></li>
+<li><strong>window manager</strong> — Program responsible for window borders, positions, and graphical behavior. <strong>Chapter 7.</strong></li>
+<li><strong>Window Maker</strong> — Window manager with a style compatible with NeXT environments. <strong>Chapter 7.</strong></li>
+<li><strong>wpctl</strong> — Command-line utility for controlling PipeWire volumes and nodes. <strong>Chapter 25.</strong></li>
+<li><strong>wildcard</strong> — Shell character used to represent filename patterns, such as <code>*</code> and <code>?</code>. <strong>Chapter 5.</strong></li>
+</ul>
+<h2 id="x">X</h2>
+<ul>
+<li><strong>X Window System</strong> — Network-oriented graphics system used for interfaces in Unix/Linux environments. <strong>Chapter 7.</strong></li>
+<li><strong>X server</strong> — Component that controls the graphics device and delivers input and output to X applications. <strong>Chapter 7.</strong></li>
+<li><strong>X11</strong> — Protocol used by the X Window System for communication between graphical clients and servers. <strong>Chapter 7.</strong></li>
+<li><strong>xfs</strong> — High-performance journaling filesystem suitable for large volumes and files. <strong>Chapter 11.</strong></li>
+<li><strong>XZ</strong> — Modern compression format based on the LZMA algorithm. <strong>Chapters 4 and 17.</strong></li>
+<li><strong>XFCE</strong> — Lightweight, fast, and relatively complete desktop environment. <strong>Chapter 7.</strong></li>
+<li><strong>xorg.conf</strong> — Historical file used to configure the X.Org graphics server manually. <strong>Chapter 7.</strong></li>
+<li><strong>xrandr</strong> — Tool used to configure monitors, resolutions, and output devices under X. <strong>Chapter 7.</strong></li>
+<li><strong>xwmconfig</strong> — Slackware program used to select a graphical environment or window manager. <strong>Chapter 7.</strong></li>
+</ul></section><nav class="chapter-nav" aria-label="Chapter navigation"><a href="chapter_26.html">&larr; Previous</a><a href="index.html">Main Menu</a><a href="index.html">Main Menu</a></nav></main>
+</body>
+</html>
