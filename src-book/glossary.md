@@ -2,7 +2,7 @@
 
 This glossary gathers the technical terms presented in the chapters of this book. References indicate the chapters in which each concept or tool is discussed.
 
-## A
+**A**
 
 - **A2DP** — Bluetooth profile for high-quality stereo audio transmission. **Chapter 26.**
 - **adduser** — Slackware's interactive tool for creating user accounts. **Chapter 9.**
@@ -16,7 +16,7 @@ This glossary gathers the technical terms presented in the chapters of this book
 - **configuration file** — A file under `/etc` or another directory that defines the behavior of a system component. **Chapters 2, 9, 11, and 24.**
 - **at** — Utility for scheduling a one-time task at a specific time. **Chapter 6.**
 
-## B
+**B**
 
 - **BIOS** — Legacy firmware used to initialize hardware and load a boot manager. **Chapters 2, 3, and 20.**
 - **shared library** — Executable code loaded by multiple programs at runtime, usually with a `.so` extension. **Chapter 19.**
@@ -30,7 +30,7 @@ This glossary gathers the technical terms presented in the chapters of this book
 - **bzip2** — Compression utility based on the Burrows-Wheeler algorithm. **Chapter 4.**
 - **bootloader** — Program responsible for loading the kernel and starting the operating system. **Chapter 3.**
 
-## C
+**C**
 
 - **cat** — Command used to display or concatenate file contents. **Chapters 4 and 5.**
 - **chfn** — Utility for changing personal information associated with an account. **Chapter 9.**
@@ -49,7 +49,7 @@ This glossary gathers the technical terms presented in the chapters of this book
 - **CUPS** — Unix/Linux printing system that manages queues, filters, and printers. **Chapter 8.**
 - **cURL** — Command-line utility for transfers and requests using HTTP, FTP, and other protocols. **Chapter 16.**
 
-## D
+**D**
 
 - **daemon** — A process running in the background to provide a system service. **Chapters 6, 24, and 26.**
 - **DHCP** — Protocol that dynamically supplies IP addresses and network parameters to clients. **Chapters 14 and 24.**
@@ -63,7 +63,7 @@ This glossary gathers the technical terms presented in the chapters of this book
 - **doas** — Minimal alternative to `sudo` for delegating administrative privileges. **Chapter 24.**
 - **du** — Command that reports disk-space usage by files and directories. **Chapter 4.**
 
-## E
+**E**
 
 - **ELILO** — EFI boot manager used by Slackware on UEFI systems. **Chapters 2 and 3.**
 - **Emacs** — Extensible text editor built around a Lisp interpreter. **Chapter 13.**
@@ -74,7 +74,7 @@ This glossary gathers the technical terms presented in the chapters of this book
 - **ext3** — Filesystem derived from ext2 that adds journaling. **Chapter 11.**
 - **ext4** — Modern journaling filesystem used as a standard in many Linux installations. **Chapter 11.**
 
-## F
+**F**
 
 - **FHS** — Standard Linux directory hierarchy, including `/bin`, `/etc`, `/var`, and `/usr`. **Chapter 11.**
 - **f2fs** — Filesystem optimized for flash storage devices. **Chapter 11.**
@@ -87,7 +87,7 @@ This glossary gathers the technical terms presented in the chapters of this book
 - **fork** — Operation in which a process creates an independent copy of itself. **Chapter 19.**
 - **FVWM2** — Highly configurable window manager derived from Fvwm. **Chapter 7.**
 
-## G
+**G**
 
 - **gateway** — Router used to forward traffic destined for external networks. **Chapters 14 and 24.**
 - **GPM** — Daemon that enables mouse use in Linux consoles without a graphical interface. **Chapters 2 and 16.**
@@ -99,7 +99,7 @@ This glossary gathers the technical terms presented in the chapters of this book
 - **supplementary group** — Additional membership that grants a user access to specific resources. **Chapters 9 and 25.**
 - **gzip** — Compression utility based on the DEFLATE algorithm. **Chapter 4.**
 
-## H
+**H**
 
 - **hard link** — A second name that directly references the same file inode. **Chapter 4.**
 - **hostname** — Text name used to identify a machine on a network. **Chapter 14.**
@@ -110,7 +110,7 @@ This glossary gathers the technical terms presented in the chapters of this book
 - **HTTP** — Protocol used to transfer pages and resources on the World Wide Web. **Chapters 16 and 24.**
 - **hardware clock** — Clock maintained by the machine hardware independently of the operating system. **Chapter 2.**
 
-## I
+**I**
 
 - **image** — Immutable model used by Docker to create containers. **Chapter 23.**
 - **init** — Initial system process responsible for initialization and runlevels. **Chapters 3 and 24.**
@@ -122,14 +122,14 @@ This glossary gathers the technical terms presented in the chapters of this book
 - **iwconfig** — Legacy command for viewing and configuring wireless interface parameters. **Chapter 15.**
 - **ISO** — File representing a disk or installation image. **Chapters 20 and 22.**
 
-## J
+**J**
 
 - **JFS** — IBM-developed journaling filesystem supported by Linux. **Chapter 11.**
 - **job** — Process or group of processes associated with an interactive shell session. **Chapters 5 and 6.**
 - **job control** — Shell features for starting, suspending, and resuming background processes. **Chapter 5.**
 - **journaling** — Technique that records pending changes to allow rapid recovery after failures. **Chapter 11.**
 
-## K
+**K**
 
 - **KDE Plasma** — Comprehensive graphical desktop environment based on the Qt framework. **Chapter 7.**
 - **kernel** — Operating-system core responsible for memory, processes, hardware, and filesystems. **Chapters 3 and 19.**
@@ -138,7 +138,7 @@ This glossary gathers the technical terms presented in the chapters of this book
 - **kill** — Command used to send signals to specific processes. **Chapter 6.**
 - **killall** — Command used to send signals to every process associated with a process name. **Chapter 6.**
 
-## L
+**L**
 
 - **LAMP** — Linux, Apache, MariaDB, and PHP stack used for web services. **Chapters 23 and 24.**
 - **less** — Interactive pager used to read files without loading the whole content at once. **Chapter 4.**
@@ -152,7 +152,7 @@ This glossary gathers the technical terms presented in the chapters of this book
 - **lspci** — Utility that lists devices found on the PCI bus. **Chapters 19 and 26.**
 - **lsusb** — Utility that lists USB devices connected to the system. **Chapter 26.**
 
-## M
+**M**
 
 - **makepkg** — Slackware utility used to create packages from an installed file tree. **Chapters 17 and 21.**
 - **mailx** — Simple, scriptable utility for sending and reading email in text mode. **Chapter 16.**
@@ -168,7 +168,7 @@ This glossary gathers the technical terms presented in the chapters of this book
 - **mv** — Command used to move or rename files and directories. **Chapter 4.**
 - **MTA** — Mail-transfer agent responsible for sending and relaying email. **Chapter 24.**
 
-## N
+**N**
 
 - **netconfig** — Slackware assistant for configuring the hostname, gateway, and DNS resolution. **Chapters 2 and 14.**
 - **NetworkManager** — Service that manages wired and wireless networks automatically or interactively. **Chapters 14 and 15.**
@@ -178,14 +178,14 @@ This glossary gathers the technical terms presented in the chapters of this book
 - **nice** — Command used to adjust the scheduling priority of a process. **Chapter 6.**
 - **ncftp** — Interactive FTP client with history, resume, and navigation features. **Chapter 16.**
 
-## O
+**O**
 
 - **OBEX** — Bluetooth protocol used to exchange objects such as files and contacts. **Chapter 26.**
 - **OverlayFS** — Filesystem that combines a read-only lower layer with a writable upper layer. **Chapter 20.**
 - **OpenVPN** — VPN solution based on encrypted tunnels and server/client configurations. **Chapter 24.**
 - **ownership** — Association of a file with a user owner and an owner group. **Chapter 10.**
 
-## P
+**P**
 
 - **package** — Distribution archive containing programs, metadata, configuration, and installation instructions. **Chapters 17 and 21.**
 - **passwd** — Command used to change or lock local account passwords. **Chapter 9.**
@@ -204,7 +204,7 @@ This glossary gathers the technical terms presented in the chapters of this book
 - **PulseAudio** — Intermediate audio server used for per-user mixing and stream routing. **Chapter 25.**
 - **PWD** — Environment variable representing the shell's current directory. **Chapter 5.**
 
-## R
+**R**
 
 - **rc.d** — Directory containing initialization and service configuration scripts in Slackware. **Chapters 2 and 24.**
 - **rc.inet1.conf** — Slackware file used to configure interfaces, addresses, and gateways. **Chapter 14.**
@@ -219,7 +219,7 @@ This glossary gathers the technical terms presented in the chapters of this book
 - **rmmod** — Command used to remove a loaded kernel module. **Chapter 19.**
 - **RPM** — Package format used by several Red Hat-derived distributions. **Chapter 17.**
 
-## S
+**S**
 
 - **Samba** — SMB/CIFS implementation used to share files and printers with Windows systems. **Chapters 11 and 24.**
 - **sbopkg** — Community-maintained interactive SlackBuild package manager. **Chapter 21.**
@@ -239,7 +239,7 @@ This glossary gathers the technical terms presented in the chapters of this book
 - **symbolic link** — Shortcut or reference to another path name in the filesystem. **Chapter 4.**
 - **syslinux** — Boot manager used to start Live images and other systems on BIOS. **Chapter 20.**
 
-## T
+**T**
 
 - **tar** — Format and utility used to collect multiple files into one archive. **Chapter 4.**
 - **tcpdump** — Packet analyzer used to capture and inspect network traffic. **Chapter 16.**
@@ -252,7 +252,7 @@ This glossary gathers the technical terms presented in the chapters of this book
 - **txz** — Slackware package format using XZ compression. **Chapters 17 and 21.**
 - **tgz** — Historical Slackware package format compressed with gzip. **Chapters 17 and 21.**
 
-## U
+**U**
 
 - **UEFI** — Modern firmware replacing legacy BIOS and providing support for GPT and EFI tables. **Chapters 2, 3, and 20.**
 - **UID** — Unique numeric identifier assigned to a user account. **Chapters 9 and 10.**
@@ -264,7 +264,7 @@ This glossary gathers the technical terms presented in the chapters of this book
 - **UTC** — Coordinated Universal Time used internally by the system before applying the local time zone. **Chapter 2.**
 - **URL** — Text address used to locate resources through protocols such as HTTP and FTP. **Chapters 16 and 23.**
 
-## V
+**V**
 
 - **vi** — Classic modal editor available as a standard Slackware tool. **Chapters 2 and 12.**
 - **vigr** — Safe utility for editing `/etc/group` with locking and validation. **Chapter 9.**
@@ -272,7 +272,7 @@ This glossary gathers the technical terms presented in the chapters of this book
 - **VPN** — Private virtual network created through an encrypted tunnel over a public network. **Chapter 24.**
 - **vsftpd** — Lightweight, secure FTP server used on Unix/Linux systems. **Chapter 24.**
 
-## W
+**W**
 
 - **wget** — Non-interactive utility for downloading files over HTTP, HTTPS, and FTP. **Chapter 16.**
 - **WPA2** — Wi-Fi security standard used by domestic and enterprise networks. **Chapter 15.**
@@ -285,7 +285,7 @@ This glossary gathers the technical terms presented in the chapters of this book
 - **wpctl** — Command-line utility for controlling PipeWire volumes and nodes. **Chapter 25.**
 - **wildcard** — Shell character used to represent filename patterns, such as `*` and `?`. **Chapter 5.**
 
-## X
+**X**
 
 - **X Window System** — Network-oriented graphics system used for interfaces in Unix/Linux environments. **Chapter 7.**
 - **X server** — Component that controls the graphics device and delivers input and output to X applications. **Chapter 7.**
