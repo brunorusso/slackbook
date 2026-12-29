@@ -1,4 +1,4 @@
-# Foreword
+# Foreward
 
 ## Intended Audience
 
@@ -25,13 +25,16 @@ To make commands, configuration files, and keyboard interactions easy to disting
 
 ## Acknowledgements
 
+In particular, I want to thank my family—my wife, my children, and my parents. — Bruno Russo
+
 This 2027 revised edition of *Slackware Linux Essentials* would not exist without the foundational work of the original authors—**Alan Hicks**, **Chris Lumens**, **David Cantrell**, and **Logan Johnson**. Their clarity, technical rigor, and dedication created the definitive guide that introduced generations of users to Slackware and UNIX-like administration.
 
 Special thanks go to **Patrick Volkerding**, the founder and maintainer of Slackware Linux, whose commitment to simplicity, stability, and upstream integrity has kept the distribution true to its roots since its beginnings in 1992 and first release in 1993.
 
-We also gratefully acknowledge the wider Slackware community and the maintainers of essential ecosystem projects covered in these pages—including the **SlackBuilds.org** team, **Eric Hameleers (AlienBOB)** for *Slackware Live Edition* (`liveslak`), and the **Slackware ARM** contributors—as well as the countless upstream developers of the Linux kernel, GNU tools, X.Org, KDE Plasma, XFCE, and the free software projects that make Slackware possible.
+We also extend our thanks to the broader Slackware community and to the maintainers of essential projects within the ecosystem covered in these pages—including the **SlackBuilds.org** team; **Eric Hameleers (AlienBOB)**, for the *Slackware Live Edition* (`liveslak`) and for his many years of dedicated work within the community; and the contributors to **Slackware ARM**—as well as the countless upstream developers of the Linux kernel, GNU tools, X.Org, KDE Plasma, XFCE, and the various free software projects that make Slackware possible.
 
 Finally, thank you to every reader, system administrator, and contributor who provided feedback, tested procedures, and helped keep this documentation accurate for modern Slackware systems.
 
-— *Bruno Tadeu Russo (brunorusso), Revision Editor*
-— *Eric Hameleers (AlienBob), Revision Editor*
+- *Bruno Tadeu Russo (brunorusso), Revision Editor*
+- *Eric Hameleers (AlienBob), Revision Editor*
+- *Ioannis Anagnostakis (rizitis), Revision Editor*
